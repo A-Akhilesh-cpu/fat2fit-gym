@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load gym_tags %}
+{% block page_styles %}
+<style>
+.plan-catalogue{display:grid;gap:1.5rem}
+.plan-catalogue .panel{margin:0;min-width:0}
+.plan-catalogue h2{margin:0}
+.plan-catalogue .muted{margin:.4rem 0 1rem}
+.plan-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.85rem}
+.plan-option{border:1px solid var(--line,#aaa6);border-radius:14px;padding:1rem;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
+.plan-option strong{overflow-wrap:anywhere}
+.plan-option .price{font-size:1.45rem;margin:0}
+.plan-option a{margin-top:auto}
+</style>
+{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <div class="actions"><a href="#gt">GT</a><a href="#pt">PT</a><a href="#combo">PT + GT</a></div>
+  {% if user.is_superuser %}<a class="button" href="/plans/new/">+ Create plan</a>{% endif %}
+</div>
+<div class="plan-catalogue">
+{% for group in sections %}
+<section class="panel" id="{{ group.key }}">
+  <h2>{{ group.title }}</h2>
+  <p class="muted">{{ group.description }}</p>
+  <div class="plan-options">
+  {% for item in group.plans %}
+    <article class="plan-option" id="plan-{{ item.pk }}">
+      <strong>{{ item.display_name }}</strong>
+      <small>{% if item.category == "spt" %}{{ item.session_limit }} sessions · No expiry{% else %}{{ item.days }} days{% endif %}</small>
+      {% if item.category == 'pt' and not item.available and not item.price_paise %}
+      <strong>Price pending</strong>
+      {% else %}
+      <div class="price">{{ item.price_paise|money }}{% if item.monthly_pt %}<small> / month</small>{% endif %}</div>
+      {% endif %}
+      <span class="badge">{% if item.available %}Available{% else %}Unavailable{% endif %}</span>
+      {% if user.is_superuser %}<a href="{% url 'plan_edit' item.pk %}">Edit / stop plan</a>{% endif %}
+    </article>
+  {% empty %}
+    <article class="plan-option">
+      <strong>PT · Monthly</strong><small>30 days per month</small>
+      <span class="badge">Unavailable</span>
+      {% if user.is_superuser %}<a href="{% url 'plan_new' %}?monthly=pt">Set monthly price</a>{% endif %}
+    </article>
+  {% endfor %}
+  </div>
+</section>
+{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load gym_tags static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'training-dues.css' %}">
+{% if training %}
+<div class="section-heading">
+  <p class="muted">PT{% if perms.gym.view_sptvisit %}, SPT{% endif %} and general memberships, including expired plans. GT follows the trainer while PT is active. Otherwise, reception handles GT. Cancelled plans and lockers are excluded.</p>
+  {% if perms.gym.view_trainer %}<a href="/trainers/">Trainers →</a>{% endif %}
+</div>
+<section class="panel">
+  <h2>{{ training.due|money }} outstanding</h2>
+  <p>{{ training.pending }} client{{ training.pending|pluralize }} with a balance</p>
+  <div class="pt-scroll">
+    <table>
+      <thead><tr><th>Assigned to</th><th>Clients</th><th>Paid</th><th>Partial</th><th>Unpaid</th><th>Total</th><th>Received</th><th>Due</th><th>Action</th></tr></thead>
+      <tbody>{% for row in training.rows %}
+        <tr><td data-label="Trainer"><a href="{% url 'pt_clients' row.key %}"><strong>{{ row.name }}</strong></a>{% if row.trainer %}<small>#{{ row.trainer.pk }}{% if not row.trainer.active %} · Inactive{% endif %}</small>{% endif %}</td>
+          <td data-label="Clients">{{ row.count }}</td><td data-label="Paid">{{ row.paid }}</td><td data-label="Partial">{{ row.partial }}</td><td data-label="Unpaid">{{ row.unpaid }}</td>
+          <td data-label="Total">{{ row.total|money }}</td><td data-label="Received">{{ row.received|money }}</td>
+          <td data-label="Due"><a href="{% url 'pt_clients' row.key %}?status=pending">{{ row.due|money }}</a></td>
+          <td data-label="Action"><a class="button secondary" aria-label="View {{ row.name }} clients" href="{% url 'pt_clients' row.key %}">View</a></td></tr>
+      {% endfor %}</tbody>
+    </table>
+  </div>
+</section>
+{% else %}
+<a href="{% url 'pt_roster' %}">← Personal Training</a>
+<section class="panel">
+  <h2>{{ group.count }} client{{ group.count|pluralize }} · {{ group.pending }} pending</h2>
+  <div class="pt-amounts">
+    <div>Total<strong>{{ group.total|money }}</strong></div>
+    <div>Received<strong>{{ group.received|money }}</strong></div>
+    <div>Due<strong>{{ group.due|money }}</strong></div>
+  </div>
+  <p>{{ group.paid }} paid · {{ group.partial }} partial · {{ group.unpaid }} unpaid</p>
+  <div class="actions">{% for option in options %}
+    <a href="?status={{ option }}" class="button{% if option != status %} secondary{% endif %}" {% if option == status %}aria-current="page"{% endif %}>{{ option|capfirst }}</a>
+  {% endfor %}</div>
+</section>
+{% for client in clients %}
+<article class="panel">
+  <div class="section-heading">
+    <div><a href="{% url 'member' client.member.pk %}"><strong>{{ client.member.name }} · #{{ client.member.member_number }}</strong></a>
+    <small>{{ client.member.phone }}{% if client.member.archived %} · Archived{% endif %}</small></div>
+    <strong class="pt-badge pt-{{ client.status }}">{{ client.status|capfirst }} · {{ client.due|money }} due</strong>
+  </div>
+  {% for item in client.packages %}
+  <div class="list-row">
+    <div><strong>{{ item.plan_name }}</strong>
+      <small>{{ item.start|date:"d M Y" }}{% if item.end %} – {{ item.end_label }}{% endif %}{% if item.pt_window %} · {{ item.status }} · {{ item.pt_window.remaining }} PT days left{% endif %}</small>
+      <small>Total {{ item.price_paise|money }} · Received {{ item.received|money }} · Due {{ item.due|money }}</small>
+      {% if item.due %}<small>Promised by {{ item.due_date|date:"d M Y"|default:"No date set" }}</small>{% endif %}
+    </div>
+    <div class="actions">
+      {% if item.is_coached and perms.gym.assign_pt_trainer %}<a href="{% url 'pt_assign' item.pk %}">{% if item.trainer_id %}Change trainer{% else %}Assign trainer{% endif %}</a>{% endif %}
+      {% if item.due %}{% balance_link item item.due gym_config.name as reminder %}
+        {% include "whatsapp_draft_link.html" with draft_url=reminder purpose="payment reminder" recipient=client.member only %}
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</article>
+{% empty %}<p class="empty">No clients for this filter.</p>{% endfor %}
+{% endif %}
+{% endblock %}

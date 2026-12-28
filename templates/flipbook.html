@@ -1,0 +1,24 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'flipbook/viewer.css' %}">
+<section data-flipbook aria-label="Gym brochure" tabindex="0">
+  <header>
+    <strong>{{ gym_config.name }} <span>Brochure</span></strong>
+    <a href="{{ pdf_url }}" download="gym-brochure.pdf" title="Download original PDF">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> PDF
+    </a>
+    <button type="button" data-full aria-label="Full screen" title="Full screen">
+      <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+    </button>
+  </header>
+  <div class="book-stage">
+    <canvas aria-label="Drag a page or use the arrow buttons to turn it"></canvas>
+    <div role="status">Opening brochure…</div>
+  </div>
+  <div class="book-nav">
+    <button type="button" data-prev aria-label="Previous page" disabled><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <output aria-live="polite"></output>
+    <button type="button" data-next aria-label="Next page" disabled><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <noscript><a href="{{ pdf_url }}">View brochure (PDF)</a></noscript>
+</section>
+<script type="module" src="{% static 'flipbook/viewer.js' %}"></script>

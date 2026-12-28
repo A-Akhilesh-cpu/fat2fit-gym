@@ -1,0 +1,16 @@
+.venv/
+.env*
+data*/
+backups/
+**/__pycache__/
+**/*.pyc
+*.sqlite3*
+*.log
+.git/
+.vercel/
+check_*.py
+test_*.py
+gym/test*.py
+*.cmd
+DEPLOYMENT.md
+README.md

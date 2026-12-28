@@ -1,0 +1,69 @@
+#member-filters .phone-filters {display:none}
+@media screen and (max-width:760px) {
+  html[data-surface=desk] body:has(#workspace-menu) > main {
+    margin:0; padding:12px; min-width:0; width:100%; box-sizing:border-box; transition:none;
+  }
+  html[data-surface=desk] body.menu-closed #workspace-menu {display:none}
+  html[data-surface=desk] body #workspace-menu {
+    inset:8px auto 8px 8px; width:min(300px,calc(100vw - 52px)); height:auto; z-index:101;
+  }
+  body:has(.phone-shade:not([hidden])) {overflow:hidden}
+  .phone-shade:not([hidden]) {position:fixed;inset:0;background:#120e0866;z-index:100}
+  html[data-surface=desk] .workspace-tools {padding:4px;gap:0;min-height:50px;margin-bottom:14px}
+  html[data-surface=desk] .workspace-tools :is(.quick-tools,.user-tools) {gap:1px}
+  html[data-surface=desk] .workspace-tools :is(.quick-icon,.owner-clock summary,.user-menu summary) {
+    width:min(10.6vw,44px);min-width:0;height:42px;padding:4px;
+  }
+  .workspace-tools .user-menu {margin:0;padding:0;border:0}
+  html[data-surface=desk] .workspace-tools .user-menu summary {padding:0;gap:0}
+  .workspace-tools .user-menu summary > :is(strong,span:last-child) {display:none}
+  .workspace-tools .user-menu summary .account-avatar {flex:none}
+  html[data-surface=desk] .workspace-tools button.theme-switch {font-size:0;padding:3px;gap:0}
+  html[data-surface=desk] .workspace-header {padding-bottom:14px;margin-bottom:16px;gap:10px}
+  .workspace-header .page-heading > span:first-child {display:none}
+  html[data-surface=desk] .workspace-header h1 {font-size:clamp(25px,7vw,32px);line-height:1.15}
+  html[data-surface=desk] .workspace-footer {flex-wrap:wrap;gap:6px}
+  html[data-surface=desk] main .panel {padding:15px;border-radius:15px;min-width:0}
+  html[data-surface=desk] main :is(input,select,textarea):not([type=checkbox],[type=radio]) {min-width:0;max-width:100%;font-size:16px}
+  main :is(label,fieldset,.person,.person>div,.page-heading) {min-width:0;overflow-wrap:anywhere}
+  main .table-wrap {overflow-x:auto}
+  html[data-surface=desk] .desk-overview .metrics {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  html[data-surface=desk] .desk-overview .metrics article {padding:12px;min-width:0;min-height:0}
+  #member-filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #member-filters > :is(label:first-child,.actions) {grid-column:1/-1}
+  #member-filters:has(.phone-filters):not(.show-filters)>label:not(:first-child) {display:none}
+  #member-filters .actions {gap:8px;align-items:center;flex-wrap:wrap}
+  #member-filters .actions > * {font-size:13px}
+  #member-filters .actions button {padding:10px}
+  #member-filters .phone-filters {display:inline-flex}
+  main table.member-directory, .member-directory :is(thead,tbody) {display:block;min-width:0;width:100%}
+  .member-directory th:not(:has(#select-page)),.member-directory td:last-child br {display:none}
+  .member-directory tbody tr {display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 0;gap:6px;border-bottom:1px solid var(--line)}
+  main .member-directory tbody td {border:none;padding:0;white-space:normal;min-width:0}
+  .member-directory td:first-child {grid-column:1/-1;font-weight:600}
+  .member-directory td:nth-child(4) {grid-area:2/2;text-align:right}
+  .member-directory td:last-child {grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .member-directory td:last-child a {display:inline-flex;align-items:center;min-height:40px}
+}
+.member-initial {display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:#ffe2a5;color:#603b00;font-size:28px;font-weight:700;margin:auto}
+@media screen and (max-width:760px) {
+  .workspace-tools .owner-clock {position:static!important}
+  .workspace-tools .owner-clock .panel {right:0!important;max-width:100%}
+  html[data-surface=desk] main .profile {align-items:center;gap:14px}
+  .profile > div:nth-child(2) {min-width:0;overflow-wrap:anywhere}
+  .profile .portrait {width:76px;height:76px;object-fit:cover}
+  .profile .contact-title {flex-wrap:wrap}
+  main .member-directory tbody td {font-size:14px}
+  .member-directory .person a {font-size:16px}
+  main table.staff-directory,.staff-directory tbody {display:block;width:100%;min-width:0}
+  .staff-directory thead {display:none}
+  .staff-directory tbody tr {display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--line)}
+  main .staff-directory tbody td {padding:0;border:0;overflow-wrap:anywhere;white-space:normal}
+  .staff-directory td:first-child,.staff-directory td:last-child {grid-column:1/-1}
+  .staff-directory td:nth-child(4) {grid-column:1/-1}
+  .staff-directory td:nth-child(4)::before {content:"Monthly salary · "}
+  .staff-directory td:last-child a {padding-block:10px}
+}
+@media screen and (max-width:520px) {
+  html[data-surface=desk] main .pay-grid {grid-template-columns:1fr}
+}

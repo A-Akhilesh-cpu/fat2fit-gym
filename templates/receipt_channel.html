@@ -1,0 +1,5 @@
+{% load gym_tags %}{% if payment.receipt_email_status == "preview" %}<small>Receipt email saved to local outbox</small>
+{% elif payment.receipt_email_status == "sent" %}<small>Receipt email submitted</small>
+{% elif payment.receipt_email_status == "queued" %}<small>Receipt email queued</small>
+{% elif payment.membership.member.email %}{% receipt_email_draft payment as draft %}<a href="{{ draft }}">Email receipt</a>
+{% else %}{% receipt_whatsapp payment as wa_url %}{% include "whatsapp_action.html" with url=wa_url label="Send receipt on WhatsApp" only %}{% endif %}

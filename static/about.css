@@ -1,0 +1,15 @@
+.gym-showcase {margin:0;background:#faf6eb;color:#201c15;font:17px/1.6 var(--gym-font, sans-serif)}
+.gym-showcase main {max-width:1180px;margin:4vw auto;padding:0 3vw}
+.gym-showcase .gym-story {background:white;border:1px solid #e4dac7;border-radius:24px;padding:clamp(20px,4vw,64px)}
+.gym-story {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start;gap:2rem;margin-top:18px;overflow-wrap:anywhere}
+.gym-story .gym-copy h2 {margin:12px 0;font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.045em;line-height:1.1}
+.gym-story h3 {margin:1.5rem 0 .3rem;font-size:1.05rem}
+.gym-story p {margin:.35rem 0;line-height:1.65;max-width:65ch}
+.gym-emblem {width:78px;height:78px;object-fit:contain;background:white;border-radius:15px}
+.gym-story a.gym-pdf {display:inline-block;margin-top:20px;border-radius:12px;padding:12px 18px;background:#ffb000;color:#18140f;font-weight:650;text-decoration:none}
+.gym-gallery,.gym-thumbs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gym-gallery a:first-child {grid-column:1/-1}
+.gym-gallery img,.gym-thumbs img {display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.gym-editor .field,.gym-editor .actions {margin-top:18px}
+.gym-thumbs {grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.gym-thumbs img {margin-bottom:8px}

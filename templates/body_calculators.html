@@ -1,0 +1,73 @@
+{% extends 'base.html' %}{% load static %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'body-tools.css' %}?v=2">{% endblock %}
+{% block content %}
+{% if not member %}
+<section class="panel">
+<h2>Select a member</h2>
+<form method="get" class="member-filters">
+<label>Search<input type="search" name="q" value="{{ q }}" placeholder="Name, phone or #number"></label>
+<label>Section<select name="section"><option value="normal">Normal gym</option><option value="spt" {% if section == 'spt' %}selected{% endif %}>SPT</option></select></label>
+<label>Group<select name="batch"><option value="">All groups</option><option value="morning" {% if batch == 'morning' %}selected{% endif %}>Morning</option><option value="evening" {% if batch == 'evening' %}selected{% endif %}>Evening</option></select></label>
+<label>Membership<select name="status"><option value="">All statuses</option><option value="active" {% if status == 'active' %}selected{% endif %}>Active</option><option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Inactive</option><option value="none" {% if status == 'none' %}selected{% endif %}>Awaiting package</option></select></label>
+<div class="actions"><button>Search</button><a href="{% url 'body_calculators' %}">Clear filters</a></div>
+</form>
+</section>
+<section class="panel body-directory">
+<h2>{{ rows.paginator.count }} matching member{{ rows.paginator.count|pluralize }}</h2>
+{% for item in rows %}
+<div class="body-person"><div><strong>{{ item.name }}</strong> · #{{ item.member_number }}<div class="muted">{{ item.phone }} · {{ item.get_batch_display }}</div></div>
+<span class="badge">{{ item.status }}</span>
+<a class="button secondary" aria-label="View {{ item.name }} calculators" href="?{{ back }}&amp;member={{ item.pk }}">View</a></div>
+{% empty %}<p>No matching members. Try another name or clear the filters.</p>{% endfor %}
+{% include 'pagination.html' %}
+</section>
+{% else %}
+<div class="toolbar">
+<a data-back-parent href="?{% if tool %}{{ profile }}{% else %}{{ back }}{% endif %}">← {% if tool %}All calculators{% else %}Member list{% endif %}</a>
+{% if user.is_superuser %}<a href="{% url 'member_progress' member.pk %}">Measurement history</a>{% endif %}
+</div>
+<section class="panel body-directory">
+<div class="body-member"><strong>{{ member.name }} · #{{ member.member_number }}</strong><span class="badge">{{ member.get_section_display }}</span></div>
+{% if not tool %}
+{% for group,items in groups.items %}
+<h2 class="body-group">{{ group }}</h2>
+<div class="body-choices">
+{% for code,name,hint,names in items %}<a href="?{{ profile }}&amp;tool={{ code }}"><strong>{{ name }}</strong><span aria-hidden="true">→</span><small>{{ hint }}</small></a>{% endfor %}
+</div>
+{% endfor %}
+{% else %}
+<h2 class="body-group">{{ tool }}</h2>
+{% if key == 'change' and previous %}<p>Comparing with {{ previous.day|date:"d M Y" }}.</p>{% endif %}
+{% if key == 'fat' %}<p>Take a fresh waist measurement for the selected formula.</p><script defer src="{% static 'body-tools.js' %}"></script>{% endif %}
+<form method="post">{% csrf_token %}
+{% include 'fields.html' %}
+<div class="actions body-submit"><button type="submit">Calculate</button><a href="?{{ profile }}&amp;tool={{ key }}">Reset</a></div>
+</form>
+{% if report %}
+<article class="body-result panel" role="status">
+  <small>{{ gym_config.name }} · {{ report.date|date:"d M Y" }}</small>
+  <h2>{{ report.title }}</h2>
+  <p>{{ report.identity }}</p>
+  <strong class="{{ report.tone }}">{{ report.value }} {{ report.status }}</strong>
+  <p>{{ report.note }}</p>
+  {% if report.band %}
+    <p>{{ report.reference }}<br>{{ report.band }}<br><b class="{{ report.tone }}">{{ report.gap }}</b></p>
+  {% endif %}
+  <h3>Measurements &amp; inputs</h3>
+  <p>{{ report.inputs|join:" · " }}</p>
+  <h3>Formula</h3><p>{{ report.formula }}</p>
+  {% if report.steps %}<h3>Next steps</h3><ol>{% for step in report.steps %}<li>{{ step }}</li>{% endfor %}</ol>{% endif %}
+  <small>Fitness estimate only. Review individual circumstances before setting a target.</small>
+  <form method="post" class="actions body-submit">{% csrf_token %}
+    {% for name,value in submitted %}<input type="hidden" name="{{ name }}" value="{{ value }}">{% endfor %}
+    <button type="button" id="print-result">Print result</button>
+    <button class="secondary" name="download" value="pdf">Download PDF</button>
+  </form>
+</article>
+{% endif %}
+<p class="muted">Changes here only affect this calculation. Saved measurements stay unchanged.</p>
+{% if key != 'units' and key != 'pace' %}<small class="muted">For adult fitness estimates only. Review results individually before using them in a plan.</small>{% endif %}
+{% endif %}
+</section>
+{% endif %}
+{% endblock %}

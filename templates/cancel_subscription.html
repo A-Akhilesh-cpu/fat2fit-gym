@@ -1,0 +1,10 @@
+<div id="remove-sub-{{ item.pk }}" hidden style="margin:16px 0">
+  <form method="post" action="{% url 'cancel_subscription' member.pk item.pk %}" style="display:grid;gap:14px;margin-top:16px">
+    {% csrf_token %}
+    <strong>{{ member.name }} · {{ item.plan_name }} · {{ item.start|date:"d M Y" }}</strong>
+    <span>This ends access under this package immediately and clears any pending balance for it. Payments, receipts and visits stay in history. No refund or discount is applied automatically.</span>
+    <label>Reason<input name="reason" required maxlength="300" placeholder="e.g. Switching to SPT"></label>
+    <label><input type="checkbox" name="confirm" value="yes" required> Remove this subscription only</label>
+    <div class="actions"><button type="button" class="secondary" data-close-sub="{{ item.pk }}">Cancel</button><button class="danger">Confirm removal</button></div>
+  </form>
+</div>

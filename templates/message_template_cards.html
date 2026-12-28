@@ -1,0 +1,8 @@
+<div class="template-library">
+<h3>1. Read &amp; choose a template</h3>
+<p class="helptext">Read the full messages below. Click Use this template to copy one into your editor, or skip to step 2 and write your own. Choosing a template replaces the editor text; it does not save or send it.</p>
+<div class="template-options">
+{% for label, text in templates %}
+<article class="template-option"><span class="eyebrow">OPTION {{ forloop.counter }}</span><h4>{{ label }}</h4><div class="template-message">{{ text }}</div><button type="button" data-use-preset data-message="{{ text }}" aria-label="Use {{ label }} template">Use this template</button></article>
+{% endfor %}
+</div></div>

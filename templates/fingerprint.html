@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}{% block content %}<link rel="stylesheet" href="{% static 'attendance-layout.css' %}"><div class="layout-stack fingerprint-layout">
+<a href="{% url 'member' member.pk %}">Back to profile</a>
+<section class="panel fingerprint-card"><h2>{{ member.name }} &middot; #{{ member.member_number }}</h2>
+{% if link.verification_punch %}
+<h3>Fingerprint linked</h3><p>{{ link.finger }} &middot; {{ link.device }} / {{ link.employee_code }}</p>
+<p>Test punch confirmed on {{ link.verification_punch|date:"d M Y, H:i:s" }}.</p>
+{% elif link %}
+<h3>Place your {{ link.finger|lower }} finger on the machine</h3>
+<p>Use the finger already enrolled under ID <strong>{{ link.employee_code }}</strong> on {{ link.device }}. Check the ID on the machine when it accepts the scan.</p>
+<p>After scanning, wait for sync and check the link. This scan does not count as attendance.</p>
+<p><a class="button" href="{{ request.path }}">Check fingerprint status</a></p>
+{% if user.is_superuser %}<details><summary>Manual verification with an Excel report</summary>
+<p>Export the device-wise log from eTimeTrackLite and upload it here.</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<div class="field"><label for="verification-report">Device-wise Excel report</label><input id="verification-report" type="file" name="report" accept=".xls" required></div>
+<button name="action" value="verify">Verify test punch</button></form></details>{% endif %}
+{% else %}
+<h3>Add fingerprint</h3><p>Choose the finger enrolled on the machine and enter its user ID. The next step checks a fresh test punch for this member.</p>
+<form method="post">{% csrf_token %}{% include "fields.html" %}<button name="action" value="start">Start verification</button></form>
+ {% endif %}
+{% if not link.verification_punch %}<p><a class="button secondary" href="{% url 'member' member.pk %}">Skip for now</a></p>
+<small>Open the member profile later to add or continue fingerprint setup.</small>{% endif %}
+</section></div>{% endblock %}

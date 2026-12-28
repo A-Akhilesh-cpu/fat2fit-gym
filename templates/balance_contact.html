@@ -1,0 +1,5 @@
+{% load gym_tags %}
+{% if balance > 0 and perms.gym.view_membership and not item.member.archived %}
+  {% balance_link item balance gym_config.name as draft %}
+  {% include "whatsapp_action.html" with url=draft label="Payment reminder on WhatsApp" email_label="Email payment reminder" only %}
+{% endif %}

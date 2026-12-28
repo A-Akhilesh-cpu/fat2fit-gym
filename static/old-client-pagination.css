@@ -1,0 +1,20 @@
+.old-client-pagination {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: .75rem;
+  margin-top: 1rem;
+}
+.old-client-controls, .old-client-links, .old-client-controls label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: .75rem;
+  white-space: nowrap;
+}
+.old-client-controls select { width: auto; margin: 0; }
+.old-client-links { justify-self: end; }
+@media (max-width: 700px) {
+  .old-client-pagination { grid-template-columns: 1fr auto; }
+  .old-client-controls { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+}

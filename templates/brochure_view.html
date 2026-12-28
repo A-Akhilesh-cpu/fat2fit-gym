@@ -1,0 +1,8 @@
+{% load static %}
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>{{ gym_config.name }} | Brochure</title>
+<link rel="stylesheet" href="{% static 'typography.css' %}">
+</head><body class="brochure-only">{% include 'flipbook.html' %}</body></html>

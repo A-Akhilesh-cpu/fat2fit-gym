@@ -1,0 +1,10 @@
+@font-face {
+  font-family: Inter;
+  src: url("dashboard-inter.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root { --gym-font: Inter, "Segoe UI", sans-serif; }
+body, input, select, textarea, button, pre, code, kbd, samp { font-family: var(--gym-font); }
+body { font-variant-numeric: tabular-nums; }

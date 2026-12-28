@@ -1,0 +1,19 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'custom-diet-food.css' %}">
+<dialog id="custom-food-dialog" aria-labelledby="custom-food-heading" style="border-radius:1rem;max-width:min(30rem,95vw);max-height:85vh;overflow:auto">
+  <form id="custom-food-form" action="{% url 'custom_food' %}">
+    {% csrf_token %}
+    <h2 id="custom-food-heading">Add food</h2>
+    <input type="hidden" name="category">
+    <label class="field">Food name<input name="name" maxlength="100" required></label>
+    <div class="fieldgrid">
+      <label class="field">Serving quantity<input type="number" name="quantity" min=".1" max="1000" step=".01" value="100" required></label>
+      <label class="field">Unit<select name="unit"><option value="g">Grams</option><option value="piece">Pieces</option><option value="cup">Cups</option><option value="tbsp">Tablespoons</option></select></label>
+    </div>
+    <div data-unit-weight hidden><label class="field">Weight of one unit (g)<input type="number" name="grams_per_unit" min=".1" max="1000" step=".01"></label></div>
+    <label class="field">Calories for this serving (kcal)<input type="number" name="kcal" min="0" max="20000" step=".01" required></label>
+    <p>Macros per serving (optional). Leave unknown values blank.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label class="field">Protein (g)<input type="number" name="protein" min="0" step=".01" max="1000"></label><label class="field">Carbs (g)<input type="number" name="carbs" min="0" step=".01" max="1000"></label><label class="field">Fat (g)<input type="number" name="fat" min="0" step=".01" max="1000"></label><label class="field">Fibre (g)<input type="number" name="fibre" min="0" step=".01" max="1000"></label></div><label class="field">Food preference<select name="diet" required><option value="">Choose preference</option><option value="veg">Vegetarian (includes dairy)</option><option value="vegan">Vegan</option><option value="egg">Contains egg</option><option value="meat">Contains meat or fish</option></select></label>
+    <p role="status"></p><div class="actions"><button type="submit">Save food</button><button type="button" class="secondary" data-cancel-food>Cancel</button></div>
+  </form>
+</dialog>
+<script defer src="{% static 'custom-diet-food.js' %}"></script>

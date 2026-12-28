@@ -1,0 +1,8 @@
+<details class="trend-calendar" {% if chart_error %}open{% endif %}>
+  <summary aria-label="Choose chart dates"><span aria-hidden="true">📅</span> {% if first_day %}{{ first_day|date:"d M" }} – {{ last_day|date:"d M Y" }}{% else %}Date range{% endif %}</summary>
+  <form method="get" action="#dashboard-charts">
+    <label>From <input type="date" required name="chart_from" value="{{ chart_start }}"></label>
+    <label>To <input type="date" required name="chart_to" value="{{ chart_end }}"></label>
+    <button>Apply dates</button>
+  </form>
+</details>

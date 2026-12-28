@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load gym_tags static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'staff-layout.css' %}?v=4">
+{% if user.is_superuser %}
+<section class="panel staff-directory">
+  <h2>Staff directory</h2>
+  <div class="directory-toolbar">
+    <div class="directory-actions">
+      <a class="button" href="{% url 'staff' %}">Receptionist accounts</a>
+      <a class="button secondary" href="{% url 'trainer_new' %}">Add trainer</a>
+      <a class="button secondary" href="{% url 'reader_pairing' %}">Link fingerprints</a>
+    </div>
+    <form class="shift-month"><input type="month" name="month" aria-label="Salary month" value="{{ month }}"><button>View month</button></form>
+  </div>
+  <div class="table-wrap"><table class="staff-directory">
+    <thead><tr><th>Name</th><th>Role</th><th>Phone</th><th>Monthly salary</th><th>Actions</th></tr></thead>
+    <tbody>{% for p in people %}
+    <tr><td>{% if p.has_photo %}<img src="{% url 'photo' 'trainer' p.pk %}" alt="" width="40" height="40" style="object-fit:cover;border-radius:10px;vertical-align:middle"> {% endif %}<strong>{{ p.name }}</strong>{% if not p.active %} · Inactive{% endif %}</td>
+    <td>{{ p.role }}{% if p.shift_label %}<br><small>{{ p.shift_label }}</small>{% endif %}</td><td>{{ p.phone|default:"—" }}</td>
+    <td>{% if p.salary %}{{ p.salary|money }}{% else %}Not set{% endif %}</td>
+    <td><div class="shift-month"><a href="{% url 'staff_overview' p.kind p.pk %}?month={{ month }}">Overview</a>
+    <a href="{% url 'staff_edit' p.kind p.pk %}?month={{ month }}">Edit</a></div></td></tr>
+    {% empty %}<tr><td colspan="5">Add a receptionist account or trainer above. Trainers do not need a login.</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% else %}
+<section class="panel">
+  <h2>{{ slot|title }} shift · {{ today|date:"d M Y" }}</h2>
+  {% if current %}<p>Checked in at {{ current.started|time:"g:i A" }} IST</p>{% endif %}
+  {% if current.ended %}<p>Checked out at {{ current.ended|time:"g:i A" }} IST</p>
+  {% else %}
+    <form method="post" action="{% url 'staff_punch' %}">{% csrf_token %}
+    {% if current %}<input type="hidden" name="shift" value="{{ current.pk }}"><button name="action" value="out">Check out</button>
+    {% else %}<button name="action" value="in">Check in</button>{% endif %}
+    </form>
+  {% endif %}
+</section>
+<section class="panel table-wrap"><h2>Shift history</h2>
+<table><thead><tr><th>Date</th><th>Shift</th><th>In</th><th>Out</th><th>Short</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.day }}</td><td>{{ row.get_slot_display }}</td><td>{{ row.started|time:"g:i A" }}</td>
+{% if row.ended %}<td>{{ row.ended|time:"g:i A" }}</td><td>{{ row.short_minutes|duration_hm }}</td>
+{% else %}<td colspan="2">{% if row == current %}On shift{% else %}Missed checkout · Review{% endif %}</td>{% endif %}</tr>
+{% empty %}<tr><td colspan="5">No check-ins recorded.</td></tr>{% endfor %}</tbody></table></section>
+{% endif %}
+{% include 'staff_schedule.html' %}
+{% if legacy %}
+<section class="panel table-wrap"><h2>Previous 9-hour shifts · {{ period|date:"F Y" }}</h2>
+{% for name, total in previous.items %}<p>{{ name }} · {{ total.pay|money }} · {{ total.pending }} pending</p>{% endfor %}
+<table><thead><tr><th>Date</th><th>Staff</th><th>Worked</th><th>Deduction</th><th>Pay</th><th></th></tr></thead>
+<tbody>{% for s in legacy %}<tr><td>{{ s.day }}</td><td>{{ s.user.username }}</td>
+<td>{% if s.ended %}{{ s.minutes|duration_hm }}{% else %}Pending{% endif %}</td>
+{% if s.daily_paise and s.ended %}<td>{{ s.deduction|money }}</td><td>{{ s.payable|money }}</td>{% else %}<td colspan="2">Pending</td>{% endif %}
+<td><a href="{% url 'staff_correct' s.pk %}">Correct</a></td></tr>{% endfor %}</tbody></table></section>
+{% endif %}
+{% endblock %}

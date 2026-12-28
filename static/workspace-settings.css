@@ -1,0 +1,23 @@
+.settings-list {max-width:55rem}
+.settings-list > section {padding:1.35rem 0;border-bottom:1px solid var(--line)}
+.settings-list > section:first-child {padding-top:0}
+.settings-list h2 {margin:0 0 1rem}
+.settings-list .form-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem}
+.settings-list .field {display:grid;grid-template-columns:minmax(9rem,12rem) minmax(0,1fr);align-items:center;gap:.3rem 1rem}
+.settings-list .field label {margin:0}
+.settings-list .field :is(small,.errorlist) {grid-column:2}
+.settings-list .settings-control {display:flex;align-items:center;gap:.75rem;min-width:0}
+.settings-list .field :is(input,textarea) {width:100%;min-width:0;box-sizing:border-box}
+.settings-control img {width:42px;height:42px;object-fit:contain;flex:none}
+.settings-control .light-logo {background:white}
+.settings-control .dark-logo {background:#222}
+.settings-list .actions {margin:1rem 0 .7rem}
+@media(max-width:650px) {
+  .settings-list .field {grid-template-columns:minmax(0,1fr)}
+  .settings-list .field :is(small,.errorlist) {grid-column:1}
+}
+@media(max-width:650px) {
+  .settings-list .actions button {max-width:100%;white-space:normal}
+  .settings-list {overflow-wrap:anywhere}
+  .settings-list input[type=file] {overflow:hidden}
+}

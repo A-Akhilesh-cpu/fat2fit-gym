@@ -1,0 +1,27 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'about.css' %}">
+{% if brochure %}
+  {% url 'about_asset' brochure.pk as pdf_url %}
+  {% include 'flipbook.html' %}
+{% endif %}
+<section class="panel gym-story">
+  <div class="gym-copy">
+    <img class="gym-emblem" src="{% url 'brand_logo' 'light' %}" alt="">
+    <h2>{{ gym_config.name }}</h2>
+    {% if info.introduction %}<p>{{ info.introduction|linebreaksbr }}</p>{% endif %}
+    {% if info.timings %}<h3>Opening hours</h3><p>{{ info.timings|linebreaksbr }}</p>{% endif %}
+    {% if info.facilities %}<h3>Facilities</h3><p>{{ info.facilities|linebreaksbr }}</p>{% endif %}
+    {% if gym_config.address or gym_config.phone %}<h3>Visit us</h3>
+    <p>{{ gym_config.address }}{% if gym_config.phone %}<br><a href="tel:{{ gym_config.phone }}">{{ gym_config.phone }}</a>{% endif %}</p>{% endif %}
+  </div>
+  {% if photos or progress_photos %}<div class="gym-gallery">
+    {% for photo in photos %}<a href="{% url 'about_asset' photo.pk %}" target="_blank" rel="noopener">
+      <img src="{% url 'about_asset' photo.pk %}" alt="{{ gym_config.name }} photo {{ forloop.counter }}" loading="lazy">
+    </a>{% endfor %}
+    {% for image in progress_photos %}
+      <a href="{% url 'progress_image' image.pk %}" target="_blank" rel="noopener">
+        <img style="object-fit:contain" src="{% url 'progress_image' image.pk %}" alt="Training progress photo {{ forloop.counter }}" loading="lazy">
+      </a>
+    {% endfor %}
+  </div>{% endif %}
+</section>

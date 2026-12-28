@@ -1,0 +1,6 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ gym_config.name }}</title>
+<link rel="stylesheet" href="{% static 'typography.css' %}">
+<link rel="stylesheet" href="{% static 'about.css' %}"></head>
+<body class="gym-showcase"><main>{% include "about_content.html" %}</main></body></html>

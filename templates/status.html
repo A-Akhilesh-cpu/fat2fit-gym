@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'connections.css' %}">
+{% if quick_setup %}{% include "quick_setup.html" %}{% endif %}
+<div class="card-grid connections">
+  <section class="panel">
+    <h2>Workspace</h2><p>{{ deployment }}</p>
+  </section>
+  <section class="panel">
+    <h2>Biometric attendance</h2>
+    {% for device, state in reader_summaries %}<p><strong>{{ device }}</strong> <span class="connection-state{% if state == 'Machine online' %} connected{% endif %}">{{ state }}</span></p>{% empty %}<p>No reader paired</p>{% endfor %}
+    {% if user.is_superuser %}<a href="/attendance/reader/">Automatic attendance setup</a>{% endif %}
+  </section>
+  <section class="panel">
+    <h2>WhatsApp</h2><p>Automatic delivery is off. Staff can share prepared messages manually.</p>
+    <p>{{ gym_config.whatsapp }} · English · {{ gym_config.message_time }}</p>
+
+  </section>
+  {% if user.is_superuser %}<section class="panel"><h2>Backups</h2>
+    {% if desktop %}<p class="connection-state{% if pc.online %} connected{% endif %}">{% if pc.online %}Backup PC connected{% elif pc.quiet %}Reduced status checks outside gym hours{% elif pc %}Waiting for PC{% else %}No backup PC paired{% endif %}</p>
+    {% if pc.verified %}<p>Last ZIP verified on PC {{ pc.verified|date:"d M Y, g:i A" }} IST</p>{% endif %}{% endif %}
+    <div><a href="{% url 'backups' %}">View backup history</a></div></section>{% endif %}
+</div>
+{% endblock %}

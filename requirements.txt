@@ -1,0 +1,13 @@
+Django==5.2.18
+Pillow==12.3.0
+waitress==3.0.2
+asgiref==3.12.1
+sqlparse==0.6.0
+tzdata==2026.5
+psycopg[binary]==3.3.8
+python-dotenv==1.2.4
+boto3==1.43.125
+django-storages==1.14.6
+xlrd==2.0.2
+reportlab==4.4.4
+cryptography==51.0.1

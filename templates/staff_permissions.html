@@ -1,0 +1,12 @@
+<div class="staff-permissions">
+  <label class="check" hidden><input type="checkbox" data-all> Select all permissions</label>
+  {% for heading, permissions in permission_groups %}
+  <fieldset>
+    <legend>{{ heading }}</legend>
+    <label class="check" hidden><input type="checkbox" data-group aria-label="Select all {{ heading }}"> Select all</label>
+    {% for p in permissions %}
+    <label class="check"><input type="checkbox" name="permissions" value="{{ p.pk }}" {% if p.pk in item.permission_ids %}checked{% endif %}> {{ p.name }}</label>
+    {% endfor %}
+  </fieldset>
+  {% endfor %}
+</div>

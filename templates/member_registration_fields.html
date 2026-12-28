@@ -1,0 +1,31 @@
+{{ form.non_field_errors }}
+<div class="registration-columns">
+  <section class="registration-group">
+    <h3>Personal information</h3>
+    {% include "form_field.html" with field=form.name %}
+    <fieldset class="gender-choices"><legend>Gender <span class="required">*</span></legend>{{ form.gender }}{{ form.gender.errors }}</fieldset>
+    {% include "form_field.html" with field=form.dob %}
+    {% include "form_field.html" with field=form.blood_group %}
+    {% include "form_field.html" with field=form.photo %}
+  </section>
+  <section class="registration-group">
+    <h3>Contact information</h3>
+    {% include "form_field.html" with field=form.phone %}
+    {% include "form_field.html" with field=form.email %}
+    {% include "form_field.html" with field=form.no_whatsapp %}
+    {% include "form_field.html" with field=form.location %}
+  </section>
+  <section class="registration-group">
+    <h3>Membership details</h3>
+    {% include "form_field.html" with field=form.batch %}
+    {% include "form_field.html" with field=form.member_number %}
+    {% if form.promised_date %}{% include "form_field.html" with field=form.promised_date %}{% endif %}
+    {% include "form_field.html" with field=form.suggestions %}
+  </section>
+  <section class="registration-group">
+    <h3>Body measurements & health</h3>
+    {% include "form_field.html" with field=form.height_cm %}
+    {% include "form_field.html" with field=form.weight_kg %}
+    {% include "form_field.html" with field=form.health_notes %}
+  </section>
+</div>

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<p><a href="{% url 'member_progress' record.member_id %}">← Back to measurements</a></p>
+<section class="panel form-panel"><h2>{{ title }}</h2><p><strong>{{ record.member.name }}</strong> · #{{ record.member.member_number }} · {{ record.day|date:'d M Y' }} · Record #{{ record.pk }}</p>
+<p>Weight: {{ record.weight_kg }} kg · Waist: {{ record.waist_cm|default_if_none:'—' }} cm</p>
+{% if record.is_incorrect %}<p>Restoring includes this record in the comparison table again. Changes will be recalculated.</p>{% else %}<p>This record will move to Incorrect records and be excluded from comparisons. Its measurements, notes and photo will remain saved. You can restore it later.</p>{% endif %}
+<form method="post">{% csrf_token %}{% include 'fields.html' %}<button type="submit">{{ title }}</button></form></section>
+{% endblock %}

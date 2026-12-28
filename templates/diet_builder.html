@@ -1,0 +1,9 @@
+{% load static %}
+<div class="diet-builder" data-fixed-member="{{ fixed_member|yesno:'yes,no' }}" data-can-approve="{% if user.is_superuser %}yes{% else %}no{% endif %}" data-diet-storage="f2f-diet-members-{{ user.pk }}">{{ custom_foods|json_script:"custom-foods" }}{{ diet_members|json_script:"diet-members" }}
+{% if general_title %}{{ general_data|json_script:"general-data" }}{% endif %}
+<div class="card" style="margin-bottom:20px"><div hidden>{% csrf_token %}</div><div class="actions" style="flex-wrap:wrap;margin-top:0">
+{% if general_title %}<button id="general-save">Save template</button><a href="{{ overview_url }}">Back to overview</a>{% else %}<button id="server-save">Save draft to gym records</button><button class="secondary" id="new-member-plan">Start a new week</button>
+<a id="member-plan-history" href="{% url 'diet_history' %}">Member plan history</a>{% endif %}</div>
+<p id="server-save-status" role="status">{% if general_title %}Save to update the shareable meal overview.{% else %}Save to keep this plan with the member. Saved versions can be opened from any browser connected to this gym app.{% endif %}</p></div><div role="group" class="steps" aria-label="Plan steps"><button data-step="0">01 <span>{% if general_title %}Plan targets{% else %}Member & targets{% endif %}</span></button><button data-step="1">02 <span>Foods & portions</span></button><button data-step="2">03 <span>Your week</span></button><button data-step="3">04 <span>{% if general_title %}Review &amp; save{% else %}Review &amp; message{% endif %}</span></button></div>
+{% if user.is_superuser %}{% include "custom_food_dialog.html" %}{% endif %}<div id="workspace"></div><div id="toast" role="status" hidden></div>{% if general_title %}<script defer src="{% static 'general-editor.js' %}?v=2"></script>{% else %}<script defer src="{% static 'diet-preview/storage.js' %}?v=5"></script>{% endif %}<template id="wa-icon">{% include "wa_symbol.html" %}</template>
+</div>

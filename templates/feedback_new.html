@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}
+<p><a href="{% url 'feedback_list' %}">← Feedback &amp; complaints</a></p>
+<section class="panel"><h2>Record member feedback</h2><p>Choose Complaint for an issue needing attention. Ratings are optional: 1 = poor, 5 = excellent.</p><p class="notice">Reception records feedback here. Member phone submission and WhatsApp replies are not connected. For anonymous feedback, leave names and identifying details out of the message.</p><form method="post">{% csrf_token %}{% include 'fields.html' %}<button type="submit">Save feedback</button></form></section>
+{% endblock %}

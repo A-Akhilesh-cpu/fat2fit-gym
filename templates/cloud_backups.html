@@ -1,0 +1,58 @@
+{% extends 'base.html' %}{% block content %}
+{% if desktop_only %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'connections.css' %}">
+<section class="panel connections">
+  <div class="connection-row">
+    <h2>Backup PC</h2>
+    {% if pc.online %}<span class="connection-state connected">Connected</span>
+    {% elif pc.quiet %}<span class="connection-state">Reduced status checks outside gym hours</span>
+    {% elif pc %}<span class="connection-state">Waiting for PC</span>
+    {% else %}<span class="connection-state">No backup PC paired</span>{% endif %}
+  </div>
+  {% if pc.verified %}<p>Last ZIP verified on PC <strong>{{ pc.verified|date:"d M Y, g:i A" }} IST</strong></p>
+  {% elif pc %}<p>Waiting for the first verified ZIP.</p>{% endif %}
+  {% if pc.retrying %}<p role="alert">Backup verification is pending. Check disk space and resume sync with Setup 4.2 on the paired PC.</p>{% endif %}
+  <p><a href="/status/">Connect a Windows PC with Setup 4</a></p>
+  <details>
+    <summary>{% if pc %}Manage connection{% else %}Older setup options{% endif %}</summary>
+    <p>For Setup 3 only. Using this code replaces the current backup connection and gives the new PC access to all gym records and photos.</p>
+    <form method="post" action="{% url 'manage_pc' %}" class="connection-controls">
+      {% csrf_token %}
+      <label>Owner password<input type="password" name="password" autocomplete="current-password" required></label>
+      <button name="action" value="issue">Create one-time code</button>
+    </form>
+    <form method="post" action="{% url 'manage_pc' %}">{% csrf_token %}
+      <button class="secondary" name="action" value="revoke">{% if pc %}Disconnect PC and cancel code{% else %}Cancel outstanding code{% endif %}</button>
+    </form>
+  </details>
+</section>
+<section class="panel">
+  <h2>Automatic cloud backup</h2>
+  <p>Scheduled daily at 10:30 PM IST. Start times may vary by up to an hour. A second check at 11:30 PM retries incomplete backups.</p>
+  {% if verified %}<p>Last verified backup <strong>{{ verified.finished_at|date:"d M Y, g:i A" }} IST</strong></p>{% endif %}
+  {% if stalled or overdue or latest.status == "failed" %}
+    <div class="notice error">Backup needs attention. Save a manual copy and contact your administrator.</div>
+  {% elif latest.status == "running" %}<p>Backup in progress</p>
+  {% elif not verified %}<p>Waiting for the first verified backup.</p>{% endif %}
+  <small>Encrypted cloud copies retain 30 days of history plus the first successful backup each month. Contact your administrator for recovery.</small>
+</section>
+<section class="panel">
+  <h2>Finish day</h2>
+  <p>Owner sign-out requests a full ZIP on the backup PC. Keep it online and signed in to Windows. Check the latest verified time in Fat2Fit Setup.</p>
+  <p>Closing the browser skips this request. The next ZIP includes all current records, but cannot recreate an earlier day's snapshot.</p>
+  <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Request backup &amp; sign out</button></form>
+</section>
+{% endif %}
+<section class="panel"><h2>Manual ZIP backup</h2>
+<p>Save a copy of your gym records and their attached photos to this computer. The database snapshot and photo checks must finish before the download starts.</p>
+{% if error %}<div class="notice warning">{{ error }}</div>{% endif %}
+{% if desktop_only %}
+<div class="notice">On the paired PC, select <strong>Fat2Fit Setup → Back up now</strong>. Wait for verification, then select <strong>Open backups</strong>.</div>
+{% else %}
+<form method="post">{% csrf_token %}<button type="submit">Prepare &amp; download backup</button></form>
+<p>Wait for the ZIP download and confirm it is saved before signing out. Closing the browser does not create a backup. Keep another copy on a separate drive.</p>
+{% endif %}
+<p class="muted">Backups contain private member details, health notes and account data. Store them securely. This download checks file integrity; it does not perform a fresh restore test. Restoring requires the matching app version and always creates a separate database and photo location.</p>
+<p class="muted">Maximum supported backup size: 512 MB before compression. This is an application-data backup; it does not include hosting settings, API keys, active login sessions or unattached old photos. This size limit applies to manual ZIP files.</p>
+</section>{% endblock %}

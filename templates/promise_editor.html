@@ -1,0 +1,13 @@
+{% if not member.archived %}
+<details{% if item.pk %} id="promise-{{ item.pk }}"{% endif %}>
+  <summary>Edit promised date</summary>
+  <form method="post" action="{{ promise_url }}" class="actions">
+    {% csrf_token %}
+    <input type="hidden" name="original" value="{{ original }}">
+    <label>Promised payment date
+      <input type="date" name="due_date" required value="{{ original }}">
+    </label>
+    <button type="submit">Save date</button>
+  </form>
+</details>
+{% endif %}

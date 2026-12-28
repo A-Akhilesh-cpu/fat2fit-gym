@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load static %}
+{% block content %}
+<section class="panel form-panel">
+  <p><a href="{% url 'diet_plan' %}">Back to Diet plan</a></p>
+  <div class="actions" aria-label="Choose a plan">
+    {% for key, label in plans %}<a class="button{% if key != selected %} secondary{% endif %}" href="?plan={{ key }}"{% if key == selected %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+  </div>
+  <h2 style="margin-top:24px" id="general-plan-title">{{ plan_title }}</h2>
+  <h3>Meal plan</h3>
+  {% if overview %}<div id="id_message" style="white-space:pre-wrap;line-height:1.6">{{ overview }}</div>{% else %}<p>No meals added yet.</p>{% endif %}
+  <div class="actions"><a class="button secondary" href="{% url 'general_editor' selected %}">{% if overview %}Edit plan{% else %}Add meal plan{% endif %}</a></div>
+</section>
+{% if overview %}<section class="panel form-panel">
+  <h2>Share on WhatsApp</h2>
+  <p>Share this meal plan with a recipient.</p>
+  <form id="general-plan-share">
+    <label for="diet-recipient">Recipient's WhatsApp number</label>
+    <input id="diet-recipient" type="tel" required autocomplete="off" placeholder="10-digit Indian number or +country code">
+    <div class="actions"><button class="wa-action" type="submit" title="Open WhatsApp" aria-label="Open WhatsApp">{% include "wa_symbol.html" %}</button></div>
+    <small>Review the message in WhatsApp and tap Send.</small>
+  </form>
+</section>
+<script defer src="{% static 'general-diets.js' %}?v=2"></script>{% endif %}
+{% endblock %}

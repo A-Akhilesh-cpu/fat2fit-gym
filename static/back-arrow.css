@@ -1,0 +1,33 @@
+/* Adapted from Uiverse.io by xopc333 */
+button.page-back-arrow {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: light-dark(#424242,#b3b3b3);
+}
+.page-back-arrow::before, .page-back-arrow::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+  transition: transform .4s ease, opacity .4s ease;
+}
+.page-back-arrow::after { color: light-dark(#777777,#878787); transform: scale(1.2); opacity: 0; }
+.page-back-arrow:is(:hover,:focus-visible)::before { transform: scale(.7); opacity: 0; }
+.page-back-arrow:is(:hover,:focus-visible)::after { transform: scale(1); opacity: 1; }
+.page-back-arrow .back-track { display: flex; position: absolute; inset: 0 auto 0 0; align-items: center; transition: transform .4s ease; }
+.page-back-arrow svg { width: 18px; margin: 0 13px; fill: currentColor; transform: rotate(180deg); }
+.page-back-arrow:is(:hover,:focus-visible) .back-track { transform: translateX(-44px); }
+button.page-back-arrow[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .page-back-arrow::before, .page-back-arrow::after, .page-back-arrow .back-track { transition: none; }
+}
+@media print { button.page-back-arrow { display: none; } }

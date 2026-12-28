@@ -1,0 +1,31 @@
+.body-directory,.body-submit,.body-result {margin-top:22px}
+.body-person {display:grid;grid-template-columns:1fr auto auto;gap:20px;align-items:center;padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.body-member {display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:1.2rem}
+.body-directory .body-group {font-size:1.06rem;margin:26px 0 14px}
+.body-choices {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.body-choices a {display:grid;grid-template-columns:1fr auto;gap:6px;padding:16px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
+.body-choices a:hover,.body-choices a:focus-visible {border-color:var(--accent);background:color-mix(in srgb,#ffb300 9%, transparent)}
+.body-choices span {color:var(--accent)}
+.body-choices small {grid-column:1/-1;color:var(--muted)}
+.body-result strong {font-size:1.6rem;display:block;margin-bottom:5px}
+@media(max-width:580px){.body-person{grid-template-columns:1fr auto;gap:6px}.body-person .badge{justify-self:start}.body-person a{grid-column:2;grid-row:1/3}}
+.body-result {overflow-wrap:anywhere}
+.body-result .outside {color:#b42318}
+.body-result .normal {color:#116b40}
+html[data-theme=dark] .body-result .outside {color:#ff9990}
+html[data-theme=dark] .body-result .normal {color:#7ae6a6}
+@media print {
+  body:has(.body-result) > :not(main),
+  main:has(.body-result) > :not(.body-directory),
+  .body-directory:has(.body-result) > :not(.body-result),
+  .body-result form {display:none!important}
+  body:has(.body-result), main:has(.body-result), .body-directory:has(.body-result), .body-result {
+    background:white!important;color:black!important;display:block!important;
+    margin:0!important;padding:0!important;border:none!important;box-shadow:none!important;
+    width:auto!important;max-width:none!important;print-color-adjust:exact;font-size:11pt
+  }
+  .body-result h2,.body-result h3,.body-result p {margin:10pt 0;color:black!important}
+  html[data-theme] .body-result .outside {color:#b42318!important}
+  html[data-theme] .body-result .normal {color:#116b40!important}
+}
+@media print { @page { margin: 15mm; } }

@@ -1,0 +1,32 @@
+<section class="panel record-alerts" id="record-alerts" aria-label="Record alerts">
+  <div class="section-heading">
+    <h2>{% if alerts.compact %}Alerts{% else %}Missing details{% endif %} <span class="record-count">{{ alerts.total }}</span></h2>
+    {% if alerts.compact %}<a href="{% url 'record_alerts' %}?{{ alerts.params }}">View all →</a>{% endif %}
+  </div>
+  {% if alerts.total %}
+  <form method="get" action="#record-alerts" class="record-filters">
+    {% if request.GET.chart_from %}<input type="hidden" name="chart_from" value="{{ request.GET.chart_from }}"><input type="hidden" name="chart_to" value="{{ request.GET.chart_to }}">{% endif %}
+    <input type="search" name="find" aria-label="Search alerts" placeholder="Name, phone or member ID" maxlength="100" value="{{ alerts.query }}">
+    <select name="issue" aria-label="Alert category">
+      <option value="">All categories</option>
+      {% for key, choice in alerts.choices.items %}<option value="{{ key }}" {% if alerts.category == key %}selected{% endif %}>{{ choice.1 }}</option>{% endfor %}
+    </select>
+    <button type="submit">Filter</button>
+    {% if alerts.query or alerts.category %}<a href="?{% if request.GET.chart_from %}chart_from={{ request.GET.chart_from }}&amp;chart_to={{ request.GET.chart_to }}{% endif %}#record-alerts">Clear</a>{% endif %}
+  </form>
+  {% for row in alerts.items %}
+  <article class="record-row">
+    <span class="record-level level-{{ row.level|lower }}">{{ row.level }}</span>
+    <div><strong>{{ row.display_name }} · #{{ row.number }}</strong>
+    <div>{{ row.title }}</div>
+    {% if row.package_name %}<small>{{ row.package_name }} · {{ row.begins|date:"d M Y" }} · Plan #{{ row.target }}</small>{% endif %}</div>
+    <a class="button secondary" href="{{ row.url }}" aria-label="Edit {{ row.display_name }} – {{ row.title }}">Edit</a>
+  </article>
+  {% empty %}<p class="empty">No matching alerts.</p>{% endfor %}
+  {% if alerts.items.has_other_pages %}<div class="actions">
+    {% if alerts.items.has_previous %}<a href="?{{ alerts.params }}&amp;alerts_page={{ alerts.items.previous_page_number }}#record-alerts">← Previous</a>{% endif %}
+    <small>Page {{ alerts.items.number }} of {{ alerts.items.paginator.num_pages }}</small>
+    {% if alerts.items.has_next %}<a href="?{{ alerts.params }}&amp;alerts_page={{ alerts.items.next_page_number }}#record-alerts">Next →</a>{% endif %}
+  </div>{% endif %}
+  {% else %}<p class="empty">No alerts</p>{% endif %}
+</section>

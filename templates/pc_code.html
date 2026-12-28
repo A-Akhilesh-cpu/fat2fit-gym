@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+  <h2>Connect your backup computer</h2>
+  <p>On your private Windows PC, open <strong>Fat2Fit Setup 3 → Backups</strong>. Paste this code and choose <strong>Connect and back up</strong>.</p>
+  <label>One-time code<input readonly onclick="this.select()" autocomplete="off" value="{{ code }}"></label>
+  <p>Valid for 10 minutes. Anyone with this code can download private records and photos. Keep it out of messages and screenshots.</p>
+  <a class="button" href="{% url 'backups' %}">Check backup status</a>
+</section>
+{% endblock %}

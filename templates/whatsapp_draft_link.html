@@ -1,0 +1,6 @@
+    {% if draft_url|slice:":7" == "mailto:" %}<a href="{{ draft_url }}">Send by email</a>{% elif draft_url %}
+      <a class="expiry-whatsapp" href="{{ draft_url }}" target="_blank" rel="noopener noreferrer"
+         aria-label="Open WhatsApp {{ purpose }} for {{ recipient.name }}" title="Open WhatsApp {{ purpose }}">
+        {% include "wa_symbol.html" %}
+      </a>
+    {% else %}<small>Pending owner confirmation · Check phone number</small>{% endif %}

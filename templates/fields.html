@@ -1,0 +1,6 @@
+{{ form.non_field_errors }}<div class="form-grid">{% for field in form %}{% if field.is_hidden %}{{ field }}{% else %}{% include "form_field.html" %}
+{% if plan_prices and field.name == "start" %}
+<div class="field"><label for="membership-end">End date</label>
+<input id="membership-end" type="date" data-package-end readonly>
+<output hidden data-no-expiry>No expiry</output></div>
+{% endif %}{% endif %}{% endfor %}</div>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load static gym_tags %}{% block content %}
+<script defer src="{% static 'messages.js' %}?v=3"></script>
+<div class="notice warning"><strong>Review and send manually</strong><p>Edit and save your wording below. Saving changes the previews; it does not send a message.</p></div>
+{% if editor_error %}<div class="notice error" role="alert">{{ editor_error }}</div>{% endif %}
+<section class="panel"><h2>Fat2Fit WhatsApp settings</h2><p>Gym contact: <strong>{{ gym_config.whatsapp }}</strong> · Messages use the account signed in to WhatsApp.</p><p>Members awaiting a package get the enquiry message and brochure. Members with a package get the welcome message. Package confirmation is separate and prepared on purchase or renewal. Birthday wishes include active and inactive members. Open a draft below and press Send in WhatsApp or your email app.</p></section><div class="message-editors">
+{% for editor in editors %}
+<section class="panel message-editor" id="{{ editor.kind }}" data-message-editor>
+<header class="message-heading"><div><span class="eyebrow">MESSAGE TEMPLATE</span><h2>{{ editor.title }}</h2></div><span class="message-state">{% if editor.saved %}Saved wording{% else %}Suggested wording{% endif %}</span></header>
+<p class="message-instructions"><strong>When this is used</strong><br>{{ editor.help }}</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="kind" value="{{ editor.kind }}">
+{% include "message_template_cards.html" with templates=editor.templates %}<div class="message-layout"><div><h3>2. Edit or write your own</h3><label for="message-{{ editor.kind }}">Edit your message</label>
+<textarea id="message-{{ editor.kind }}" name="message" rows="6" required maxlength="3000" data-message-input>{{ editor.message }}</textarea>
+<p class="helptext">Automatic fields: {% for token in editor.tokens %}<code>[{{ token }}]</code> {% endfor %}. Keep these exactly as shown to fill in member details.</p>
+<button type="submit">Save {{ editor.title|lower }} message</button>
+</div><div class="message-preview"><h3>3. Check your preview</h3><p class="helptext">Example member · unsent</p><div class="whatsapp-bubble" data-message-preview>{{ editor.message }}</div><p class="helptext" data-edit-status aria-live="polite">Edit the message, then save to apply it.</p></div></div>
+</form></section>
+{% endfor %}
+</div>
+<section class="panel"><h2>Today's member previews · {{ today|date:"d M Y" }}</h2><p class="message-instructions">These use your saved wording and current records. They are not a delivery history. Admin expiry notices use the same gym number; delivery format and provider setup remain pending.</p>
+{% for item in previews %}<article class="panel"><h3>{{ item.kind }} · {{ item.member.name }}</h3><small>#{{ item.member.member_number }} · {{ item.member.phone }}</small><div class="whatsapp-bubble">{{ item.text }}</div>{% if item.kind == 'Awaiting package' %}{% lead_contact item.member %}{% elif item.kind != 'Payment receipt' %}{% preview_link item as link %}{% include "whatsapp_action.html" with url=link label=item.kind only %}{% endif %}</article>{% empty %}<p>No members match today's registration, package purchase, birthday or expiry rules. Use the example previews above to edit your messages.</p>{% endfor %}
+</section>{% endblock %}
+

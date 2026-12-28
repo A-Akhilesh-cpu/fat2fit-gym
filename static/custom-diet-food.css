@@ -1,0 +1,5 @@
+.food-category-choice { display:inline-flex; align-items:center; gap:.25rem; }
+.food-category-choice [data-add-custom] { min-width:2rem; padding:.25rem; font-size:1rem; }
+#custom-food-dialog { background:Canvas; color:CanvasText; border:1px solid currentColor; padding:1.25rem; }
+#custom-food-dialog::backdrop { background:rgb(0 0 0 / 42%); }
+#custom-food-form { display:grid; gap:.8rem; }

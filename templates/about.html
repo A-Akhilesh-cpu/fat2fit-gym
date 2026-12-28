@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="actions">
+  <a class="button" target="_blank" rel="noopener" href="?show=1">Show to visitors ↗</a>
+  {% if user.is_superuser %}<a class="button secondary" href="{% url 'edit_about' %}">Edit About</a>{% endif %}
+</div>
+{% include "about_content.html" %}
+{% endblock %}

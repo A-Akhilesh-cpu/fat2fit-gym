@@ -1,0 +1,19 @@
+{% load gym_tags %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} · {{ gym_config.name }}</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;color:#202020;background:#f7f4ee;margin:0}
+main{max-width:42rem;margin:2rem auto;padding:clamp(1rem,5vw,3rem);background:white;border-top:4px solid #eaa315}
+header,p{margin:0 0 1rem} h1,h2,h3{line-height:1.2}section{border-top:1px solid #ddd;padding-block:.5rem}dt{color:#555}dd{margin:0 0 .7rem;font-weight:600}
+button{padding:.6rem 1rem;font:inherit;cursor:pointer}@media print{body{background:white}main{margin:0;padding:0}button{display:none}h2,h3{break-after:avoid}}
+</style></head><body><main><header>{{ gym_config.name }}<h1>{{ title }}</h1></header>
+{% if meals %}<p>{{ meals|linebreaksbr }}</p>{% elif payment %}
+<p>{{ payment.membership.member.name }} · {{ payment.receipt }}</p>
+<dl><dt>Amount received</dt><dd>{{ payment.amount_paise|money }}</dd><dt>Payment date and method</dt><dd>{{ payment.date|date:"d M Y" }} · {{ payment.get_method_display }}</dd>
+<dt>Package</dt><dd>{{ payment.membership.plan_name }} · {{ payment.membership.start|date:"d M Y" }} – {{ payment.membership.end_label }}</dd>
+<dt>Remaining balance now</dt><dd>{{ payment.membership.balance|money }}</dd></dl>
+{% else %}
+<p>{{ plan.member_name }} · {{ plan.start|date:"d M Y" }} – {{ plan.end|date:"d M Y" }}</p>
+{% for day in days %}<section><h2>Day {{ day.number }}</h2>{% for meal in day.meals %}<h3>{{ meal.name }}</h3><ul>{% for food in meal.foods %}<li>{{ food.name }} · {{ food.grams }} g</li>{% empty %}<li>Not planned</li>{% endfor %}</ul>{% endfor %}</section>{% endfor %}
+{% endif %}
+<button type="button" onclick="window.print()">Print / Save PDF</button></main></body></html>

@@ -1,0 +1,27 @@
+{% load l10n %}
+{% if charts or chart_error %}
+<div id="dashboard-charts">
+{% if chart_error %}<p role="alert">{{ chart_error }}</p>{% endif %}
+{% for chart in charts %}
+<section class="panel trend-panel">
+  <div class="trend-heading"><h2>{{ chart.title }}</h2>
+    {% if forloop.first %}{% include "dashboard_chart_calendar.html" %}{% endif %}
+  </div>
+  <div class="trend-axes"><div class="trend-scale"><span>{{ chart.peak }}</span><span>0</span></div>
+    <svg class="trend-plot" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="{{ chart.title }} by day">
+      <path class="trend-grid" d="M0 0H100 M0 50H100 M0 100H100" vector-effect="non-scaling-stroke"/>
+      {% if chart.kind == 'bar' %}
+        {% for p in chart.points %}<rect x="{{ p.left|unlocalize }}" y="{{ p.y|unlocalize }}" width="{{ chart.width|unlocalize }}" height="{{ p.height|unlocalize }}" fill="{% cycle '#5881ce' '#9776af' '#269db5' '#bd5372' '#507d98' %}"><title>{{ p.day|date:"d M Y" }} · {{ p.label }}</title></rect>{% endfor %}
+      {% else %}
+        <polyline class="trend-line" points="{{ chart.line }}" vector-effect="non-scaling-stroke"/>
+        {% for p in chart.points %}<svg x="{{ p.x|unlocalize }}" y="{{ p.y|unlocalize }}" overflow="visible" width="1" height="1"><circle r="0.45" class="trend-point"><title>{{ p.day|date:"d M Y" }} · {{ p.label }}</title></circle></svg>{% endfor %}
+      {% endif %}
+    </svg>
+    <div class="trend-dates"><span>{{ first_day|date:"d M Y" }}</span>{% if first_day != last_day %}<span>{{ last_day|date:"d M Y" }}</span>{% endif %}</div>
+  </div>
+  <details><summary>Daily values</summary><table><thead><tr><th>Date</th><th>{{ chart.title }}</th></tr></thead><tbody>{% for p in chart.points %}<tr><td>{{ p.day|date:"d M Y" }}</td><td>{{ p.label }}</td></tr>{% endfor %}</tbody></table></details>
+  {% if not chart.has_values %}<p class="muted">No {{ chart.title|lower }} recorded for this date range.</p>{% endif %}
+</section>
+{% empty %}{% include "dashboard_chart_calendar.html" %}{% endfor %}
+</div>
+{% endif %}

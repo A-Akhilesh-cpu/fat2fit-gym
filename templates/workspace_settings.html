@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}{% block content %}
+<link rel="stylesheet" href="{% static 'workspace-settings.css' %}">
+<div class="settings-list">
+  <section>
+    <h2>Account</h2>
+    <form method="post">{% csrf_token %}<input type="hidden" name="action" value="account">
+      {% include "fields.html" with form=account_form %}
+      <div class="actions"><button>Save account details</button></div>
+    </form>
+    <a href="{% url 'password_change' %}">Change password</a>
+  </section>
+  {% if user.is_superuser %}
+  <section>
+    <h2>Owner recovery email</h2>
+    <p>{{ user.ownerrecovery.email|default:"No verified email yet. Set one up before you need to reset your password." }}</p>
+    <a class="button secondary" href="{% url 'owner_recovery' %}">Verify recovery email</a>
+  </section>
+  <section>
+    <h2>Gym details</h2>
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="action" value="gym">
+      {{ gym_form.non_field_errors }}
+      <div class="form-grid">{% for field in gym_form %}
+        <div class="field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          <div class="settings-control">
+            {% if field.name == "logo_light" %}<img class="light-logo" src="{% url 'brand_logo' 'light' %}" alt="Current light mode logo">{% elif field.name == "logo_dark" %}<img class="dark-logo" src="{% url 'brand_logo' 'dark' %}" alt="Current dark mode logo">{% endif %}
+            {% if field.name == "logo_light" or field.name == "logo_dark" %}<span><small>Current logo &middot; Choose a replacement</small>{{ field }}</span>{% else %}{{ field }}{% endif %}
+          </div>{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{{ field.errors }}
+        </div>
+      {% endfor %}</div>
+      <div class="actions"><button>Save gym details</button></div>
+    </form>
+  </section>
+  {% endif %}
+  <section>
+    <h2>Appearance</h2>
+    <p>Choose the theme for this browser.</p>
+    {% include "preview_theme_switch.html" %}
+  </section>
+  {% if user.is_superuser %}
+  <section>
+    <h2>Gym management</h2>
+    <p><a href="{% url 'staff' %}">Staff access</a></p>
+    <p><a href="{% url 'whatsapp' %}">WhatsApp messages</a></p>
+    <p><a href="{% url 'backups' %}">Backups</a></p>
+    <p><a href="{% url 'audit' %}">Activity history</a></p>
+  </section>
+  {% endif %}
+  {% if perms.gym.open_connections %}
+  <section>
+    <h2>Connections</h2>
+    <p><a href="{% url 'status' %}">Setup &amp; connections</a></p>
+    {% if user.is_superuser %}<p><a href="{% url 'reader_pairing' %}">Automatic attendance setup</a></p>{% endif %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

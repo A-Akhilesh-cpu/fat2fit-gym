@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% load gym_tags %}{% block content %}
+<div class="actions" style="margin:0 0 1.6rem;align-items:center;flex-wrap:wrap"><a class="button" href="{% if spt %}{% url 'spt_food' %}{% else %}{% url 'diet_plan' %}{% endif %}{% if member %}?member={{ member.pk }}{% endif %}">Create a diet plan</a>{% if member %}<a href="{% url 'diet_history' %}">All members</a>{% endif %}</div>
+{% if member %}<h2>{{ member.name }} · #{{ member.member_number }}</h2>{% endif %}
+<p class="muted">Each save creates a new version.</p>
+<style>
+.diet-history td {vertical-align:middle}
+.diet-history td:nth-child(2) {min-width:12rem}
+@media(max-width:1000px){
+  .diet-history :is(table,tbody,tr){display:block;width:100%;min-width:0}
+  .diet-history thead{display:none}
+  .diet-history tr+tr{border-top:1px solid currentColor;margin-top:1rem;padding-top:1rem}
+  .diet-history td{display:block;border:0;padding:.35rem 0;white-space:normal}
+  .diet-history td[data-label]{display:grid;grid-template-columns:6rem 1fr;gap:.5rem}
+  .diet-history td[data-label]::before{content:attr(data-label);opacity:.75}
+  .diet-history td:first-child{font-weight:700}
+  .diet-history td:last-child{padding-top:.8rem}
+}
+</style>
+<section class="panel diet-history"><div style="overflow-x:auto"><table><thead><tr><th>Member</th><th>Plan week</th><th>Status</th><th>Saved</th><th>Actions</th></tr></thead><tbody>
+{% for plan in plans %}<tr><td>{{ plan.member_name }} · #{{ plan.member.member_number }}</td><td data-label="Plan week">{{ plan.start|date:'d M Y' }} – {{ plan.end|date:'d M Y' }}</td><td data-label="Status">{% if plan.approved %}Approved{% else %}Draft{% endif %} · Version #{{ plan.pk }}</td><td data-label="Saved"><span>{{ plan.created_at|date:'d M Y H:i' }}<br>{{ plan.created_by.get_username }}</span></td><td><div style="display:flex;align-items:center;gap:.75rem;white-space:nowrap"><a href="{% url 'diet_detail' plan.pk %}">View saved plan</a> {% if plan.approved %}{% diet_whatsapp plan as wa_url %}{% include "whatsapp_action.html" with url=wa_url label="Send diet plan on WhatsApp" only %}{% endif %}</div></td></tr>{% empty %}<tr><td colspan="5">No saved diet plans yet.</td></tr>{% endfor %}
+</tbody></table></div><div class="actions" style="margin:1.25rem 0 0">{% if plans.has_previous %}<a href="?{% if spt %}section=spt&amp;{% endif %}page={{ plans.previous_page_number }}{% if member %}&amp;member={{ member.pk }}{% endif %}">Previous</a>{% endif %}<span>Page {{ plans.number }} of {{ plans.paginator.num_pages }}</span>{% if plans.has_next %}<a href="?{% if spt %}section=spt&amp;{% endif %}page={{ plans.next_page_number }}{% if member %}&amp;member={{ member.pk }}{% endif %}">Next</a>{% endif %}</div></section>
+{% endblock %}

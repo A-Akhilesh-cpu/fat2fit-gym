@@ -1,0 +1,54 @@
+{% load static %}
+<section class="panel connections pc-setup">
+  <div class="connection-row">
+    <h2>Connect your gym PC</h2>
+    <span class="connection-state">{% if hosted_setup %}Setup 4{% else %}Local preview{% endif %} · Windows 64-bit</span>
+  </div>
+  <p>Use the owner's private computer. {% if not hosted_setup %}This preview uses a separate database. {% endif %} After pairing, sync runs in the background while you are signed in to Windows.</p>
+  <div class="pc-steps">
+    <div>
+      <h3>1. Open Setup</h3>
+      <p>Allow startup in Setup to reconnect after a restart.</p>
+      {% if installer_ready %}<a class="button" href="{% url 'setup_download' %}" download>Download Windows setup</a>{% else %}<p>Run <strong>Fat2Fit-Setup-v4.2.exe</strong> on this PC. If already paired, choose Resume / apply startup.</p>{% endif %}
+      <details><summary>Connecting a fingerprint machine?</summary>
+        <p>Turn it on and connect the LAN cable. Keep internet access on. Setup looks for 64-bit eTimeTrackLite. Check the IP shown on the machine against the address in Setup.</p>
+        <p>Use the machine serial number, not a finger ID. If the machine is unavailable, try backups alone.</p>
+      </details>
+    </div>
+    <div>
+      <h3>2. Allow this PC</h3>
+      <form id="pair-pc" method="post" action="{% url 'setup_approve' %}" autocomplete="off">
+        {% csrf_token %}
+        <label><input type="checkbox" name="backup" checked> Private backups</label>
+        <label><input type="checkbox" name="attendance" {% if devices %}checked{% endif %}> Fingerprint attendance</label>
+        <div id="machine-fields">
+          {% if devices %}<label>Machine<select name="existing">{% for d in devices %}<option value="{{ d.device }}">{{ d.device }} · {{ d.serial }}</option>{% endfor %}<option value="">New machine</option></select></label>{% endif %}
+          <div id="new-machine">
+            <label>Device name<input name="device" value="TD" maxlength="100"></label>
+            <label>Machine serial number<input name="serial" maxlength="100"></label>
+          </div>
+        </div>
+        <small>Pairing replaces the previous PC connection for each selected service.</small>
+        <label>Owner password<input type="password" name="password" required autocomplete="current-password"></label>
+        <button type="submit">Get one-time code</button>
+        <span role="alert" id="pc-error"></span>
+      </form>
+    </div>
+    <div>
+      <h3>3. Connect &amp; sync</h3>
+      <p>Paste the code into Setup, then click <strong>Connect &amp; sync</strong>. Check the results below.</p>
+      <div id="pc-code" hidden>
+        <label>Private code · valid for 10 minutes<input readonly autocomplete="off"></label>
+        <button class="secondary" type="button">Copy code</button>
+        <p>Keep this code private. Never send it in a message or screenshot.</p>
+      </div>
+      <small>Staff fingerprint sync runs Mon-Sat 6-11 AM and 6-10 PM, Sun 6-11 AM only (IST). Backups run at 11 PM IST and after owner sign-out. If the PC is offline, sync resumes when it reconnects.</small>
+      <p id="pc-result" role="status"></p>
+    </div>
+  </div>
+  <div id="pc-live" data-check="{% url 'setup_check' %}">
+    <div><strong>Fingerprint machine</strong><span>Checking…</span></div>
+    <div><strong>Local backup</strong><span>Checking…</span></div>
+  </div>
+</section>
+<script defer src="{% static 'quick-setup.js' %}?v=2"></script>

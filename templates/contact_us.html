@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="contact-list" aria-label="Fat2Fit developers">
+  {% for name, phone in contacts %}
+    <article class="panel contact-person">
+      <span class="client-initial" aria-hidden="true">{{ name|first }}</span>
+      <div>
+        <h2>{{ name }}</h2>
+        <a href="tel:+91{{ phone }}">{{ phone }}</a>
+      </div>
+      {% include "whatsapp_action.html" with url="https://wa.me/91"|add:phone label="Message "|add:name|add:" on WhatsApp" only %}
+    </article>
+  {% endfor %}
+</section>
+{% if not user.is_authenticated %}<a href="{% url 'login' %}">Back to login</a>{% endif %}
+{% endblock %}

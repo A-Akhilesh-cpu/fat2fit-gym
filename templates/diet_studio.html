@@ -1,0 +1,10 @@
+{% load static %}<!doctype html>
+<html data-surface="studio" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ general_title }}</title>
+{% include 'diet_assets.html' %}
+<link rel="stylesheet" href="{% static 'checkbox.css' %}?v=3">
+<script defer src="{% static 'checkbox-press.js' %}"></script><link rel="stylesheet" href="{% static 'typography.css' %}"><link rel="stylesheet" href="{% static 'neumorphism.css' %}?v=241"><script src="{% static 'preview-theme.js' %}?v=2"></script><link rel="stylesheet" href="{% static 'palettes.css' %}?v=1"></head>
+<body><main style="padding:20px">{% include "back_arrow.html" %}
+<section class="titlebar">{% include "owner_clock.html" %}{% include "preview_theme_switch.html" %}
+<h1>{{ general_title }}</h1><p>Edit the foods, portions and daily targets for this template.</p></section>
+{% include "diet_builder.html" %}
+<footer class="workspace-footer">{% include "developer_credit.html" %}</footer></main></body></html>

@@ -1,0 +1,5 @@
+<div class="food-toolbar meal-actions">
+<a class="button meal-wa" href="{{ share.wa }}" target="_blank" rel="noopener noreferrer" {% if not share.wa %}hidden{% endif %}>{% include "wa_symbol.html" %} WhatsApp</a>
+<a class="button secondary meal-email" href="{{ share.email }}" {% if not share.email %}hidden{% endif %}>Email</a>
+<small {% if share.wa or share.email %}hidden{% endif %}>Add a valid WhatsApp number or email to the member profile.</small>
+</div>

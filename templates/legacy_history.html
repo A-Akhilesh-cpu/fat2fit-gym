@@ -1,0 +1,19 @@
+<section class="panel">
+  <h2>Previous software records</h2>
+  <p>Status at export · {{ member.legacy_status }}</p>
+  {% with dates=member.legacy_dates %}
+  <p>Original joining date · {{ dates.joined|date:"d M Y"|default:"Unrecorded" }}</p>
+  <p>Package start date · {{ dates.start|date:"d M Y"|default:"Unrecorded" }}<br>
+     Package end date · {{ dates.end|date:"d M Y"|default:"Unrecorded" }}</p>
+  {% endwith %}
+  {% if member.legacy_data.email %}<p>Email · {{ member.legacy_data.email }}</p>{% endif %}
+  {% if member.legacy_data.anniversary %}<p>Anniversary · {{ member.legacy_data.anniversary }}</p>{% endif %}
+  {% if member.legacy_data.remark %}<p>Remark · {{ member.legacy_data.remark }}</p>{% endif %}
+  {% if member.legacy_data.history %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Package</th><th>Start</th><th>End</th><th>Status</th><th>Trainer</th>{% if perms.gym.view_payment %}<th>List price</th><th>After discount</th><th>Paid</th><th>Balance</th>{% endif %}</tr></thead>
+    <tbody>{% for entry in member.legacy_data.history %}
+      <tr><td>{{ entry.plan }}</td><td>{{ entry.start }}</td><td>{{ entry.end }}</td><td>{{ entry.status }}</td><td>{{ entry.trainer|default:"—" }}</td>{% if perms.gym.view_payment %}<td>{{ entry.actual|floatformat:"2"|default:"—" }}</td><td>{{ entry.discounted|floatformat:"2"|default:"—" }}</td><td>{{ entry.paid|floatformat:"2"|default:"—" }}</td><td>{{ entry.balance|floatformat:"2"|default:"—" }}</td>{% endif %}</tr>
+    {% endfor %}</tbody>
+  </table></div>{% endif %}
+</section>

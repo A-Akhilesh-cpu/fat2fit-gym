@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "django",
+  "regions": [
+    "sin1"
+  ],
+  "functions": {
+    "config/wsgi.py": {
+      "maxDuration": 300
+    }
+  },
+  "buildCommand": "uv run --no-project --with-requirements requirements.txt python manage.py collectstatic --settings=config.production_settings --noinput",
+  "crons": [
+    {
+      "path": "/internal/backup/",
+      "schedule": "0 17 * * *"
+    },
+    {
+      "path": "/internal/backup/retry/",
+      "schedule": "0 18 * * *"
+    }
+  ]
+}

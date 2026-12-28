@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<p><a class="button secondary" href="{% url 'reader_pairing' %}">Automatic attendance setup</a></p>
+<section class="panel"><h2>Link a device code</h2><p>Choose the normal gym member who uses this code on the fingerprint machine.</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="action" value="map"><div class="form-grid">{{ mapping.as_p }}</div><button>Save member link</button></form>
+<details><summary>Saved links ({{ links|length }})</summary>{% for link in links %}<p>{{ link.device }} / {{ link.employee_code }} → {{ link.member.name }} · #{{ link.member.member_number }}</p>{% empty %}<p>No links yet.</p>{% endfor %}</details></section>
+<section class="panel"><h2>Upload punch report</h2><form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="action" value="preview">
+<label>eTimeTrackLite device-wise report (.xls)<input required type="file" name="report" accept=".xls"></label><div class="actions"><button>Preview punches</button></div></form></section>
+{% if rows %}<section class="panel table-wrap"><h2>Preview</h2><p>{{ eligible }} of {{ rows|length }} punches ready to import. Blank direction counts as a check-in.</p>
+<table><thead><tr><th>Device / code</th><th>Member</th><th>Punch time</th><th>Result</th></tr></thead><tbody>{% for row in rows %}<tr><td>{{ row.device }} / {{ row.code }}</td><td>{{ row.member.name|default:"—" }}</td><td>{{ row.when|date:"d M Y H:i:s" }}</td><td>{{ row.result }}</td></tr>{% endfor %}</tbody></table>
+<form method="post">{% csrf_token %}<input type="hidden" name="action" value="confirm"><input type="hidden" name="review" value="{{ review }}"><input type="hidden" name="token" value="{{ token }}"><div class="actions"><button {% if not eligible %}disabled{% endif %}>Confirm import</button></div></form></section>{% endif %}
+{% endblock %}

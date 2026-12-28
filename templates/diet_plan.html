@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block page_styles %}{% if selected or spt %}{% include "diet_assets.html" %}{% endif %}{% endblock %}
+{% block content %}
+<p class="muted">Plan meals, review nutrients and prepare a weekly message.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;text-align:center">
+<a class="button secondary" href="{% url 'diet_history' %}{% if spt %}?section=spt{% endif %}">Saved plans &amp; history</a>
+{% if user.is_superuser and not spt %}<a class="button secondary" href="{% url 'general_diets' %}">General diet plans</a>{% endif %}
+</div>
+{% if not spt and not selected %}
+<section class="panel">
+<h2>Select a member</h2>
+<form method="get" class="member-filters">
+<label>Search members<input type="search" name="q" value="{{ query }}" placeholder="Name, member number or phone"></label>
+{% if allow_spt %}<label>Section<select name="section"><option value="">All sections</option><option value="normal" {% if section == 'normal' %}selected{% endif %}>Normal gym</option><option value="spt" {% if section == 'spt' %}selected{% endif %}>SPT</option></select></label>{% endif %}
+<label>Per page<select name="per_page" onchange="this.form.requestSubmit()"><option>25</option><option {% if per_page == 50 %}selected{% endif %}>50</option></select></label>
+<button style="align-self:end" type="submit">Search</button></form>
+{% if results != None %}
+<p class="muted" style="margin:1.25rem 0 .5rem">{{ results.paginator.count }} matching members</p>{% for item in results %}<div class="list-row"><div>{{ item.name }}<small>#{{ item.member_number }} &middot; {{ item.get_section_display }}</small></div><a class="button secondary" href="?member={{ item.pk }}" aria-label="Select {{ item.name }}">Select</a></div>{% empty %}<p>No matching members.</p>{% endfor %}
+{% if results.has_other_pages %}<div class="actions">{% if results.has_previous %}<a href="?q={{ query|urlencode }}&amp;section={{ section|urlencode }}&amp;per_page={{ per_page }}&amp;page={{ results.previous_page_number }}">Previous</a>{% endif %} Page {{ results.number }} of {{ results.paginator.num_pages }} {% if results.has_next %}<a href="?q={{ query|urlencode }}&amp;section={{ section|urlencode }}&amp;per_page={{ per_page }}&amp;page={{ results.next_page_number }}">Next</a>{% endif %}</div>{% endif %}
+{% endif %}</section>
+{% else %}
+{% if selected %}<div class="list-row"><strong>{{ selected.name }} &middot; #{{ selected.member_number }}</strong><a href="{% url 'diet_plan' %}">Change member</a></div>{% endif %}
+{% include "diet_builder.html" %}
+{% endif %}
+{% endblock %}

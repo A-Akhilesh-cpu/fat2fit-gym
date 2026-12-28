@@ -1,0 +1,30 @@
+<section class="registration-packages">
+  <h2>Packages & payment <small>Optional</small></h2>
+  <p class="muted">Select the required gym, SPT session or locker package. SPT includes gym entry for its sessions and has no expiry. Leave all unchecked to register without a package. Money received is recorded on today's date.</p>
+  {% if lead %}<p class="notice">Joining SPT? Select Add Super Personal Training sessions below. This person will appear only in SPT members. Choose SPT or normal gym/personal training packages, not both.</p>{% endif %}
+  {% for package in packages %}
+  <section class="package-entry" data-package="{{ package.category }}">
+    <label class="check"><input type="checkbox" name="add_{{ package.category }}" id="add_{{ package.category }}" {% if package.selected %}checked{% endif %}> Add {{ package.label }}</label>
+    <fieldset {% if not package.selected %}disabled hidden{% endif %}>
+      <legend>{{ package.label }}</legend>
+      {{ package.form.non_field_errors }}
+      <div class="form-grid">
+        {% for field in package.form %}
+          {% if field.is_hidden %}{{ field }}{% else %}
+            {% if field.name == "start" %}<div class="package-dates">{% endif %}
+            {% include "form_field.html" %}
+            {% if field.name == "start" %}
+              <div class="field"><label for="{{ field.auto_id }}-end">End date</label>
+              {% if package.category == "spt" %}<output id="{{ field.auto_id }}-end">No expiry</output>
+              {% else %}<input id="{{ field.auto_id }}-end" type="date" data-package-end readonly>{% endif %}</div>
+              </div>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </div>
+      <p class="balance-preview" aria-live="polite">Remaining balance: <strong data-balance>—</strong></p>
+      {% if not package.form.fields.plan.queryset.exists %}<div class="notice warning">No available {{ package.label }} yet. {% if user.is_superuser %}<a href="/plans/new/" target="_blank" rel="noopener">Create a plan in a new tab</a>, then reload this form before entering details.{% else %}Ask the owner to create the approved plan.{% endif %}</div>{% endif %}
+    </fieldset>
+  </section>
+  {% endfor %}
+</section>

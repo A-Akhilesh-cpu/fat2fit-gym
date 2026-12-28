@@ -1,0 +1,37 @@
+<div class="workspace-tools" role="region" aria-label="Workspace toolbar">
+  <div class="quick-tools">
+    {% if perms.gym.add_member %}<a class="quick-icon" href="{% url 'member_new' %}" aria-label="Add member" title="Add member"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>{% endif %}
+    {% if perms.gym.add_lead %}<a class="quick-icon" href="{% url 'lead_new' %}" aria-label="Add lead" title="Add lead"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="7" r="3.5"/><path d="M8 20v-1a7 7 0 0 1 14 0v1M5 8v7M1.5 11.5h7"/></svg></a>{% endif %}
+  </div>
+  <div class="desk-search" role="search" data-url="{% url 'workspace_search' %}">
+    {% csrf_token %}
+    <button type="button" class="quick-icon search-toggle" aria-label="Open search" aria-controls="desk-query" aria-expanded="false" title="Search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    </button>
+    <input id="desk-query" type="search" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Search name, phone or ID" aria-label="Search workspace" role="combobox" aria-autocomplete="list" aria-controls="desk-results" aria-expanded="false">
+    <div class="desk-popup" hidden>
+      <div role="status"></div>
+      <div id="desk-results" role="listbox" aria-label="Search results"></div>
+    </div>
+  </div>
+  <div class="user-tools">
+    <a class="quick-icon" href="{% url 'gym_brochure' %}" target="_blank" rel="noopener noreferrer" aria-label="Open gym brochure in a new tab" title="Open gym brochure in a new tab">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+    </a>
+    {% include "owner_clock.html" %}
+    {% if not settings_page %}{% include "preview_theme_switch.html" %}{% endif %}
+    <button type="button" hidden class="quick-icon" data-fullscreen aria-label="Enter full screen" title="Enter full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button>
+    <details class="user-menu">
+      <summary aria-label="Account menu for {{ user.first_name|default:user.username }}">{% include "account_avatar.html" with person=user %}<strong>{{ user.first_name|default:user.username }}</strong><span aria-hidden="true">&#9662;</span></summary>
+      <div class="user-popover">
+        <div class="user-identity">{% include "account_avatar.html" with person=user %}<div><strong>{{ user.get_full_name|default:user.username }}</strong><small>{% if user.is_superuser %}Owner{% else %}Reception{% endif %} &middot; {{ gym_config.name }}</small></div></div>
+        <a href="{% url 'staff_shifts' %}">{% if user.is_superuser %}Staff shifts{% else %}Check in / Check out{% endif %}</a>
+        <a href="{% url 'workspace_settings' %}">Settings</a>
+        <a href="/password/">Change password</a>
+        {% if perms.gym.view_feedback %}<a href="{% url 'feedback_list' %}">Feedback</a>{% endif %}
+        {% if user.is_superuser %}<a href="/backups/">Finish day / backup</a>{% endif %}
+        <form method="post" action="{% if user.is_superuser and local_owner_backup %}{% url 'finish_local_day' %}{% else %}/logout/{% endif %}">{% csrf_token %}<button type="submit">Sign out</button></form>
+      </div>
+    </details>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+.connections .connection-row,.connections .connection-controls,.connections form {
+  display:flex; align-items:center; flex-wrap:wrap; gap:14px;
+}
+.connections .connection-row {justify-content:space-between; padding:8px 0}
+.connections .connection-row h2,.connections .connection-row form {margin:0}
+.connections .connection-row small {display:block; margin-top:5px}
+.connections form {margin:16px 0 6px; align-items:flex-end}
+.connections form p,.connections form label {flex:1 1 180px; min-width:0; margin:0}
+.connections form p select,.connections form p input,.connections form label input {display:block; width:100%; margin-top:6px}
+.connections form button {min-height:42px}
+.connections summary {cursor:pointer; font-weight:600; padding:10px 0}
+.connections .connection-state {
+  display:inline-flex; gap:7px; align-items:center; padding:5px 11px;
+  background:#fff1cf; color:#784600; font-size:13px; border-radius:20px;
+}
+.connections .connection-state:before {content:""; width:8px;height:8px;border-radius:50%;background:currentColor}
+.connections .connected {background:#ddf7e9; color:#09633a}
+.connections .connected:before {content:"✓"; width:auto;height:auto;background:none;font-weight:700}
+.connections:not(.card-grid) .panel + .panel {margin-top:16px}
+@media(max-width:650px){.connections form p,.connections form label{flex-basis:100%}}
+.pc-setup .pc-steps,#pc-live{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:20px;margin-top:22px}
+.pc-steps>div,#pc-live>div{min-width:0;overflow-wrap:anywhere}
+.pc-steps h3{margin:0 0 12px}
+.pc-setup #pair-pc{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0}
+.pc-setup #pair-pc input[type=checkbox]{display:inline-block;width:18px;height:18px;vertical-align:middle;margin:0 6px 0 0}
+.pc-setup [hidden]{display:none!important}
+.pc-setup #pc-code input,.pc-setup select{width:100%;margin:6px 0 12px}
+.pc-setup summary{font-size:.9rem;margin-top:10px}
+.pc-setup .button{white-space:normal;text-align:center}
+#pc-live{padding-top:18px;border-top:1px solid #98856055}
+#pc-live span{display:block;margin-top:6px}
+#pc-error:empty{display:none}
+#pc-result{font-weight:600}
+html[data-surface] main .pc-setup .password-field button.password-eye{top:auto;bottom:3px;min-height:36px;transform:none}
+.pc-setup #pair-pc .password-field input{margin-bottom:0}

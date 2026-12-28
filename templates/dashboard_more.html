@@ -1,0 +1,32 @@
+{% if perms.gym.view_member %}
+
+
+  <article><a class="metric-link" href="/members/?section=all&amp;status=all" aria-label="View total members"></a><span>Total members</span><strong class="{% if total_members == 0 %}metric-zero{% else %}metric-positive{% endif %}">{{ total_members }}</strong></article>
+  <article><a class="metric-link" href="/members/?status=none" aria-label="View members awaiting package"></a><span>Awaiting package</span><strong class="{% if no_plan_count == 0 %}metric-zero{% else %}metric-positive{% endif %}">{{ no_plan_count }}</strong></article>
+  <article><a class="metric-link" href="/memberships/?kind=expiry&amp;period=today" aria-label="View today's expiry"></a><span>Today's expiry</span><strong class="{% if expiry_today == 0 %}metric-zero{% else %}metric-positive{% endif %}">{{ expiry_today }}</strong></article>
+  <article><a class="metric-link" href="/memberships/?kind=expiry&amp;period=month" aria-label="View monthly expiry"></a><span>Monthly expiry</span><strong class="{% if expiry_month == 0 %}metric-zero{% else %}metric-positive{% endif %}">{{ expiry_month }}</strong></article>
+  <article><a class="metric-link" href="/memberships/?kind=new&amp;period=today" aria-label="View today's new memberships"></a><span>Today's new memberships</span><strong class="{% if new_today == 0 %}metric-zero{% else %}metric-positive{% endif %}">{{ new_today }}</strong></article>
+  <article><a class="metric-link" href="/memberships/?kind=new&amp;period=month" aria-label="View monthly new memberships"></a><span>Monthly new memberships</span><strong class="{% if new_month == 0 %}metric-zero{% else %}metric-positive{% endif %}">{{ new_month }}</strong></article>
+  <article><a class="metric-link" href="/memberships/?kind=renewals&amp;period=today" aria-label="View today's renewals"></a><span>Today's renewals</span><strong class="{% if renew_today == 0 %}metric-zero{% else %}metric-positive{% endif %}">{{ renew_today }}</strong></article>
+  <article><a class="metric-link" href="/memberships/?kind=renewals&amp;period=month" aria-label="View monthly renewals"></a><span>Monthly renewals</span><strong class="{% if renew_month == 0 %}metric-zero{% else %}metric-positive{% endif %}">{{ renew_month }}</strong></article>
+
+{% endif %}
+{% if perms.gym.view_membership or perms.gym.view_lead %}
+{% if perms.gym.view_membership %}<article><a class="metric-link" href="/payments/?dues=today#pending-balances" aria-label="View today's pending payments"></a><span>Today's pending payments</span><strong class="metric-zero">{{ pending_today_count }}</strong></article>{% endif %}
+{% if perms.gym.view_lead %}
+<article><a class="metric-link" href="/leads/?calls=today" aria-label="View today's lead reminders"></a><span>Today's lead reminders</span><strong class="{% if lead_calls_today == 0 %}metric-zero{% else %}metric-positive{% endif %}">{{ lead_calls_today }}</strong></article>
+<article><a class="metric-link" href="/leads/?period=month" aria-label="View monthly leads"></a><span>Monthly leads</span><strong class="{% if leads_month == 0 %}metric-zero{% else %}metric-positive{% endif %}">{{ leads_month }}</strong></article>
+<article><a class="metric-link" href="/leads/?period=year" aria-label="View yearly leads"></a><span>Yearly leads</span><strong class="{% if leads_year == 0 %}metric-zero{% else %}metric-positive{% endif %}">{{ leads_year }}</strong></article>
+{% endif %}{% endif %}
+{% if user.is_superuser %}
+
+
+
+<article><a class="metric-link" href="/trainers/?scope=today&amp;batch=morning#shift-records" aria-label="View trainers present this morning"></a><span>Morning trainers</span><strong class="{% if trainers_morning == 0 %}metric-zero{% else %}metric-positive{% endif %}">{{ trainers_morning }}</strong></article>
+<article><a class="metric-link" href="/trainers/?scope=today&amp;batch=evening#shift-records" aria-label="View trainers present this evening"></a><span>Evening trainers</span><strong class="{% if trainers_evening == 0 %}metric-zero{% else %}metric-positive{% endif %}">{{ trainers_evening }}</strong></article>
+
+{% endif %}
+
+<article><span>Today's store collection</span><strong>—</strong></article>
+<article><span>Monthly store collection</span><strong>—</strong></article>
+

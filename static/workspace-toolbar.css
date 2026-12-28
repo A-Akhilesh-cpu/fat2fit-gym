@@ -1,0 +1,79 @@
+.workspace-tools,.quick-tools,.user-tools,.user-menu summary,.user-identity {display:flex;align-items:center;gap:.45rem}
+.workspace-tools {container-type:inline-size;justify-content:space-between;position:relative;z-index:4;min-height:56px;box-sizing:border-box;padding:6px 10px;margin-bottom:16px;background:var(--paper,Canvas);color:var(--ink);border:1px solid var(--line);border-radius:14px}
+.user-tools {margin-inline-start:auto;justify-content:flex-end;max-width:100%}
+.workspace-tools .quick-icon,.user-menu summary {display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;box-sizing:border-box;padding:6px;color:inherit;background:transparent;border:0;border-radius:8px;box-shadow:none;cursor:pointer}
+.workspace-tools .quick-icon:hover,.user-menu summary:hover,.user-popover a:hover,.user-popover button:hover {background:var(--well)}
+.workspace-tools [hidden] {display:none}
+.quick-icon svg {width:21px;height:21px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.user-menu {position:relative}
+.user-menu summary {list-style:none}
+.user-menu summary::-webkit-details-marker {display:none}
+.user-menu summary strong {max-width:10rem;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.account-avatar {width:30px;height:30px;display:inline-grid;place-items:center;object-fit:cover;vertical-align:middle;border-radius:50%;background:#ffe2a2;color:#513509;font-weight:700}
+.user-popover {position:absolute;right:0;top:calc(100% + 5px);width:min(240px,76vw);padding:.4rem;background:var(--panel,Canvas);border:1px solid var(--line);border-radius:12px;box-shadow:0 7px 22px #0002}
+.user-identity {padding:.65rem .45rem;gap:.65rem;border-bottom:1px solid var(--line);margin-bottom:.3rem;overflow-wrap:anywhere}
+.user-identity .account-avatar {width:48px;height:48px;flex:none}
+.user-identity small {display:block;color:var(--muted)}
+.user-popover a,.user-popover button {display:block;width:100%;padding:.55rem .65rem;text-align:left;color:inherit;background:transparent;border:0;box-shadow:none;border-radius:6px;font:inherit}
+.user-popover form {margin:0}
+
+@media screen {
+  html[data-surface=desk] main:has(> .workspace-tools) {padding-block-start:17px}
+}
+.workspace-tools .quick-tools,.workspace-tools .user-tools {gap:4px}
+.workspace-tools .quick-icon {width:38px;flex:none}
+.workspace-tools .owner-clock {margin:0}
+.workspace-tools .user-menu {border-inline-start:1px solid var(--line);padding-inline-start:8px;margin-inline-start:4px}
+html[data-surface] .workspace-tools button.theme-switch {height:36px;box-sizing:border-box;box-shadow:none}
+@container (max-width:540px) {
+  .workspace-tools .user-menu summary strong {max-width:6em}
+  html[data-surface] .workspace-tools button.theme-switch {font-size:0;gap:0;padding-inline:5px}
+}
+@container (max-width:385px) {
+  .workspace-tools .user-menu summary strong,.workspace-tools .user-menu summary > span:last-child {display:none}
+  .workspace-tools .user-menu {margin:0;padding:0;border:0}
+  .workspace-tools .user-tools,.workspace-tools .quick-tools {gap:1px}
+}
+@container (max-width:245px) {
+  .workspace-tools .quick-icon,.workspace-tools .owner-clock summary,.workspace-tools .user-menu summary {min-width:29px;width:29px;padding:2px}
+  .workspace-tools .user-tools {flex-wrap:wrap}
+}
+
+html[data-surface] .contact-title {display:flex;align-items:center;gap:8px;min-width:0}
+html[data-surface] .contact-title h2 {margin:0}
+html[data-surface] :is(a,button).wa-action {
+  display:inline-grid;place-items:center;vertical-align:middle;flex:0 0 36px;
+  width:36px;height:36px;min-height:36px;min-width:36px;padding:0;margin:0 2px;
+  border:0;border-radius:50%;background:transparent;color:#11844d;box-shadow:none;text-decoration:none;
+}
+html[data-surface] .wa-action svg {display:block;width:23px;height:23px}
+html[data-surface][data-theme="dark"] .wa-action {color:#6be6a5}
+html[data-surface] .wa-action:is(:hover,:focus-visible) {background:rgba(24,173,97,.13);box-shadow:none;transform:none}
+html[data-surface] .wa-action:focus-visible {outline:2px solid currentColor}
+html[data-surface] button.brochure-share {background:none;box-shadow:none;color:inherit;border:0;font-size:.85rem;padding:.4rem;text-decoration:underline}
+html[data-surface] .brochure-share[hidden] {display:none}
+@media print {.wa-action {display:none!important}}
+
+.workspace-tools {flex-wrap:wrap}
+.desk-search {position:relative;flex:1 1 38px;min-width:38px;max-width:32rem}
+html[data-surface] .workspace-tools .desk-search .search-toggle {position:absolute;left:0;top:0;z-index:1;width:38px;height:38px;min-width:0;padding:6px;border:0;background:transparent;box-shadow:none;color:inherit}
+html[data-surface] .workspace-tools .desk-search .search-toggle:hover {background:var(--well)}
+.desk-search input[type=search] {visibility:hidden;clip-path:inset(-5px 100% -5px -5px round 12px);transition:clip-path .22s ease,visibility 0s .22s}
+.desk-search.is-open input[type=search] {visibility:visible;clip-path:inset(-5px round 12px);transition-delay:0s}
+@media(prefers-reduced-motion:reduce){.desk-search input[type=search]{transition:none}}
+html[data-surface] .workspace-tools .desk-search input[type=search] {box-sizing:border-box;width:100%;min-width:0;height:38px;margin:0;padding:0 10px 0 38px;background:var(--well);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:none;font-size:14px}
+.desk-search:focus-within input[type=search] {outline:2px solid var(--accent,currentColor);outline-offset:1px}
+.desk-popup {position:absolute;top:calc(100% + 8px);left:0;width:max(100%,20rem);max-height:min(55dvh,26rem);overflow:auto;overscroll-behavior:contain;box-sizing:border-box;background:var(--paper,Canvas);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px #0002;padding:6px;z-index:5}
+.desk-popup [role=status]:not(:empty) {padding:10px;color:var(--muted);font-size:14px}
+html[data-surface] .desk-popup a {display:grid;gap:3px;padding:10px 12px;color:inherit;text-decoration:none;border-radius:9px;overflow-wrap:anywhere}
+.desk-popup a small {color:var(--muted)}
+html[data-surface] .desk-popup a:is(:hover,[aria-selected=true]) {background:var(--well);outline:1px solid var(--line)}
+@container (max-width:675px) {
+  .workspace-tools:has(.desk-search.is-open) > :is(.quick-tools,.user-tools) {display:none}
+  .desk-search.is-open {max-width:none}
+  .desk-popup {width:100%}
+  html[data-surface] .workspace-tools .desk-search input[type=search] {font-size:16px}
+}
+@container (max-width:350px) {
+  html[data-surface=desk] .workspace-tools :is(.quick-icon,.owner-clock summary,.user-menu summary) {width:9.8cqw}
+}

@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="panel"><h2>Trainer directory</h2>{% for trainer in trainers %}<div class="list-row"><strong>{{ trainer.name }}</strong><span>{{ trainer.phone }}</span></div>{% empty %}<p>No active trainers.</p>{% endfor %}</section>{% endblock %}

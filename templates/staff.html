@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'staff-layout.css' %}?v=5">
+{% if request.GET.create == '1' or form.is_bound %}
+<div class="notice staff-intro">
+  <div>Select the sections and actions for each staff account. Trainer directory access shows names and phone numbers. Only the owner can review or change trainer attendance.</div>
+  <a href="{% url 'staff' %}">← Back to accounts</a>
+</div>
+<section class="panel"><h2>Create reception account</h2><form method="post" enctype="multipart/form-data">{% csrf_token %}{% include "fields.html" %}
+{% include "staff_permissions.html" %}
+<div class="actions"><button>Create account</button><a href="{% url 'staff' %}">Cancel</a></div></form></section>
+{% else %}
+<div class="shift-heading">
+  <h2>Staff accounts ({{ rows|length }})</h2>
+  <div class="shift-month">
+    <a class="button secondary" href="{% url 'staff_shifts' %}">Staff attendance &amp; salary</a>
+    <a class="button" href="{% url 'staff' %}?create=1">+ Create account</a>
+  </div>
+</div>
+{% for item in rows %}
+<details class="panel staff-account">
+  <summary>
+    {% include "account_avatar.html" with person=item %}
+    <strong>{{ item.username }}</strong>
+    {% if not item.is_active %}<small>Disabled</small>{% endif %}
+    <span class="account-toggle"><span>View</span><span>Close</span></span>
+  </summary>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="user_id" value="{{ item.pk }}"><div class="form-grid"><label>Update staff photo<input type="file" name="photo" accept="image/*"></label><label>Username<input name="username" required maxlength="150" value="{{ item.username }}"></label><label>First name<input name="first_name" maxlength="150" value="{{ item.first_name }}"></label><label>Last name<input name="last_name" maxlength="150" value="{{ item.last_name }}"></label><label>Email<input type="email" name="email" value="{{ item.email }}"></label></div><label class="check"><input type="checkbox" name="active" {% if item.is_active %}checked{% endif %}> Account enabled</label>
+{% include "staff_permissions.html" %}
+<div class="actions"><button name="save_access" value="1">Save changes</button><a href="{% url 'staff_password' item.pk %}">Change password</a></div></form></details>
+{% empty %}
+<p class="panel">No staff accounts yet. Select Create account to add your first receptionist.</p>
+{% endfor %}
+{% endif %}
+<script defer src="{% static 'staff-permissions.js' %}"></script>
+{% endblock %}

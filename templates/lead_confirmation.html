@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load gym_tags %}
+{% block content %}<section class="panel"><h2>{{ lead.name }}</h2>
+<div class="actions">
+{% if not lead.member_id %}
+  {% lead_contact lead show_button=True %}
+  {% if perms.gym.view_lead and perms.gym.view_member and perms.gym.add_member %}
+    <a class="button secondary" href="{% url 'convert' lead.pk %}">Convert to member</a>
+  {% endif %}
+{% elif perms.gym.view_member %}
+  <a href="{% url 'member' lead.member_id %}">Open member</a>
+{% endif %}
+</div>
+<a href="{% url 'lead_new' %}">Add another lead</a></section>{% endblock %}

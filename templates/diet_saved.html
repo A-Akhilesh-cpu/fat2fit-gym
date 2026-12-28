@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% load gym_tags %}{% block content %}
+<section class="panel"><h2>{{ saved.member_name }} · #{{ saved.member.member_number }}</h2>
+<p>{{ saved.start|date:'d M Y' }} – {{ saved.end|date:'d M Y' }} · {% if saved.approved %}Approved{% else %}Draft{% endif %} · Version #{{ saved.pk }}</p>
+<p class="muted">Saved {{ saved.created_at|date:'d M Y H:i' }} by {{ saved.created_by.get_username }}. This saved version will not change.</p>
+<div class="actions">{% if saved.approved %}{% diet_whatsapp saved as wa_url %}{% include "whatsapp_action.html" with url=wa_url label="Send diet plan on WhatsApp" only %}{% endif %}{% if not saved.member.archived %}<a class="button" href="{% if saved.member.section == "spt" %}{% url 'spt_food' %}{% else %}{% url 'diet_plan' %}{% endif %}?plan={{ saved.pk }}">Open as editable draft</a>{% endif %}<a href="{% url 'diet_history' %}?member={{ saved.member_id }}">Member's plan history</a></div>
+<p>Weight used: {{ saved.state.weight }} kg · {{ saved.state.goal }} · {{ saved.state.diet }}</p>
+<p>Daily targets: {{ saved.state.targets.kcal }} kcal · Protein {{ saved.state.targets.protein }} g · Carbs {{ saved.state.targets.carbs }} g · Fat {{ saved.state.targets.fat }} g · Fibre {{ saved.state.targets.fibre }} g · Water {{ saved.state.targets.water }} L</p>
+{% if saved.state.allergies %}<p>Allergies / avoid: {{ saved.state.allergies }}</p>{% endif %}
+{% if saved.state.notes %}<p>Notes: {{ saved.state.notes|linebreaksbr }}</p>{% endif %}
+<p class="muted">Opening for editing uses the current food catalogue and requires a fresh review. Nothing has been sent on WhatsApp.</p></section>
+{% for day in days %}<section class="panel"><h2>Day {{ day.number }}</h2>{% for meal in day.meals %}<h3>{{ meal.name }}</h3><ul>{% for food in meal.foods %}<li>{{ food.name }} · {{ food.grams }} g · {{ food.detail }}</li>{% empty %}<li>Not planned</li>{% endfor %}</ul>{% endfor %}</section>{% endfor %}
+{% endblock %}

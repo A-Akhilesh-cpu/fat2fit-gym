@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load gym_tags %}{% block content %}<div class="toolbar"><p class="muted">{% if filtered %}{{ title }}. <a href="/leads/">Show all leads</a>{% else %}Capture interest. Follow up. Welcome a new member.{% endif %}</p>{% if perms.gym.add_lead %}<a class="button" href="/leads/new/">+ Add lead</a>{% endif %}</div><div class="card-grid">{% for item in rows %}<article class="panel" id="lead-{{ item.pk }}"><div class="person"><img class="avatar" src="{% url 'photo' 'lead' item.pk %}" alt="{{ item.name }}"><div><h2>{{ item.name }}</h2><small>{{ item.phone }}</small></div></div><p>{{ item.interested_plan }}</p>{% if item.goal %}<p class="muted">{{ item.goal }}</p>{% endif %}{% if item.next_call %}<p>Next call: <strong>{{ item.next_call|date:"d M Y" }}</strong></p>{% endif %}{% if item.notes %}<p>{{ item.notes|linebreaksbr }}</p>{% endif %}<div class="actions">{% if item.member_id %}<span class="badge">Joined</span>{% if perms.gym.view_member %}<a href="{% url 'member' item.member_id %}">Open member →</a>{% endif %}{% else %}{% if perms.gym.change_lead %}<a href="{% url 'lead_edit' item.pk %}">Edit / follow up</a>{% endif %} {% lead_contact item show_button=True %}{% if perms.gym.view_member and perms.gym.add_member %}<a class="button secondary" href="{% url 'convert' item.pk %}">Convert to member</a>{% endif %}{% endif %}</div>
+{% if perms.gym.delete_lead and not item.member_id %}
+<details class="lead-delete" style="margin-top:1rem">
+  <summary class="button secondary">Delete lead</summary>
+  <form method="post" action="{% url 'lead_delete' item.pk %}">
+    {% csrf_token %}
+    <p>Permanently delete <strong>{{ item.name }}</strong>, their photo and follow-up notes?</p>
+    <div class="actions">
+      <button type="button" class="secondary" data-cancel-lead>Cancel</button>
+      <button type="submit" name="confirm" value="{{ item.pk }}">Delete permanently</button>
+    </div>
+  </form>
+</details>
+{% endif %}
+</article>{% empty %}<section class="panel empty">No leads yet.</section>{% endfor %}</div>{% endblock %}

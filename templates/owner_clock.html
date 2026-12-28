@@ -1,0 +1,12 @@
+{% if user.is_authenticated %}{% load static %}
+<details class="owner-clock" style="position:relative">
+  <summary aria-label="Show date and time" title="Date and time" style="cursor:pointer;display:grid;place-items:center;width:38px;height:38px">
+    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></svg>
+  </summary>
+  <div class="panel" style="position:absolute;right:0;top:100%;z-index:10;min-width:max-content;padding:1rem">
+    <strong data-owner-date></strong><div data-owner-time></div>
+  </div>
+</details>
+{% if user.is_superuser and local_owner_backup %}<form hidden id="owner-backup-heartbeat" action="{% url 'backup_heartbeat' %}">{% csrf_token %}</form>{% endif %}
+<script defer src="{% static 'owner-clock.js' %}"></script>
+{% endif %}

@@ -1,0 +1,15 @@
+<div class="photo-camera">
+  <div class="actions"><button type="button" class="secondary" id="open-camera">Take photo</button></div>
+  <small id="camera-status" role="status" aria-live="polite">Use the connected camera or upload a photo above.</small>
+  <img id="selected-photo" class="portrait" hidden alt="Selected registration photo">
+  <section id="camera-panel" hidden aria-label="Camera photo capture">
+    <video id="camera-video" autoplay playsinline muted aria-label="Live camera preview"></video>
+    <img id="camera-preview" hidden alt="Captured photo to review">
+    <div class="actions">
+      <button type="button" id="capture-photo" disabled>Capture</button>
+      <button type="button" id="use-photo" hidden>Use this photo</button>
+      <button type="button" class="secondary" id="retake-photo" hidden>Retake</button>
+      <button type="button" class="secondary" id="cancel-camera">Cancel camera</button>
+    </div>
+  </section>
+</div>

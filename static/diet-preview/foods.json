@@ -1,0 +1,4133 @@
+[
+  {
+    "id": "egg",
+    "name": "Boiled egg",
+    "emoji": "🥚",
+    "detail": "Eggs • peeled, cooked",
+    "kcal": 155,
+    "protein": 12.6,
+    "carbs": 1.12,
+    "fat": 10.6,
+    "fibre": 0.0,
+    "tags": [
+      "Protein",
+      "B12"
+    ],
+    "diet": "egg",
+    "portion": 100,
+    "groups": [
+      "Eggs & meat"
+    ],
+    "units": {
+      "g": 1,
+      "piece": 50
+    },
+    "micros": {
+      "calcium": 50.0,
+      "iron": 1.19,
+      "b12": 1.11,
+      "vitaminC": 0.0
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "173424",
+      "description": "Egg, whole, cooked, hard-boiled",
+      "url": "https://fdc.nal.usda.gov/food-details/173424/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "USDA large hard-boiled egg: 50 g edible weight. Actual eggs vary; weigh for accuracy."
+  },
+  {
+    "id": "oats",
+    "name": "Oats",
+    "emoji": "🌾",
+    "detail": "Plain whole oats • dry weight (not cooked porridge)",
+    "kcal": 389,
+    "protein": 16.9,
+    "carbs": 66.3,
+    "fat": 6.9,
+    "fibre": 10.6,
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Iron"
+    ],
+    "diet": "vegan",
+    "portion": 50,
+    "groups": [
+      "Grains"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 54.0,
+      "iron": 4.72,
+      "b12": 0.0,
+      "vitaminC": 0.0
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "169705",
+      "description": "Oats (Includes foods for USDA's Food Distribution Program)",
+      "url": "https://fdc.nal.usda.gov/food-details/169705/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "curd",
+    "name": "Plain curd",
+    "emoji": "🥛",
+    "detail": "Plain whole-milk yogurt reference • unsweetened; dairy",
+    "kcal": 61.0,
+    "protein": 3.47,
+    "carbs": 4.66,
+    "fat": 3.25,
+    "fibre": 0.0,
+    "tags": [
+      "Calcium",
+      "B12"
+    ],
+    "diet": "veg",
+    "portion": 150,
+    "groups": [
+      "Dairy",
+      "Veg protein"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 121,
+      "iron": 0.05,
+      "b12": 0.37,
+      "vitaminC": 0.5
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "171284",
+      "description": "Yogurt, plain, whole milk",
+      "url": "https://fdc.nal.usda.gov/food-details/171284/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "paneer",
+    "name": "Paneer",
+    "emoji": "🧀",
+    "detail": "Plain paneer • uncooked edible weight; NIN average, brand fat content varies",
+    "kcal": 305.45,
+    "protein": 18.86,
+    "carbs": 2.41,
+    "fat": 24.78,
+    "fibre": 0,
+    "tags": [
+      "Protein",
+      "Calcium"
+    ],
+    "diet": "veg",
+    "portion": 100,
+    "groups": [
+      "Dairy",
+      "Veg protein"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 476,
+      "iron": 0.9
+    },
+    "status": "reference",
+    "source": {
+      "label": "ICMR–NIN IFCT 2017",
+      "record": "L003",
+      "description": "Paneer",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=57",
+      "checked": "2026-11-01"
+    },
+    "note": "Energy 1278 kJ ÷ 4.184. Carbs include fibre: available carbohydrate 2.41 g + dietary fibre 0 g. IFCT Table 1 blank entries mean below detectable limit and are represented as 0, not laboratory proof of absolute zero.",
+    "portionNote": "Weigh the edible portion in the stated raw/cooked condition.",
+    "evidence": {
+      "protein": 18.86,
+      "fat": 24.78,
+      "fibre": 0,
+      "availableCarbs": 2.41,
+      "energyKJ": 1278,
+      "pdfPage": 57
+    },
+    "mineralSource": {
+      "label": "IFCT Table 5 calcium/iron (mg per 100 g)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=183"
+    }
+  },
+  {
+    "id": "dal",
+    "name": "Cooked lentils",
+    "emoji": "🥣",
+    "detail": "Boiled • no added oil",
+    "kcal": 116,
+    "protein": 9.02,
+    "carbs": 20.1,
+    "fat": 0.38,
+    "fibre": 7.9,
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Iron"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "groups": [
+      "Beans & pulses",
+      "Veg protein"
+    ],
+    "units": {
+      "g": 1,
+      "cup": 198.0
+    },
+    "micros": {
+      "calcium": 19.0,
+      "iron": 3.33,
+      "b12": 0.0,
+      "vitaminC": 1.5
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "172421",
+      "description": "Lentils, mature seeds, cooked, boiled, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/172421/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Source reference cup: 198.0 g. Not an Indian katori; weigh your actual serving."
+  },
+  {
+    "id": "rice",
+    "name": "Cooked rice",
+    "emoji": "🍚",
+    "detail": "Plain • cooked weight",
+    "kcal": 130,
+    "protein": 2.69,
+    "carbs": 28.2,
+    "fat": 0.28,
+    "fibre": 0.4,
+    "tags": [
+      "Carbs"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "groups": [
+      "Grains"
+    ],
+    "units": {
+      "g": 1,
+      "cup": 158.0
+    },
+    "micros": {
+      "calcium": 10.0,
+      "iron": 0.2,
+      "b12": 0.0,
+      "vitaminC": 0.0
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "169757",
+      "description": "Rice, white, long-grain, regular, unenriched, cooked without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/169757/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Source reference cup: 158.0 g. Not an Indian katori; weigh your actual serving."
+  },
+  {
+    "id": "chicken",
+    "name": "Chicken breast",
+    "emoji": "🍗",
+    "detail": "Roasted • edible meat only, bones and skin excluded; no added oil",
+    "kcal": 165,
+    "protein": 31.0,
+    "carbs": 0.0,
+    "fat": 3.57,
+    "fibre": 0.0,
+    "tags": [
+      "Protein",
+      "B12"
+    ],
+    "diet": "nonveg",
+    "portion": 150,
+    "groups": [
+      "Eggs & meat"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 15.0,
+      "iron": 1.04,
+      "b12": 0.34,
+      "vitaminC": 0.0
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "171477",
+      "description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+      "url": "https://fdc.nal.usda.gov/food-details/171477/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "banana",
+    "name": "Banana",
+    "emoji": "🍌",
+    "detail": "Peeled edible weight",
+    "kcal": 89.0,
+    "protein": 1.09,
+    "carbs": 22.8,
+    "fat": 0.33,
+    "fibre": 2.6,
+    "tags": [
+      "Carbs"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "groups": [
+      "Fruits"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 5.0,
+      "iron": 0.26,
+      "b12": 0.0,
+      "vitaminC": 8.7
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "173944",
+      "description": "Bananas, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/173944/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "almond",
+    "name": "Almonds",
+    "emoji": "🥜",
+    "detail": "Plain • nut allergen",
+    "kcal": 579,
+    "protein": 21.2,
+    "carbs": 21.6,
+    "fat": 49.9,
+    "fibre": 12.5,
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Calcium",
+      "Iron"
+    ],
+    "diet": "vegan",
+    "portion": 20,
+    "groups": [
+      "Nuts & seeds",
+      "Veg protein"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 269,
+      "iron": 3.71,
+      "b12": 0.0,
+      "vitaminC": 0.0
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "170567",
+      "description": "Nuts, almonds",
+      "url": "https://fdc.nal.usda.gov/food-details/170567/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "spinach",
+    "name": "Spinach",
+    "emoji": "🥬",
+    "detail": "Cooked • drained, no oil",
+    "kcal": 23.0,
+    "protein": 2.97,
+    "carbs": 3.75,
+    "fat": 0.26,
+    "fibre": 2.4,
+    "tags": [
+      "Calcium",
+      "Iron"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "groups": [
+      "Vegetables"
+    ],
+    "units": {
+      "g": 1,
+      "cup": 180.0
+    },
+    "micros": {
+      "calcium": 136,
+      "iron": 3.57,
+      "b12": 0.0,
+      "vitaminC": 9.8
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "168463",
+      "description": "Spinach, cooked, boiled, drained, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/168463/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Source reference cup: 180.0 g. Not an Indian katori; weigh your actual serving."
+  },
+  {
+    "id": "tofu",
+    "name": "Tofu",
+    "emoji": "🍲",
+    "detail": "Firm tofu • calcium-sulfate set, raw weight; soy allergen",
+    "kcal": 144,
+    "protein": 17.3,
+    "carbs": 2.78,
+    "fat": 8.72,
+    "fibre": 2.3,
+    "tags": [
+      "Protein",
+      "Calcium",
+      "Iron"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "groups": [
+      "Veg protein"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 683,
+      "iron": 2.66,
+      "b12": 0.0,
+      "vitaminC": 0.2
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "172475",
+      "description": "Tofu, raw, firm, prepared with calcium sulfate",
+      "url": "https://fdc.nal.usda.gov/food-details/172475/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "orange",
+    "name": "Orange",
+    "emoji": "🍊",
+    "detail": "Peeled edible weight",
+    "kcal": 47.0,
+    "protein": 0.94,
+    "carbs": 11.8,
+    "fat": 0.12,
+    "fibre": 2.4,
+    "tags": [
+      "Vitamin C"
+    ],
+    "diet": "vegan",
+    "portion": 130,
+    "groups": [
+      "Fruits"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 40.0,
+      "iron": 0.1,
+      "b12": 0.0,
+      "vitaminC": 53.2
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "169097",
+      "description": "Oranges, raw, all commercial varieties",
+      "url": "https://fdc.nal.usda.gov/food-details/169097/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "soy-chunks",
+    "name": "Soya chunks (Proveda reference)",
+    "emoji": "🫘",
+    "detail": "Dry uncooked chunks • manufacturer reference; match your packet label",
+    "kcal": 345,
+    "protein": 52,
+    "carbs": 33,
+    "fat": 0.5,
+    "fibre": 13,
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre"
+    ],
+    "diet": "vegan",
+    "portion": 40,
+    "groups": [
+      "Veg protein",
+      "Beans & pulses"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {},
+    "status": "label",
+    "source": {
+      "label": "Proveda manufacturer nutrition sheet",
+      "record": "Page 3",
+      "description": "Uncooked soya chunks, per 100 g",
+      "url": "https://provedaindia.com/images/module/Soya-Chunks.pdf#page=3",
+      "checked": "2026-11-01"
+    },
+    "note": "Published manufacturer figures, not independent testing. Not interchangeable with cooked weight or another brand. No therapeutic claims from this leaflet are used.",
+    "portionNote": "Weigh dry chunks before soaking."
+  },
+  {
+    "id": "chickpeas",
+    "name": "Chickpeas / Kabuli chana",
+    "emoji": "🫘",
+    "detail": "Boiled, drained • no oil",
+    "kcal": 164,
+    "protein": 8.86,
+    "carbs": 27.4,
+    "fat": 2.59,
+    "fibre": 7.6,
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Iron"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "groups": [
+      "Beans & pulses",
+      "Veg protein"
+    ],
+    "units": {
+      "g": 1,
+      "cup": 164.0
+    },
+    "micros": {
+      "calcium": 49.0,
+      "iron": 2.89,
+      "b12": 0.0,
+      "vitaminC": 1.3
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "173757",
+      "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/173757/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Source reference cup: 164.0 g. Not an Indian katori; weigh your actual serving."
+  },
+  {
+    "id": "rajma",
+    "name": "Rajma / Kidney beans",
+    "emoji": "🫘",
+    "detail": "Fully cooked, drained • no oil",
+    "kcal": 127,
+    "protein": 8.67,
+    "carbs": 22.8,
+    "fat": 0.5,
+    "fibre": 7.4,
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Iron"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "groups": [
+      "Beans & pulses",
+      "Veg protein"
+    ],
+    "units": {
+      "g": 1,
+      "cup": 177.0
+    },
+    "micros": {
+      "calcium": 28.0,
+      "iron": 2.94,
+      "b12": 0.0,
+      "vitaminC": 1.2
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "175194",
+      "description": "Beans, kidney, red, mature seeds, cooked, boiled, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/175194/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Source reference cup: 177.0 g. Not an Indian katori; weigh your actual serving."
+  },
+  {
+    "id": "moong",
+    "name": "Moong beans",
+    "emoji": "🫘",
+    "detail": "Boiled • no oil",
+    "kcal": 105,
+    "protein": 7.02,
+    "carbs": 19.2,
+    "fat": 0.38,
+    "fibre": 7.6,
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "groups": [
+      "Beans & pulses",
+      "Veg protein"
+    ],
+    "units": {
+      "g": 1,
+      "cup": 202.0
+    },
+    "micros": {
+      "calcium": 27.0,
+      "iron": 1.4,
+      "b12": 0.0,
+      "vitaminC": 1.0
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "174257",
+      "description": "Mung beans, mature seeds, cooked, boiled, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/174257/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Source reference cup: 202.0 g. Not an Indian katori; weigh your actual serving."
+  },
+  {
+    "id": "roasted-chana",
+    "name": "Roasted chana",
+    "emoji": "🫘",
+    "detail": "Plain roasted chana • packet label needed before use",
+    "kcal": null,
+    "protein": null,
+    "carbs": null,
+    "fat": null,
+    "fibre": null,
+    "tags": [],
+    "diet": "vegan",
+    "portion": 30,
+    "groups": [
+      "Beans & pulses",
+      "Veg protein"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {},
+    "status": "pending",
+    "source": {
+      "label": "Verification pending",
+      "record": "No reliable complete match",
+      "description": "Earlier sample values removed",
+      "url": "https://agritech.tnau.ac.in/postharvest/pht_pulses_composition.html",
+      "checked": "2026-11-01"
+    },
+    "note": "The accessible TNAU row has an inconsistent carbohydrate entry. Do not substitute raw chickpea values or crude fibre for dietary fibre. Add a matching packet label before enabling.",
+    "portionNote": "Unavailable for new meal selections until verified."
+  },
+  {
+    "id": "tempeh",
+    "name": "Tempeh",
+    "emoji": "🍲",
+    "detail": "Cooked • plain soy",
+    "kcal": 195,
+    "protein": 19.9,
+    "carbs": 7.62,
+    "fat": 11.4,
+    "fibre": null,
+    "tags": [
+      "Protein",
+      "Iron"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "groups": [
+      "Veg protein"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 96.0,
+      "iron": 2.13,
+      "b12": 0.14,
+      "vitaminC": null
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "172467",
+      "description": "Tempeh, cooked",
+      "url": "https://fdc.nal.usda.gov/food-details/172467/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "peas",
+    "name": "Green peas",
+    "emoji": "🫛",
+    "detail": "Boiled • no oil",
+    "kcal": 84.0,
+    "protein": 5.36,
+    "carbs": 15.6,
+    "fat": 0.22,
+    "fibre": 5.5,
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Vitamin C"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "groups": [
+      "Vegetables",
+      "Beans & pulses"
+    ],
+    "units": {
+      "g": 1,
+      "cup": 160.0
+    },
+    "micros": {
+      "calcium": 27.0,
+      "iron": 1.54,
+      "b12": 0.0,
+      "vitaminC": 14.2
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "170420",
+      "description": "Peas, green, cooked, boiled, drained, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/170420/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Source reference cup: 160.0 g. Not an Indian katori; weigh your actual serving."
+  },
+  {
+    "id": "brown-rice",
+    "name": "Brown rice",
+    "emoji": "🍚",
+    "detail": "Cooked • plain",
+    "kcal": 123,
+    "protein": 2.74,
+    "carbs": 25.6,
+    "fat": 0.97,
+    "fibre": 1.6,
+    "tags": [
+      "Carbs"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "groups": [
+      "Grains"
+    ],
+    "units": {
+      "g": 1,
+      "cup": 202.0
+    },
+    "micros": {
+      "calcium": 3.0,
+      "iron": 0.56,
+      "b12": 0.0,
+      "vitaminC": 0.0
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "169704",
+      "description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+      "url": "https://fdc.nal.usda.gov/food-details/169704/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Source reference cup: 202.0 g. Not an Indian katori; weigh your actual serving."
+  },
+  {
+    "id": "quinoa",
+    "name": "Quinoa",
+    "emoji": "🌾",
+    "detail": "Cooked • plain",
+    "kcal": 120,
+    "protein": 4.4,
+    "carbs": 21.3,
+    "fat": 1.92,
+    "fibre": 2.8,
+    "tags": [
+      "Carbs"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "groups": [
+      "Grains"
+    ],
+    "units": {
+      "g": 1,
+      "cup": 185.0
+    },
+    "micros": {
+      "calcium": 17.0,
+      "iron": 1.49,
+      "b12": 0.0,
+      "vitaminC": 0.0
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "168917",
+      "description": "Quinoa, cooked",
+      "url": "https://fdc.nal.usda.gov/food-details/168917/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Source reference cup: 185.0 g. Not an Indian katori; weigh your actual serving."
+  },
+  {
+    "id": "roti",
+    "name": "Chapati / Roti (no oil)",
+    "emoji": "🫓",
+    "detail": "Calculated recipe • cooked weight; fixed ingredient/oil amounts below",
+    "kcal": 213.51,
+    "protein": 7.05,
+    "carbs": 50.35,
+    "fat": 1.02,
+    "fibre": 7.57,
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Iron"
+    ],
+    "diet": "vegan",
+    "portion": 80,
+    "groups": [
+      "Indian meals",
+      "Grains"
+    ],
+    "units": {
+      "g": 1,
+      "piece": 50
+    },
+    "status": "recipe",
+    "micros": {
+      "calcium": 20.63,
+      "iron": 2.73,
+      "b12": null,
+      "vitaminC": null
+    },
+    "recipe": {
+      "ingredients": [
+        {
+          "id": "atta",
+          "name": "Whole-wheat atta",
+          "grams": 100,
+          "source": {
+            "label": "ICMR–NIN IFCT 2017",
+            "record": "A019",
+            "description": "Wheat flour, atta",
+            "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=42",
+            "checked": "2026-11-01"
+          }
+        }
+      ],
+      "finishedWeight": 150
+    },
+    "source": {
+      "label": "Calculated from listed source ingredients",
+      "record": "Recipe estimate",
+      "description": "Chapati / Roti (no oil)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf",
+      "checked": "2026-11-01"
+    },
+    "note": "Estimate only: assumes all listed ingredients/oil are retained and the stated final cooked weight. Water supplies the remaining weight. Cooking, fermentation and draining losses are not modelled; not lab-tested or a universal dish value.",
+    "portionNote": "Recipe piece sizes are assumptions, not standard sizes. Weigh the cooked portion; changing oil or finished weight changes these values."
+  },
+  {
+    "id": "idli",
+    "name": "Idli (rice + urad)",
+    "emoji": "🍘",
+    "detail": "Calculated recipe • cooked weight; fixed ingredient/oil amounts below",
+    "kcal": 116.1,
+    "protein": 3.91,
+    "carbs": 25.51,
+    "fat": 0.27,
+    "fibre": 1.7,
+    "tags": [
+      "Carbs"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "groups": [
+      "Indian meals",
+      "Grains"
+    ],
+    "units": {
+      "g": 1,
+      "piece": 50
+    },
+    "status": "recipe",
+    "micros": {
+      "calcium": 6.51,
+      "iron": 0.55,
+      "b12": null,
+      "vitaminC": null
+    },
+    "recipe": {
+      "ingredients": [
+        {
+          "id": "rice-dry",
+          "name": "White rice (dry)",
+          "grams": 75,
+          "source": {
+            "label": "ICMR–NIN IFCT 2017",
+            "record": "A015",
+            "description": "Rice, raw, milled",
+            "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=41",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "urad-dry",
+          "name": "Urad dal / Minapappu (dry)",
+          "grams": 25,
+          "source": {
+            "label": "ICMR–NIN IFCT 2017",
+            "record": "B003",
+            "description": "Black gram, dal",
+            "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=42",
+            "checked": "2026-11-01"
+          }
+        }
+      ],
+      "finishedWeight": 300
+    },
+    "source": {
+      "label": "Calculated from listed source ingredients",
+      "record": "Recipe estimate",
+      "description": "Idli (rice + urad)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf",
+      "checked": "2026-11-01"
+    },
+    "note": "Estimate only: assumes all listed ingredients/oil are retained and the stated final cooked weight. Water supplies the remaining weight. Cooking, fermentation and draining losses are not modelled; not lab-tested or a universal dish value.",
+    "portionNote": "Recipe piece sizes are assumptions, not standard sizes. Weigh the cooked portion; changing oil or finished weight changes these values."
+  },
+  {
+    "id": "sweet-potato",
+    "name": "Sweet potato",
+    "emoji": "🍠",
+    "detail": "Boiled • peeled, no oil",
+    "kcal": 76.0,
+    "protein": 1.37,
+    "carbs": 17.7,
+    "fat": 0.14,
+    "fibre": 2.5,
+    "tags": [
+      "Carbs",
+      "Vitamin C"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "groups": [
+      "Vegetables"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 27.0,
+      "iron": 0.72,
+      "b12": 0.0,
+      "vitaminC": 12.8
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "168484",
+      "description": "Sweet potato, cooked, boiled, without skin",
+      "url": "https://fdc.nal.usda.gov/food-details/168484/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "potato",
+    "name": "Potato",
+    "emoji": "🥔",
+    "detail": "Boiled • peeled, no oil",
+    "kcal": 86.0,
+    "protein": 1.71,
+    "carbs": 20.0,
+    "fat": 0.1,
+    "fibre": 1.8,
+    "tags": [
+      "Carbs"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "groups": [
+      "Vegetables"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 8.0,
+      "iron": 0.31,
+      "b12": 0.0,
+      "vitaminC": 7.4
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "170440",
+      "description": "Potatoes, boiled, cooked without skin, flesh, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/170440/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "apple",
+    "name": "Apple",
+    "emoji": "🍎",
+    "detail": "Raw • skin on, core removed",
+    "kcal": 52.0,
+    "protein": 0.26,
+    "carbs": 13.8,
+    "fat": 0.17,
+    "fibre": 2.4,
+    "tags": [],
+    "diet": "vegan",
+    "portion": 150,
+    "groups": [
+      "Fruits"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 6.0,
+      "iron": 0.12,
+      "b12": 0.0,
+      "vitaminC": 4.6
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "171688",
+      "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+      "url": "https://fdc.nal.usda.gov/food-details/171688/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "guava",
+    "name": "Guava",
+    "emoji": "🍈",
+    "detail": "Raw • edible portion",
+    "kcal": 68.0,
+    "protein": 2.55,
+    "carbs": 14.3,
+    "fat": 0.95,
+    "fibre": 5.4,
+    "tags": [
+      "Fibre",
+      "Vitamin C"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "groups": [
+      "Fruits"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 18.0,
+      "iron": 0.26,
+      "b12": 0.0,
+      "vitaminC": 228
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "173044",
+      "description": "Guavas, common, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/173044/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "papaya",
+    "name": "Papaya",
+    "emoji": "🍈",
+    "detail": "Raw • seeds and peel removed",
+    "kcal": 43.0,
+    "protein": 0.47,
+    "carbs": 10.8,
+    "fat": 0.26,
+    "fibre": 1.7,
+    "tags": [
+      "Vitamin C"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "groups": [
+      "Fruits"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 20.0,
+      "iron": 0.25,
+      "b12": 0.0,
+      "vitaminC": 60.9
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "169926",
+      "description": "Papayas, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/169926/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "watermelon",
+    "name": "Watermelon",
+    "emoji": "🍉",
+    "detail": "Raw • rind removed",
+    "kcal": 30.0,
+    "protein": 0.61,
+    "carbs": 7.55,
+    "fat": 0.15,
+    "fibre": 0.4,
+    "tags": [],
+    "diet": "vegan",
+    "portion": 150,
+    "groups": [
+      "Fruits"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 7.0,
+      "iron": 0.24,
+      "b12": 0.0,
+      "vitaminC": 8.1
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "167765",
+      "description": "Watermelon, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/167765/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "pomegranate",
+    "name": "Pomegranate",
+    "emoji": "🍎",
+    "detail": "Raw • arils only",
+    "kcal": 83.0,
+    "protein": 1.67,
+    "carbs": 18.7,
+    "fat": 1.17,
+    "fibre": 4.0,
+    "tags": [
+      "Carbs",
+      "Fibre"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "groups": [
+      "Fruits"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 10.0,
+      "iron": 0.3,
+      "b12": 0.0,
+      "vitaminC": 10.2
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "169134",
+      "description": "Pomegranates, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/169134/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "strawberry",
+    "name": "Strawberries",
+    "emoji": "🍓",
+    "detail": "Raw • stems removed",
+    "kcal": 32.0,
+    "protein": 0.67,
+    "carbs": 7.68,
+    "fat": 0.3,
+    "fibre": 2.0,
+    "tags": [
+      "Vitamin C"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "groups": [
+      "Fruits"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 16.0,
+      "iron": 0.41,
+      "b12": 0.0,
+      "vitaminC": 58.8
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "167762",
+      "description": "Strawberries, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/167762/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "pear",
+    "name": "Pear",
+    "emoji": "🍐",
+    "detail": "Raw • skin on, core removed",
+    "kcal": 57.0,
+    "protein": 0.36,
+    "carbs": 15.2,
+    "fat": 0.14,
+    "fibre": 3.1,
+    "tags": [
+      "Carbs",
+      "Fibre"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "groups": [
+      "Fruits"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 9.0,
+      "iron": 0.18,
+      "b12": 0.0,
+      "vitaminC": 4.3
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "169118",
+      "description": "Pears, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/169118/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "broccoli",
+    "name": "Broccoli",
+    "emoji": "🥦",
+    "detail": "Boiled, drained • no salt or oil",
+    "kcal": 35.0,
+    "protein": 2.38,
+    "carbs": 7.18,
+    "fat": 0.41,
+    "fibre": 3.3,
+    "tags": [
+      "Fibre",
+      "Vitamin C"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "groups": [
+      "Vegetables"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 40.0,
+      "iron": 0.67,
+      "b12": 0.0,
+      "vitaminC": 64.9
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "169967",
+      "description": "Broccoli, cooked, boiled, drained, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/169967/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "carrot",
+    "name": "Carrot",
+    "emoji": "🥕",
+    "detail": "Raw • trimmed",
+    "kcal": 41.0,
+    "protein": 0.93,
+    "carbs": 9.58,
+    "fat": 0.24,
+    "fibre": 2.8,
+    "tags": [],
+    "diet": "vegan",
+    "portion": 100,
+    "groups": [
+      "Vegetables"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 33.0,
+      "iron": 0.3,
+      "b12": 0.0,
+      "vitaminC": 5.9
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "170393",
+      "description": "Carrots, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/170393/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "cucumber",
+    "name": "Cucumber",
+    "emoji": "🥒",
+    "detail": "Raw • skin on",
+    "kcal": 15.0,
+    "protein": 0.65,
+    "carbs": 3.63,
+    "fat": 0.11,
+    "fibre": 0.5,
+    "tags": [],
+    "diet": "vegan",
+    "portion": 100,
+    "groups": [
+      "Vegetables"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 16.0,
+      "iron": 0.28,
+      "b12": 0.0,
+      "vitaminC": 2.8
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "168409",
+      "description": "Cucumber, with peel, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/168409/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "cauliflower",
+    "name": "Cauliflower",
+    "emoji": "🥦",
+    "detail": "Boiled • drained, no oil",
+    "kcal": 23.0,
+    "protein": 1.84,
+    "carbs": 4.11,
+    "fat": 0.45,
+    "fibre": 2.3,
+    "tags": [
+      "Vitamin C"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "groups": [
+      "Vegetables"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 16.0,
+      "iron": 0.32,
+      "b12": 0.0,
+      "vitaminC": 44.3
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "170397",
+      "description": "Cauliflower, cooked, boiled, drained, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/170397/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "beans",
+    "name": "Green beans",
+    "emoji": "🫛",
+    "detail": "Cooked • no oil",
+    "kcal": 35.0,
+    "protein": 1.89,
+    "carbs": 7.88,
+    "fat": 0.28,
+    "fibre": 3.2,
+    "tags": [
+      "Fibre"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "groups": [
+      "Vegetables"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 44.0,
+      "iron": 0.65,
+      "b12": 0.0,
+      "vitaminC": 9.7
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "169141",
+      "description": "Beans, snap, green, cooked, boiled, drained, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/169141/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "peanuts",
+    "name": "Peanuts",
+    "emoji": "🥜",
+    "detail": "Dry roasted • peanut allergen",
+    "kcal": 587,
+    "protein": 24.4,
+    "carbs": 21.3,
+    "fat": 49.7,
+    "fibre": 8.4,
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre"
+    ],
+    "diet": "vegan",
+    "portion": 25,
+    "groups": [
+      "Nuts & seeds",
+      "Veg protein"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 58.0,
+      "iron": 1.58,
+      "b12": 0.0,
+      "vitaminC": 0.0
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "173806",
+      "description": "Peanuts, all types, dry-roasted, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/173806/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "walnuts",
+    "name": "Walnuts",
+    "emoji": "🥜",
+    "detail": "Shelled • tree-nut allergen",
+    "kcal": 654,
+    "protein": 15.2,
+    "carbs": 13.7,
+    "fat": 65.2,
+    "fibre": 6.7,
+    "tags": [
+      "Protein",
+      "Fibre",
+      "Iron"
+    ],
+    "diet": "vegan",
+    "portion": 20,
+    "groups": [
+      "Nuts & seeds"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 98.0,
+      "iron": 2.91,
+      "b12": 0.0,
+      "vitaminC": 1.3
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "170187",
+      "description": "Nuts, walnuts, english",
+      "url": "https://fdc.nal.usda.gov/food-details/170187/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "chia",
+    "name": "Chia seeds",
+    "emoji": "🌱",
+    "detail": "Dry weight",
+    "kcal": 486,
+    "protein": 16.5,
+    "carbs": 42.1,
+    "fat": 30.7,
+    "fibre": 34.4,
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Calcium",
+      "Iron"
+    ],
+    "diet": "vegan",
+    "portion": 10,
+    "groups": [
+      "Nuts & seeds"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 631,
+      "iron": 7.72,
+      "b12": 0.0,
+      "vitaminC": 1.6
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "170554",
+      "description": "Seeds, chia seeds, dried",
+      "url": "https://fdc.nal.usda.gov/food-details/170554/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "flax",
+    "name": "Flax seeds",
+    "emoji": "🌱",
+    "detail": "Ground • dry weight",
+    "kcal": 534,
+    "protein": 18.3,
+    "carbs": 28.9,
+    "fat": 42.2,
+    "fibre": 27.3,
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Calcium",
+      "Iron"
+    ],
+    "diet": "vegan",
+    "portion": 10,
+    "groups": [
+      "Nuts & seeds"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 255,
+      "iron": 5.73,
+      "b12": 0.0,
+      "vitaminC": 0.6
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "169414",
+      "description": "Seeds, flaxseed",
+      "url": "https://fdc.nal.usda.gov/food-details/169414/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "pumpkin-seeds",
+    "name": "Pumpkin seeds",
+    "emoji": "🌱",
+    "detail": "Shelled • plain",
+    "kcal": 559,
+    "protein": 30.2,
+    "carbs": 10.7,
+    "fat": 49.0,
+    "fibre": 6.0,
+    "tags": [
+      "Protein",
+      "Fibre",
+      "Iron"
+    ],
+    "diet": "vegan",
+    "portion": 20,
+    "groups": [
+      "Nuts & seeds",
+      "Veg protein"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 46.0,
+      "iron": 8.82,
+      "b12": 0.0,
+      "vitaminC": 1.9
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "170556",
+      "description": "Seeds, pumpkin and squash seed kernels, dried",
+      "url": "https://fdc.nal.usda.gov/food-details/170556/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "greek-yogurt",
+    "name": "Greek yogurt",
+    "emoji": "🥛",
+    "detail": "Plain • non-fat, dairy",
+    "kcal": 59.0,
+    "protein": 10.2,
+    "carbs": 3.6,
+    "fat": 0.39,
+    "fibre": 0.0,
+    "tags": [
+      "Protein",
+      "B12"
+    ],
+    "diet": "veg",
+    "portion": 150,
+    "groups": [
+      "Dairy",
+      "Veg protein"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 110,
+      "iron": 0.07,
+      "b12": 0.75,
+      "vitaminC": 0.0
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "170894",
+      "description": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)",
+      "url": "https://fdc.nal.usda.gov/food-details/170894/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "milk",
+    "name": "Milk",
+    "emoji": "🥛",
+    "detail": "Whole cow milk • Indian reference; grams, not millilitres; dairy",
+    "kcal": 72.9,
+    "protein": 3.26,
+    "carbs": 4.94,
+    "fat": 4.48,
+    "fibre": 0,
+    "tags": [],
+    "diet": "veg",
+    "portion": 200,
+    "groups": [
+      "Dairy"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 118,
+      "iron": 0.15
+    },
+    "status": "reference",
+    "source": {
+      "label": "ICMR–NIN IFCT 2017",
+      "record": "L002",
+      "description": "Milk, whole, Cow",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=57",
+      "checked": "2026-11-01"
+    },
+    "note": "Energy 305 kJ ÷ 4.184. Carbs include fibre: available carbohydrate 4.94 g + dietary fibre 0 g. IFCT Table 1 blank entries mean below detectable limit and are represented as 0, not laboratory proof of absolute zero.",
+    "portionNote": "Weigh the edible portion in the stated raw/cooked condition.",
+    "evidence": {
+      "protein": 3.26,
+      "fat": 4.48,
+      "fibre": 0,
+      "availableCarbs": 4.94,
+      "energyKJ": 305,
+      "pdfPage": 57
+    },
+    "mineralSource": {
+      "label": "IFCT Table 5 calcium/iron (mg per 100 g)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=183"
+    }
+  },
+  {
+    "id": "egg-white",
+    "name": "Egg white",
+    "emoji": "🥚",
+    "detail": "Cooked egg white • no added fat; USDA survey reference, yolk excluded",
+    "kcal": 52.0,
+    "protein": 10.7,
+    "carbs": 2.35,
+    "fat": 0.0,
+    "fibre": 0.0,
+    "tags": [
+      "Protein"
+    ],
+    "diet": "egg",
+    "portion": 66,
+    "groups": [
+      "Eggs & meat"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 7.0,
+      "iron": 0.08,
+      "b12": 0.07,
+      "vitaminC": 0.0
+    },
+    "source": {
+      "label": "USDA FNDDS (2021–2023)",
+      "record": "2707170",
+      "description": "Egg, white, cooked, no added fat",
+      "url": "https://fdc.nal.usda.gov/food-details/2707170/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "fish",
+    "name": "Tilapia fish",
+    "emoji": "🐟",
+    "detail": "Tilapia • cooked with dry heat, boneless edible portion",
+    "kcal": 128,
+    "protein": 26.2,
+    "carbs": 0.0,
+    "fat": 2.65,
+    "fibre": 0.0,
+    "tags": [
+      "Protein",
+      "B12"
+    ],
+    "diet": "nonveg",
+    "portion": 150,
+    "groups": [
+      "Eggs & meat"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 14.0,
+      "iron": 0.69,
+      "b12": 1.86,
+      "vitaminC": 0.0
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "175177",
+      "description": "Fish, tilapia, cooked, dry heat",
+      "url": "https://fdc.nal.usda.gov/food-details/175177/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "prawns",
+    "name": "Prawns / Shrimp",
+    "emoji": "🦐",
+    "detail": "Shrimp, cooked • edible portion, shell removed; shellfish allergen",
+    "kcal": 99.0,
+    "protein": 24.0,
+    "carbs": 0.2,
+    "fat": 0.28,
+    "fibre": null,
+    "tags": [
+      "Protein"
+    ],
+    "diet": "nonveg",
+    "portion": 100,
+    "groups": [
+      "Eggs & meat"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 70.0,
+      "iron": 0.51,
+      "b12": null,
+      "vitaminC": null
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "175180",
+      "description": "Crustaceans, shrimp, cooked",
+      "url": "https://fdc.nal.usda.gov/food-details/175180/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "mutton",
+    "name": "Mutton (goat meat)",
+    "emoji": "🍖",
+    "detail": "Goat • roasted, boneless edible meat; no added oil",
+    "kcal": 143,
+    "protein": 27.1,
+    "carbs": 0.0,
+    "fat": 3.03,
+    "fibre": 0.0,
+    "tags": [
+      "Protein",
+      "Iron",
+      "B12"
+    ],
+    "diet": "nonveg",
+    "portion": 100,
+    "groups": [
+      "Eggs & meat"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 17.0,
+      "iron": 3.73,
+      "b12": 1.19,
+      "vitaminC": 0.0
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "175304",
+      "description": "Game meat, goat, cooked, roasted",
+      "url": "https://fdc.nal.usda.gov/food-details/175304/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "chicken-joint",
+    "name": "Chicken leg joint",
+    "emoji": "🍗",
+    "detail": "Roasted • edible meat only, bones and skin excluded; no added oil",
+    "kcal": 174,
+    "protein": 24.2,
+    "carbs": 0.0,
+    "fat": 7.8,
+    "fibre": 0.0,
+    "tags": [
+      "Protein",
+      "B12"
+    ],
+    "diet": "nonveg",
+    "portion": 150,
+    "groups": [
+      "Eggs & meat"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 12.0,
+      "iron": 1.08,
+      "b12": 0.39,
+      "vitaminC": 0.0
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "172380",
+      "description": "Chicken, broilers or fryers, leg, meat only, cooked, roasted",
+      "url": "https://fdc.nal.usda.gov/food-details/172380/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "chicken-thigh",
+    "name": "Chicken thigh",
+    "emoji": "🍗",
+    "detail": "Roasted • edible meat only, bones and skin excluded; no added oil",
+    "kcal": 179,
+    "protein": 24.8,
+    "carbs": 0.0,
+    "fat": 8.15,
+    "fibre": 0.0,
+    "tags": [
+      "Protein",
+      "B12"
+    ],
+    "diet": "nonveg",
+    "portion": 100,
+    "groups": [
+      "Eggs & meat"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 9.0,
+      "iron": 1.13,
+      "b12": 0.42,
+      "vitaminC": 0.0
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "172388",
+      "description": "Chicken, broilers or fryers, thigh, meat only, cooked, roasted",
+      "url": "https://fdc.nal.usda.gov/food-details/172388/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "chicken-drumstick",
+    "name": "Chicken drumstick",
+    "emoji": "🍗",
+    "detail": "Roasted • edible meat only, bones and skin excluded; no added oil",
+    "kcal": 155,
+    "protein": 24.2,
+    "carbs": 0.0,
+    "fat": 5.7,
+    "fibre": 0.0,
+    "tags": [
+      "Protein",
+      "B12"
+    ],
+    "diet": "nonveg",
+    "portion": 100,
+    "groups": [
+      "Eggs & meat"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 11.0,
+      "iron": 1.14,
+      "b12": 0.38,
+      "vitaminC": 0.0
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "172376",
+      "description": "Chicken, broilers or fryers, dark meat, drumstick, meat only, cooked, roasted",
+      "url": "https://fdc.nal.usda.gov/food-details/172376/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "chicken-wing",
+    "name": "Chicken wings",
+    "emoji": "🍗",
+    "detail": "Roasted • meat + skin, bones excluded; no sauce or added oil",
+    "kcal": 254,
+    "protein": 23.8,
+    "carbs": 0.0,
+    "fat": 16.9,
+    "fibre": 0.0,
+    "tags": [
+      "Protein",
+      "B12"
+    ],
+    "diet": "nonveg",
+    "portion": 100,
+    "groups": [
+      "Eggs & meat"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 18.0,
+      "iron": 0.84,
+      "b12": 0.35,
+      "vitaminC": 0.0
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "173630",
+      "description": "Chicken, broilers or fryers, wing, meat and skin, cooked, roasted",
+      "url": "https://fdc.nal.usda.gov/food-details/173630/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "salmon",
+    "name": "Salmon fish",
+    "emoji": "🐟",
+    "detail": "Atlantic farmed salmon • cooked with dry heat, boneless edible portion",
+    "kcal": 206,
+    "protein": 22.1,
+    "carbs": 0.0,
+    "fat": 12.4,
+    "fibre": 0.0,
+    "tags": [
+      "Protein",
+      "B12"
+    ],
+    "diet": "nonveg",
+    "portion": 150,
+    "groups": [
+      "Eggs & meat"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 15.0,
+      "iron": 0.34,
+      "b12": 2.8,
+      "vitaminC": 3.7
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "175168",
+      "description": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+      "url": "https://fdc.nal.usda.gov/food-details/175168/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "tuna",
+    "name": "Tuna fish",
+    "emoji": "🐟",
+    "detail": "Light tuna • canned in water, no salt, drained solids",
+    "kcal": 116,
+    "protein": 25.5,
+    "carbs": 0.0,
+    "fat": 0.82,
+    "fibre": 0.0,
+    "tags": [
+      "Protein",
+      "B12"
+    ],
+    "diet": "nonveg",
+    "portion": 100,
+    "groups": [
+      "Eggs & meat"
+    ],
+    "units": {
+      "g": 1
+    },
+    "micros": {
+      "calcium": 11.0,
+      "iron": 1.53,
+      "b12": 2.99,
+      "vitaminC": 0.0
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "171986",
+      "description": "Fish, tuna, light, canned in water, without salt, drained solids",
+      "url": "https://fdc.nal.usda.gov/food-details/171986/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation."
+  },
+  {
+    "id": "atta",
+    "name": "Whole-wheat atta",
+    "detail": "Dry edible weight • not a cooked meal",
+    "groups": [
+      "Grains"
+    ],
+    "diet": "vegan",
+    "portion": 50,
+    "emoji": "🌾",
+    "kcal": 320.27,
+    "protein": 10.57,
+    "fat": 1.53,
+    "fibre": 11.36,
+    "carbs": 75.53,
+    "micros": {
+      "calcium": 30.94,
+      "iron": 4.1
+    },
+    "units": {
+      "g": 1
+    },
+    "status": "reference",
+    "source": {
+      "label": "ICMR–NIN IFCT 2017",
+      "record": "A019",
+      "description": "Wheat flour, atta",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=42",
+      "checked": "2026-11-01"
+    },
+    "note": "Energy 1340 kJ ÷ 4.184. Carbs include fibre: available carbohydrate 64.17 g + dietary fibre 11.36 g. IFCT Table 1 blank entries mean below detectable limit and are represented as 0, not laboratory proof of absolute zero.",
+    "portionNote": "Weigh the edible portion in the stated raw/cooked condition.",
+    "evidence": {
+      "protein": 10.57,
+      "fat": 1.53,
+      "fibre": 11.36,
+      "availableCarbs": 64.17,
+      "energyKJ": 1340,
+      "pdfPage": 42
+    },
+    "mineralSource": {
+      "label": "IFCT Table 5 calcium/iron (mg per 100 g)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=153"
+    },
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Iron"
+    ]
+  },
+  {
+    "id": "rava",
+    "name": "Rava / Sooji",
+    "detail": "Dry edible weight • not a cooked meal",
+    "groups": [
+      "Grains"
+    ],
+    "diet": "vegan",
+    "portion": 50,
+    "emoji": "🌾",
+    "kcal": 333.65,
+    "protein": 11.38,
+    "fat": 0.74,
+    "fibre": 9.72,
+    "carbs": 78.15,
+    "micros": {
+      "calcium": 29.38,
+      "iron": 2.98
+    },
+    "units": {
+      "g": 1
+    },
+    "status": "reference",
+    "source": {
+      "label": "ICMR–NIN IFCT 2017",
+      "record": "A022",
+      "description": "Wheat, semolina",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=42",
+      "checked": "2026-11-01"
+    },
+    "note": "Energy 1396 kJ ÷ 4.184. Carbs include fibre: available carbohydrate 68.43 g + dietary fibre 9.72 g. IFCT Table 1 blank entries mean below detectable limit and are represented as 0, not laboratory proof of absolute zero.",
+    "portionNote": "Weigh the edible portion in the stated raw/cooked condition.",
+    "evidence": {
+      "protein": 11.38,
+      "fat": 0.74,
+      "fibre": 9.72,
+      "availableCarbs": 68.43,
+      "energyKJ": 1396,
+      "pdfPage": 42
+    },
+    "mineralSource": {
+      "label": "IFCT Table 5 calcium/iron (mg per 100 g)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=153"
+    },
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Iron"
+    ]
+  },
+  {
+    "id": "ragi",
+    "name": "Ragi / Finger millet",
+    "detail": "Dry edible weight • not a cooked meal",
+    "groups": [
+      "Grains"
+    ],
+    "diet": "vegan",
+    "portion": 50,
+    "emoji": "🌾",
+    "kcal": 320.75,
+    "protein": 7.16,
+    "fat": 1.92,
+    "fibre": 11.18,
+    "carbs": 78.0,
+    "micros": {
+      "calcium": 364,
+      "iron": 4.62
+    },
+    "units": {
+      "g": 1
+    },
+    "status": "reference",
+    "source": {
+      "label": "ICMR–NIN IFCT 2017",
+      "record": "A010",
+      "description": "Ragi",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=41",
+      "checked": "2026-11-01"
+    },
+    "note": "Energy 1342 kJ ÷ 4.184. Carbs include fibre: available carbohydrate 66.82 g + dietary fibre 11.18 g. IFCT Table 1 blank entries mean below detectable limit and are represented as 0, not laboratory proof of absolute zero.",
+    "portionNote": "Weigh the edible portion in the stated raw/cooked condition.",
+    "evidence": {
+      "protein": 7.16,
+      "fat": 1.92,
+      "fibre": 11.18,
+      "availableCarbs": 66.82,
+      "energyKJ": 1342,
+      "pdfPage": 41
+    },
+    "mineralSource": {
+      "label": "IFCT Table 5 calcium/iron (mg per 100 g)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=151"
+    },
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Calcium",
+      "Iron"
+    ]
+  },
+  {
+    "id": "jowar",
+    "name": "Jowar / Sorghum",
+    "detail": "Dry edible weight • not a cooked meal",
+    "groups": [
+      "Grains"
+    ],
+    "diet": "vegan",
+    "portion": 50,
+    "emoji": "🌾",
+    "kcal": 334.13,
+    "protein": 9.97,
+    "fat": 1.73,
+    "fibre": 10.22,
+    "carbs": 77.9,
+    "micros": {
+      "calcium": 27.6,
+      "iron": 3.95
+    },
+    "units": {
+      "g": 1
+    },
+    "status": "reference",
+    "source": {
+      "label": "ICMR–NIN IFCT 2017",
+      "record": "A005",
+      "description": "Jowar",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=41",
+      "checked": "2026-11-01"
+    },
+    "note": "Energy 1398 kJ ÷ 4.184. Carbs include fibre: available carbohydrate 67.68 g + dietary fibre 10.22 g. IFCT Table 1 blank entries mean below detectable limit and are represented as 0, not laboratory proof of absolute zero.",
+    "portionNote": "Weigh the edible portion in the stated raw/cooked condition.",
+    "evidence": {
+      "protein": 9.97,
+      "fat": 1.73,
+      "fibre": 10.22,
+      "availableCarbs": 67.68,
+      "energyKJ": 1398,
+      "pdfPage": 41
+    },
+    "mineralSource": {
+      "label": "IFCT Table 5 calcium/iron (mg per 100 g)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=151"
+    },
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Iron"
+    ]
+  },
+  {
+    "id": "bajra",
+    "name": "Bajra / Pearl millet",
+    "detail": "Dry edible weight • not a cooked meal",
+    "groups": [
+      "Grains"
+    ],
+    "diet": "vegan",
+    "portion": 50,
+    "emoji": "🌾",
+    "kcal": 347.99,
+    "protein": 10.96,
+    "fat": 5.43,
+    "fibre": 11.49,
+    "carbs": 73.27,
+    "micros": {
+      "calcium": 27.35,
+      "iron": 6.42
+    },
+    "units": {
+      "g": 1
+    },
+    "status": "reference",
+    "source": {
+      "label": "ICMR–NIN IFCT 2017",
+      "record": "A003",
+      "description": "Bajra",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=41",
+      "checked": "2026-11-01"
+    },
+    "note": "Energy 1456 kJ ÷ 4.184. Carbs include fibre: available carbohydrate 61.78 g + dietary fibre 11.49 g. IFCT Table 1 blank entries mean below detectable limit and are represented as 0, not laboratory proof of absolute zero.",
+    "portionNote": "Weigh the edible portion in the stated raw/cooked condition.",
+    "evidence": {
+      "protein": 10.96,
+      "fat": 5.43,
+      "fibre": 11.49,
+      "availableCarbs": 61.78,
+      "energyKJ": 1456,
+      "pdfPage": 41
+    },
+    "mineralSource": {
+      "label": "IFCT Table 5 calcium/iron (mg per 100 g)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=151"
+    },
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Iron"
+    ]
+  },
+  {
+    "id": "poha-dry",
+    "name": "Poha / Atukulu (dry)",
+    "detail": "Dry edible weight • not a cooked meal",
+    "groups": [
+      "Grains"
+    ],
+    "diet": "vegan",
+    "portion": 50,
+    "emoji": "🌾",
+    "kcal": 353.73,
+    "protein": 7.44,
+    "fat": 1.14,
+    "fibre": 3.46,
+    "carbs": 80.21,
+    "micros": {
+      "calcium": 9.19,
+      "iron": 4.46
+    },
+    "units": {
+      "g": 1
+    },
+    "status": "reference",
+    "source": {
+      "label": "ICMR–NIN IFCT 2017",
+      "record": "A011",
+      "description": "Rice flakes",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=41",
+      "checked": "2026-11-01"
+    },
+    "note": "Energy 1480 kJ ÷ 4.184. Carbs include fibre: available carbohydrate 76.75 g + dietary fibre 3.46 g. IFCT Table 1 blank entries mean below detectable limit and are represented as 0, not laboratory proof of absolute zero.",
+    "portionNote": "Weigh the edible portion in the stated raw/cooked condition.",
+    "evidence": {
+      "protein": 7.44,
+      "fat": 1.14,
+      "fibre": 3.46,
+      "availableCarbs": 76.75,
+      "energyKJ": 1480,
+      "pdfPage": 41
+    },
+    "mineralSource": {
+      "label": "IFCT Table 5 calcium/iron (mg per 100 g)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=151"
+    },
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Iron"
+    ]
+  },
+  {
+    "id": "puffed-rice",
+    "name": "Puffed rice / Murmura",
+    "detail": "Dry edible weight • not a cooked meal",
+    "groups": [
+      "Grains"
+    ],
+    "diet": "vegan",
+    "portion": 50,
+    "emoji": "🌾",
+    "kcal": 361.85,
+    "protein": 7.47,
+    "fat": 1.62,
+    "fibre": 2.56,
+    "carbs": 80.24,
+    "micros": {
+      "calcium": 15.09,
+      "iron": 4.55
+    },
+    "units": {
+      "g": 1
+    },
+    "status": "reference",
+    "source": {
+      "label": "ICMR–NIN IFCT 2017",
+      "record": "A012",
+      "description": "Rice puffed",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=41",
+      "checked": "2026-11-01"
+    },
+    "note": "Energy 1514 kJ ÷ 4.184. Carbs include fibre: available carbohydrate 77.68 g + dietary fibre 2.56 g. IFCT Table 1 blank entries mean below detectable limit and are represented as 0, not laboratory proof of absolute zero.",
+    "portionNote": "Weigh the edible portion in the stated raw/cooked condition.",
+    "evidence": {
+      "protein": 7.47,
+      "fat": 1.62,
+      "fibre": 2.56,
+      "availableCarbs": 77.68,
+      "energyKJ": 1514,
+      "pdfPage": 41
+    },
+    "mineralSource": {
+      "label": "IFCT Table 5 calcium/iron (mg per 100 g)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=151"
+    },
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Iron"
+    ]
+  },
+  {
+    "id": "rice-dry",
+    "name": "White rice (dry)",
+    "detail": "Dry ingredient weight • cook before eating",
+    "groups": [
+      "Grains"
+    ],
+    "diet": "vegan",
+    "portion": 50,
+    "emoji": "🌾",
+    "kcal": 356.36,
+    "protein": 7.94,
+    "fat": 0.52,
+    "fibre": 2.81,
+    "carbs": 81.05,
+    "micros": {
+      "calcium": 7.49,
+      "iron": 0.65
+    },
+    "units": {
+      "g": 1
+    },
+    "status": "reference",
+    "source": {
+      "label": "ICMR–NIN IFCT 2017",
+      "record": "A015",
+      "description": "Rice, raw, milled",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=41",
+      "checked": "2026-11-01"
+    },
+    "note": "Energy 1491 kJ ÷ 4.184. Carbs include fibre: available carbohydrate 78.24 g + dietary fibre 2.81 g. IFCT Table 1 blank entries mean below detectable limit and are represented as 0, not laboratory proof of absolute zero.",
+    "portionNote": "Weigh the edible portion in the stated raw/cooked condition.",
+    "evidence": {
+      "protein": 7.94,
+      "fat": 0.52,
+      "fibre": 2.81,
+      "availableCarbs": 78.24,
+      "energyKJ": 1491,
+      "pdfPage": 41
+    },
+    "mineralSource": {
+      "label": "IFCT Table 5 calcium/iron (mg per 100 g)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=151"
+    },
+    "tags": [
+      "Protein",
+      "Carbs"
+    ]
+  },
+  {
+    "id": "urad-dry",
+    "name": "Urad dal / Minapappu (dry)",
+    "detail": "Dry ingredient weight • cook before eating",
+    "groups": [
+      "Beans & pulses",
+      "Veg protein"
+    ],
+    "diet": "vegan",
+    "portion": 50,
+    "emoji": "🌾",
+    "kcal": 324.09,
+    "protein": 23.06,
+    "fat": 1.69,
+    "fibre": 11.93,
+    "carbs": 62.93,
+    "micros": {
+      "calcium": 55.67,
+      "iron": 4.67
+    },
+    "units": {
+      "g": 1
+    },
+    "status": "reference",
+    "source": {
+      "label": "ICMR–NIN IFCT 2017",
+      "record": "B003",
+      "description": "Black gram, dal",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=42",
+      "checked": "2026-11-01"
+    },
+    "note": "Energy 1356 kJ ÷ 4.184. Carbs include fibre: available carbohydrate 51 g + dietary fibre 11.93 g. IFCT Table 1 blank entries mean below detectable limit and are represented as 0, not laboratory proof of absolute zero.",
+    "portionNote": "Weigh the edible portion in the stated raw/cooked condition.",
+    "evidence": {
+      "protein": 23.06,
+      "fat": 1.69,
+      "fibre": 11.93,
+      "availableCarbs": 51,
+      "energyKJ": 1356,
+      "pdfPage": 42
+    },
+    "mineralSource": {
+      "label": "IFCT Table 5 calcium/iron (mg per 100 g)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=153"
+    },
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Iron"
+    ]
+  },
+  {
+    "id": "moong-dry",
+    "name": "Moong dal / Pesarapappu (dry)",
+    "detail": "Dry ingredient weight • cook before eating",
+    "groups": [
+      "Beans & pulses",
+      "Veg protein"
+    ],
+    "diet": "vegan",
+    "portion": 50,
+    "emoji": "🌾",
+    "kcal": 325.76,
+    "protein": 23.88,
+    "fat": 1.35,
+    "fibre": 9.37,
+    "carbs": 61.96,
+    "micros": {
+      "calcium": 43.13,
+      "iron": 3.93
+    },
+    "units": {
+      "g": 1
+    },
+    "status": "reference",
+    "source": {
+      "label": "ICMR–NIN IFCT 2017",
+      "record": "B010",
+      "description": "Green gram, dal",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=42",
+      "checked": "2026-11-01"
+    },
+    "note": "Energy 1363 kJ ÷ 4.184. Carbs include fibre: available carbohydrate 52.59 g + dietary fibre 9.37 g. IFCT Table 1 blank entries mean below detectable limit and are represented as 0, not laboratory proof of absolute zero.",
+    "portionNote": "Weigh the edible portion in the stated raw/cooked condition.",
+    "evidence": {
+      "protein": 23.88,
+      "fat": 1.35,
+      "fibre": 9.37,
+      "availableCarbs": 52.59,
+      "energyKJ": 1363,
+      "pdfPage": 42
+    },
+    "mineralSource": {
+      "label": "IFCT Table 5 calcium/iron (mg per 100 g)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=153"
+    },
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Iron"
+    ]
+  },
+  {
+    "id": "toor-dry",
+    "name": "Toor dal / Kandipappu (dry)",
+    "detail": "Dry ingredient weight • cook before eating",
+    "groups": [
+      "Beans & pulses",
+      "Veg protein"
+    ],
+    "diet": "vegan",
+    "portion": 50,
+    "emoji": "🌾",
+    "kcal": 330.78,
+    "protein": 21.7,
+    "fat": 1.56,
+    "fibre": 9.06,
+    "carbs": 64.29,
+    "micros": {
+      "calcium": 71.73,
+      "iron": 3.9
+    },
+    "units": {
+      "g": 1
+    },
+    "status": "reference",
+    "source": {
+      "label": "ICMR–NIN IFCT 2017",
+      "record": "B021",
+      "description": "Red gram, dal",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=43",
+      "checked": "2026-11-01"
+    },
+    "note": "Energy 1384 kJ ÷ 4.184. Carbs include fibre: available carbohydrate 55.23 g + dietary fibre 9.06 g. IFCT Table 1 blank entries mean below detectable limit and are represented as 0, not laboratory proof of absolute zero.",
+    "portionNote": "Weigh the edible portion in the stated raw/cooked condition.",
+    "evidence": {
+      "protein": 21.7,
+      "fat": 1.56,
+      "fibre": 9.06,
+      "availableCarbs": 55.23,
+      "energyKJ": 1384,
+      "pdfPage": 43
+    },
+    "mineralSource": {
+      "label": "IFCT Table 5 calcium/iron (mg per 100 g)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=155"
+    },
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Iron"
+    ]
+  },
+  {
+    "id": "chana-dry",
+    "name": "Chana dal / Senagapappu (dry)",
+    "detail": "Dry ingredient weight • cook before eating",
+    "groups": [
+      "Beans & pulses",
+      "Veg protein"
+    ],
+    "diet": "vegan",
+    "portion": 50,
+    "emoji": "🌾",
+    "kcal": 329.11,
+    "protein": 21.55,
+    "fat": 5.31,
+    "fibre": 15.15,
+    "carbs": 61.87,
+    "micros": {
+      "calcium": 46.32,
+      "iron": 6.08
+    },
+    "units": {
+      "g": 1
+    },
+    "status": "reference",
+    "source": {
+      "label": "ICMR–NIN IFCT 2017",
+      "record": "B001",
+      "description": "Bengal gram, dal",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=42",
+      "checked": "2026-11-01"
+    },
+    "note": "Energy 1377 kJ ÷ 4.184. Carbs include fibre: available carbohydrate 46.72 g + dietary fibre 15.15 g. IFCT Table 1 blank entries mean below detectable limit and are represented as 0, not laboratory proof of absolute zero.",
+    "portionNote": "Weigh the edible portion in the stated raw/cooked condition.",
+    "evidence": {
+      "protein": 21.55,
+      "fat": 5.31,
+      "fibre": 15.15,
+      "availableCarbs": 46.72,
+      "energyKJ": 1377,
+      "pdfPage": 42
+    },
+    "mineralSource": {
+      "label": "IFCT Table 5 calcium/iron (mg per 100 g)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=153"
+    },
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Iron"
+    ]
+  },
+  {
+    "id": "toor-cooked",
+    "name": "Toor / Pigeon peas, cooked",
+    "detail": "Boiled whole pigeon peas • not split dal gravy",
+    "groups": [
+      "Beans & pulses",
+      "Veg protein"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "emoji": "🥣",
+    "kcal": 121,
+    "protein": 6.76,
+    "carbs": 23.2,
+    "fat": 0.38,
+    "fibre": 6.7,
+    "micros": {
+      "calcium": 43.0,
+      "iron": 1.11,
+      "b12": 0.0,
+      "vitaminC": 0.0
+    },
+    "units": {
+      "g": 1
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "172437",
+      "description": "Pigeon peas (red gram), mature seeds, cooked, boiled, without salt",
+      "url": "https://fdc.nal.usda.gov/food-details/172437/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation.",
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre"
+    ]
+  },
+  {
+    "id": "okra",
+    "name": "Bhindi / Bendakaya",
+    "detail": "Raw edible weight • no oil",
+    "groups": [
+      "Vegetables"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "emoji": "🥣",
+    "kcal": 33.0,
+    "protein": 1.93,
+    "carbs": 7.45,
+    "fat": 0.19,
+    "fibre": 3.2,
+    "micros": {
+      "calcium": 82.0,
+      "iron": 0.62,
+      "b12": 0.0,
+      "vitaminC": 23.0
+    },
+    "units": {
+      "g": 1
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "169260",
+      "description": "Okra, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/169260/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation.",
+    "tags": [
+      "Fibre",
+      "Vitamin C"
+    ]
+  },
+  {
+    "id": "tomato",
+    "name": "Tomato",
+    "detail": "Raw edible weight",
+    "groups": [
+      "Vegetables"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "emoji": "🥣",
+    "kcal": 18.0,
+    "protein": 0.88,
+    "carbs": 3.89,
+    "fat": 0.2,
+    "fibre": 1.2,
+    "micros": {
+      "calcium": 10.0,
+      "iron": 0.27,
+      "b12": 0.0,
+      "vitaminC": 13.7
+    },
+    "units": {
+      "g": 1
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "170457",
+      "description": "Tomatoes, red, ripe, raw, year round average",
+      "url": "https://fdc.nal.usda.gov/food-details/170457/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation.",
+    "tags": [
+      "Vitamin C"
+    ]
+  },
+  {
+    "id": "onion",
+    "name": "Onion",
+    "detail": "Raw edible weight",
+    "groups": [
+      "Vegetables"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "emoji": "🥣",
+    "kcal": 40.0,
+    "protein": 1.1,
+    "carbs": 9.34,
+    "fat": 0.1,
+    "fibre": 1.7,
+    "micros": {
+      "calcium": 23.0,
+      "iron": 0.21,
+      "b12": 0.0,
+      "vitaminC": 7.4
+    },
+    "units": {
+      "g": 1
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "170000",
+      "description": "Onions, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/170000/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation.",
+    "tags": []
+  },
+  {
+    "id": "coconut",
+    "name": "Fresh coconut",
+    "detail": "Raw coconut flesh • shell excluded",
+    "groups": [
+      "Nuts & seeds"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "emoji": "🥣",
+    "kcal": 354,
+    "protein": 3.33,
+    "carbs": 15.2,
+    "fat": 33.5,
+    "fibre": 9.0,
+    "micros": {
+      "calcium": 14.0,
+      "iron": 2.43,
+      "b12": 0.0,
+      "vitaminC": 3.3
+    },
+    "units": {
+      "g": 1
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "170169",
+      "description": "Nuts, coconut meat, raw",
+      "url": "https://fdc.nal.usda.gov/food-details/170169/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation.",
+    "tags": [
+      "Carbs",
+      "Fibre",
+      "Iron"
+    ]
+  },
+  {
+    "id": "groundnut-oil",
+    "name": "Groundnut oil",
+    "detail": "Cooking oil • grams actually used",
+    "groups": [
+      "Oils & extras"
+    ],
+    "diet": "vegan",
+    "portion": 5,
+    "emoji": "🥣",
+    "kcal": 884,
+    "protein": 0.0,
+    "carbs": 0.0,
+    "fat": 100,
+    "fibre": 0.0,
+    "micros": {
+      "calcium": 0.0,
+      "iron": 0.03,
+      "b12": 0.0,
+      "vitaminC": 0.0
+    },
+    "units": {
+      "g": 1
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "171410",
+      "description": "Oil, peanut, salad or cooking",
+      "url": "https://fdc.nal.usda.gov/food-details/171410/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation.",
+    "tags": []
+  },
+  {
+    "id": "ghee",
+    "name": "Ghee / Butter oil",
+    "detail": "Anhydrous butter oil reference • grams actually used",
+    "groups": [
+      "Oils & extras"
+    ],
+    "diet": "veg",
+    "portion": 5,
+    "emoji": "🥣",
+    "kcal": 876,
+    "protein": 0.28,
+    "carbs": 0.0,
+    "fat": 99.5,
+    "fibre": 0.0,
+    "micros": {
+      "calcium": 4.0,
+      "iron": 0.0,
+      "b12": 0.01,
+      "vitaminC": 0.0
+    },
+    "units": {
+      "g": 1
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "173412",
+      "description": "Butter oil, anhydrous",
+      "url": "https://fdc.nal.usda.gov/food-details/173412/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation.",
+    "tags": []
+  },
+  {
+    "id": "besan",
+    "name": "Besan / Chickpea flour",
+    "detail": "Dry flour • cook before eating",
+    "groups": [
+      "Beans & pulses",
+      "Veg protein"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "emoji": "🥣",
+    "kcal": 387,
+    "protein": 22.4,
+    "carbs": 57.8,
+    "fat": 6.69,
+    "fibre": 10.8,
+    "micros": {
+      "calcium": 45.0,
+      "iron": 4.86,
+      "b12": 0.0,
+      "vitaminC": 0.0
+    },
+    "units": {
+      "g": 1
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "174288",
+      "description": "Chickpea flour (besan)",
+      "url": "https://fdc.nal.usda.gov/food-details/174288/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation.",
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Iron"
+    ]
+  },
+  {
+    "id": "lemon",
+    "name": "Lemon",
+    "detail": "Raw edible flesh • peel excluded",
+    "groups": [
+      "Fruits"
+    ],
+    "diet": "vegan",
+    "portion": 100,
+    "emoji": "🥣",
+    "kcal": 29.0,
+    "protein": 1.1,
+    "carbs": 9.32,
+    "fat": 0.3,
+    "fibre": 2.8,
+    "micros": {
+      "calcium": 26.0,
+      "iron": 0.6,
+      "b12": 0.0,
+      "vitaminC": 53.0
+    },
+    "units": {
+      "g": 1
+    },
+    "source": {
+      "label": "USDA SR Legacy (2018)",
+      "record": "167746",
+      "description": "Lemons, raw, without peel",
+      "url": "https://fdc.nal.usda.gov/food-details/167746/nutrients",
+      "checked": "2026-11-01"
+    },
+    "status": "reference",
+    "note": "Reference average for the stated preparation. Missing nutrients are not treated as zero.",
+    "portionNote": "Default quantity is editable, not a personal recommendation.",
+    "tags": [
+      "Vitamin C"
+    ]
+  },
+  {
+    "id": "dosa",
+    "name": "Plain dosa",
+    "detail": "Calculated recipe • cooked weight; fixed ingredient/oil amounts below",
+    "groups": [
+      "Indian meals",
+      "Grains"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "emoji": "🥣",
+    "units": {
+      "g": 1,
+      "piece": 125
+    },
+    "status": "recipe",
+    "micros": {
+      "calcium": 7.81,
+      "iron": 0.66,
+      "b12": null,
+      "vitaminC": null
+    },
+    "kcal": 157.0,
+    "protein": 4.69,
+    "carbs": 30.61,
+    "fat": 2.33,
+    "fibre": 2.04,
+    "recipe": {
+      "ingredients": [
+        {
+          "id": "rice-dry",
+          "name": "White rice (dry)",
+          "grams": 75,
+          "source": {
+            "label": "ICMR–NIN IFCT 2017",
+            "record": "A015",
+            "description": "Rice, raw, milled",
+            "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=41",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "urad-dry",
+          "name": "Urad dal / Minapappu (dry)",
+          "grams": 25,
+          "source": {
+            "label": "ICMR–NIN IFCT 2017",
+            "record": "B003",
+            "description": "Black gram, dal",
+            "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=42",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "groundnut-oil",
+          "name": "Groundnut oil",
+          "grams": 5,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "171410",
+            "description": "Oil, peanut, salad or cooking",
+            "url": "https://fdc.nal.usda.gov/food-details/171410/nutrients",
+            "checked": "2026-11-01"
+          }
+        }
+      ],
+      "finishedWeight": 250
+    },
+    "source": {
+      "label": "Calculated from listed source ingredients",
+      "record": "Recipe estimate",
+      "description": "Plain dosa",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf",
+      "checked": "2026-11-01"
+    },
+    "note": "Estimate only: assumes all listed ingredients/oil are retained and the stated final cooked weight. Water supplies the remaining weight. Cooking, fermentation and draining losses are not modelled; not lab-tested or a universal dish value.",
+    "portionNote": "Recipe piece sizes are assumptions, not standard sizes. Weigh the cooked portion; changing oil or finished weight changes these values.",
+    "tags": [
+      "Carbs"
+    ]
+  },
+  {
+    "id": "upma",
+    "name": "Vegetable upma",
+    "detail": "Calculated recipe • cooked weight; fixed ingredient/oil amounts below",
+    "groups": [
+      "Indian meals"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "emoji": "🥣",
+    "units": {
+      "g": 1
+    },
+    "status": "recipe",
+    "micros": {
+      "calcium": 13.57,
+      "iron": 0.9,
+      "b12": null,
+      "vitaminC": null
+    },
+    "kcal": 117.89,
+    "protein": 3.4,
+    "carbs": 22.13,
+    "fat": 2.73,
+    "fibre": 3.18,
+    "recipe": {
+      "ingredients": [
+        {
+          "id": "rava",
+          "name": "Rava / Sooji",
+          "grams": 100,
+          "source": {
+            "label": "ICMR–NIN IFCT 2017",
+            "record": "A022",
+            "description": "Wheat, semolina",
+            "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=42",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "onion",
+          "name": "Onion",
+          "grams": 30,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "170000",
+            "description": "Onions, raw",
+            "url": "https://fdc.nal.usda.gov/food-details/170000/nutrients",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "carrot",
+          "name": "Carrot",
+          "grams": 30,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "170393",
+            "description": "Carrots, raw",
+            "url": "https://fdc.nal.usda.gov/food-details/170393/nutrients",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "peas",
+          "name": "Green peas",
+          "grams": 30,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "170420",
+            "description": "Peas, green, cooked, boiled, drained, without salt",
+            "url": "https://fdc.nal.usda.gov/food-details/170420/nutrients",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "groundnut-oil",
+          "name": "Groundnut oil",
+          "grams": 10,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "171410",
+            "description": "Oil, peanut, salad or cooking",
+            "url": "https://fdc.nal.usda.gov/food-details/171410/nutrients",
+            "checked": "2026-11-01"
+          }
+        }
+      ],
+      "finishedWeight": 400
+    },
+    "source": {
+      "label": "Calculated from listed source ingredients",
+      "record": "Recipe estimate",
+      "description": "Vegetable upma",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf",
+      "checked": "2026-11-01"
+    },
+    "note": "Estimate only: assumes all listed ingredients/oil are retained and the stated final cooked weight. Water supplies the remaining weight. Cooking, fermentation and draining losses are not modelled; not lab-tested or a universal dish value.",
+    "portionNote": "Recipe piece sizes are assumptions, not standard sizes. Weigh the cooked portion; changing oil or finished weight changes these values.",
+    "tags": [
+      "Carbs",
+      "Fibre"
+    ]
+  },
+  {
+    "id": "poha",
+    "name": "Vegetable poha",
+    "detail": "Calculated recipe • cooked weight; fixed ingredient/oil amounts below",
+    "groups": [
+      "Indian meals"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "emoji": "🥣",
+    "units": {
+      "g": 1
+    },
+    "status": "recipe",
+    "micros": {
+      "calcium": 10.0,
+      "iron": 1.71,
+      "b12": null,
+      "vitaminC": null
+    },
+    "kcal": 164.61,
+    "protein": 3.94,
+    "carbs": 29.94,
+    "fat": 3.74,
+    "fibre": 2.15,
+    "recipe": {
+      "ingredients": [
+        {
+          "id": "poha-dry",
+          "name": "Poha / Atukulu (dry)",
+          "grams": 100,
+          "source": {
+            "label": "ICMR–NIN IFCT 2017",
+            "record": "A011",
+            "description": "Rice flakes",
+            "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=41",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "onion",
+          "name": "Onion",
+          "grams": 30,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "170000",
+            "description": "Onions, raw",
+            "url": "https://fdc.nal.usda.gov/food-details/170000/nutrients",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "peas",
+          "name": "Green peas",
+          "grams": 30,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "170420",
+            "description": "Peas, green, cooked, boiled, drained, without salt",
+            "url": "https://fdc.nal.usda.gov/food-details/170420/nutrients",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "peanuts",
+          "name": "Peanuts",
+          "grams": 10,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "173806",
+            "description": "Peanuts, all types, dry-roasted, without salt",
+            "url": "https://fdc.nal.usda.gov/food-details/173806/nutrients",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "groundnut-oil",
+          "name": "Groundnut oil",
+          "grams": 5,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "171410",
+            "description": "Oil, peanut, salad or cooking",
+            "url": "https://fdc.nal.usda.gov/food-details/171410/nutrients",
+            "checked": "2026-11-01"
+          }
+        }
+      ],
+      "finishedWeight": 300
+    },
+    "source": {
+      "label": "Calculated from listed source ingredients",
+      "record": "Recipe estimate",
+      "description": "Vegetable poha",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf",
+      "checked": "2026-11-01"
+    },
+    "note": "Estimate only: assumes all listed ingredients/oil are retained and the stated final cooked weight. Water supplies the remaining weight. Cooking, fermentation and draining losses are not modelled; not lab-tested or a universal dish value.",
+    "portionNote": "Recipe piece sizes are assumptions, not standard sizes. Weigh the cooked portion; changing oil or finished weight changes these values.",
+    "tags": [
+      "Carbs"
+    ]
+  },
+  {
+    "id": "pongal",
+    "name": "Ven pongal",
+    "detail": "Calculated recipe • cooked weight; fixed ingredient/oil amounts below",
+    "groups": [
+      "Indian meals"
+    ],
+    "diet": "veg",
+    "portion": 150,
+    "emoji": "🥣",
+    "units": {
+      "g": 1
+    },
+    "status": "recipe",
+    "micros": {
+      "calcium": 4.2,
+      "iron": 0.37,
+      "b12": null,
+      "vitaminC": null
+    },
+    "kcal": 109.08,
+    "protein": 2.99,
+    "carbs": 19.07,
+    "fat": 2.67,
+    "fibre": 1.11,
+    "recipe": {
+      "ingredients": [
+        {
+          "id": "rice-dry",
+          "name": "White rice (dry)",
+          "grams": 75,
+          "source": {
+            "label": "ICMR–NIN IFCT 2017",
+            "record": "A015",
+            "description": "Rice, raw, milled",
+            "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=41",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "moong-dry",
+          "name": "Moong dal / Pesarapappu (dry)",
+          "grams": 25,
+          "source": {
+            "label": "ICMR–NIN IFCT 2017",
+            "record": "B010",
+            "description": "Green gram, dal",
+            "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=42",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "ghee",
+          "name": "Ghee / Butter oil",
+          "grams": 10,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "173412",
+            "description": "Butter oil, anhydrous",
+            "url": "https://fdc.nal.usda.gov/food-details/173412/nutrients",
+            "checked": "2026-11-01"
+          }
+        }
+      ],
+      "finishedWeight": 400
+    },
+    "source": {
+      "label": "Calculated from listed source ingredients",
+      "record": "Recipe estimate",
+      "description": "Ven pongal",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf",
+      "checked": "2026-11-01"
+    },
+    "note": "Estimate only: assumes all listed ingredients/oil are retained and the stated final cooked weight. Water supplies the remaining weight. Cooking, fermentation and draining losses are not modelled; not lab-tested or a universal dish value.",
+    "portionNote": "Recipe piece sizes are assumptions, not standard sizes. Weigh the cooked portion; changing oil or finished weight changes these values.",
+    "tags": [
+      "Carbs"
+    ]
+  },
+  {
+    "id": "khichdi",
+    "name": "Moong dal khichdi",
+    "detail": "Calculated recipe • cooked weight; fixed ingredient/oil amounts below",
+    "groups": [
+      "Indian meals"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "emoji": "🥣",
+    "units": {
+      "g": 1
+    },
+    "status": "recipe",
+    "micros": {
+      "calcium": 9.29,
+      "iron": 0.54,
+      "b12": null,
+      "vitaminC": null
+    },
+    "kcal": 90.17,
+    "protein": 3.64,
+    "carbs": 16.95,
+    "fat": 1.35,
+    "fibre": 1.66,
+    "recipe": {
+      "ingredients": [
+        {
+          "id": "rice-dry",
+          "name": "White rice (dry)",
+          "grams": 50,
+          "source": {
+            "label": "ICMR–NIN IFCT 2017",
+            "record": "A015",
+            "description": "Rice, raw, milled",
+            "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=41",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "moong-dry",
+          "name": "Moong dal / Pesarapappu (dry)",
+          "grams": 50,
+          "source": {
+            "label": "ICMR–NIN IFCT 2017",
+            "record": "B010",
+            "description": "Green gram, dal",
+            "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=42",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "carrot",
+          "name": "Carrot",
+          "grams": 50,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "170393",
+            "description": "Carrots, raw",
+            "url": "https://fdc.nal.usda.gov/food-details/170393/nutrients",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "groundnut-oil",
+          "name": "Groundnut oil",
+          "grams": 5,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "171410",
+            "description": "Oil, peanut, salad or cooking",
+            "url": "https://fdc.nal.usda.gov/food-details/171410/nutrients",
+            "checked": "2026-11-01"
+          }
+        }
+      ],
+      "finishedWeight": 450
+    },
+    "source": {
+      "label": "Calculated from listed source ingredients",
+      "record": "Recipe estimate",
+      "description": "Moong dal khichdi",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf",
+      "checked": "2026-11-01"
+    },
+    "note": "Estimate only: assumes all listed ingredients/oil are retained and the stated final cooked weight. Water supplies the remaining weight. Cooking, fermentation and draining losses are not modelled; not lab-tested or a universal dish value.",
+    "portionNote": "Recipe piece sizes are assumptions, not standard sizes. Weigh the cooked portion; changing oil or finished weight changes these values.",
+    "tags": [
+      "Carbs"
+    ]
+  },
+  {
+    "id": "pappu",
+    "name": "Plain toor dal / Pappu",
+    "detail": "Calculated recipe • cooked weight; fixed ingredient/oil amounts below",
+    "groups": [
+      "Indian meals",
+      "Beans & pulses",
+      "Veg protein"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "emoji": "🥣",
+    "units": {
+      "g": 1
+    },
+    "status": "recipe",
+    "micros": {
+      "calcium": 20.49,
+      "iron": 1.11,
+      "b12": null,
+      "vitaminC": null
+    },
+    "kcal": 94.51,
+    "protein": 6.2,
+    "carbs": 18.37,
+    "fat": 0.45,
+    "fibre": 2.59,
+    "recipe": {
+      "ingredients": [
+        {
+          "id": "toor-dry",
+          "name": "Toor dal / Kandipappu (dry)",
+          "grams": 100,
+          "source": {
+            "label": "ICMR–NIN IFCT 2017",
+            "record": "B021",
+            "description": "Red gram, dal",
+            "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=43",
+            "checked": "2026-11-01"
+          }
+        }
+      ],
+      "finishedWeight": 350
+    },
+    "source": {
+      "label": "Calculated from listed source ingredients",
+      "record": "Recipe estimate",
+      "description": "Plain toor dal / Pappu",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf",
+      "checked": "2026-11-01"
+    },
+    "note": "Estimate only: assumes all listed ingredients/oil are retained and the stated final cooked weight. Water supplies the remaining weight. Cooking, fermentation and draining losses are not modelled; not lab-tested or a universal dish value.",
+    "portionNote": "Recipe piece sizes are assumptions, not standard sizes. Weigh the cooked portion; changing oil or finished weight changes these values.",
+    "tags": [
+      "Protein",
+      "Carbs"
+    ]
+  },
+  {
+    "id": "sambar",
+    "name": "Simple vegetable sambar",
+    "detail": "Calculated recipe • cooked weight; fixed ingredient/oil amounts below",
+    "groups": [
+      "Indian meals"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "emoji": "🥣",
+    "units": {
+      "g": 1
+    },
+    "status": "recipe",
+    "micros": {
+      "calcium": 12.31,
+      "iron": 0.41,
+      "b12": null,
+      "vitaminC": null
+    },
+    "kcal": 44.68,
+    "protein": 2.12,
+    "carbs": 7.58,
+    "fat": 1.02,
+    "fibre": 1.33,
+    "recipe": {
+      "ingredients": [
+        {
+          "id": "toor-dry",
+          "name": "Toor dal / Kandipappu (dry)",
+          "grams": 50,
+          "source": {
+            "label": "ICMR–NIN IFCT 2017",
+            "record": "B021",
+            "description": "Red gram, dal",
+            "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=43",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "tomato",
+          "name": "Tomato",
+          "grams": 100,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "170457",
+            "description": "Tomatoes, red, ripe, raw, year round average",
+            "url": "https://fdc.nal.usda.gov/food-details/170457/nutrients",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "onion",
+          "name": "Onion",
+          "grams": 50,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "170000",
+            "description": "Onions, raw",
+            "url": "https://fdc.nal.usda.gov/food-details/170000/nutrients",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "carrot",
+          "name": "Carrot",
+          "grams": 50,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "170393",
+            "description": "Carrots, raw",
+            "url": "https://fdc.nal.usda.gov/food-details/170393/nutrients",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "groundnut-oil",
+          "name": "Groundnut oil",
+          "grams": 5,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "171410",
+            "description": "Oil, peanut, salad or cooking",
+            "url": "https://fdc.nal.usda.gov/food-details/171410/nutrients",
+            "checked": "2026-11-01"
+          }
+        }
+      ],
+      "finishedWeight": 600
+    },
+    "source": {
+      "label": "Calculated from listed source ingredients",
+      "record": "Recipe estimate",
+      "description": "Simple vegetable sambar",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf",
+      "checked": "2026-11-01"
+    },
+    "note": "Estimate only: assumes all listed ingredients/oil are retained and the stated final cooked weight. Water supplies the remaining weight. Cooking, fermentation and draining losses are not modelled; not lab-tested or a universal dish value.",
+    "portionNote": "Recipe piece sizes are assumptions, not standard sizes. Weigh the cooked portion; changing oil or finished weight changes these values.",
+    "tags": []
+  },
+  {
+    "id": "curd-rice",
+    "name": "Curd rice (no tempering)",
+    "detail": "Calculated recipe • cooked weight; fixed ingredient/oil amounts below",
+    "groups": [
+      "Indian meals"
+    ],
+    "diet": "veg",
+    "portion": 150,
+    "emoji": "🥣",
+    "units": {
+      "g": 1
+    },
+    "status": "recipe",
+    "micros": {
+      "calcium": 54.4,
+      "iron": 0.14,
+      "b12": 0.15,
+      "vitaminC": 0.2
+    },
+    "kcal": 102.4,
+    "protein": 3.0,
+    "carbs": 18.78,
+    "fat": 1.47,
+    "fibre": 0.24,
+    "recipe": {
+      "ingredients": [
+        {
+          "id": "rice",
+          "name": "Cooked rice",
+          "grams": 150,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "169757",
+            "description": "Rice, white, long-grain, regular, unenriched, cooked without salt",
+            "url": "https://fdc.nal.usda.gov/food-details/169757/nutrients",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "curd",
+          "name": "Plain curd",
+          "grams": 100,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "171284",
+            "description": "Yogurt, plain, whole milk",
+            "url": "https://fdc.nal.usda.gov/food-details/171284/nutrients",
+            "checked": "2026-11-01"
+          }
+        }
+      ],
+      "finishedWeight": 250
+    },
+    "source": {
+      "label": "Calculated from listed source ingredients",
+      "record": "Recipe estimate",
+      "description": "Curd rice (no tempering)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf",
+      "checked": "2026-11-01"
+    },
+    "note": "Estimate only: assumes all listed ingredients/oil are retained and the stated final cooked weight. Water supplies the remaining weight. Cooking, fermentation and draining losses are not modelled; not lab-tested or a universal dish value.",
+    "portionNote": "Recipe piece sizes are assumptions, not standard sizes. Weigh the cooked portion; changing oil or finished weight changes these values.",
+    "tags": [
+      "Carbs"
+    ]
+  },
+  {
+    "id": "pesarattu",
+    "name": "Pesarattu",
+    "detail": "Calculated recipe • cooked weight; fixed ingredient/oil amounts below",
+    "groups": [
+      "Indian meals",
+      "Beans & pulses",
+      "Veg protein"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "emoji": "🥣",
+    "units": {
+      "g": 1,
+      "piece": 125
+    },
+    "status": "recipe",
+    "micros": {
+      "calcium": 20.01,
+      "iron": 1.6,
+      "b12": null,
+      "vitaminC": null
+    },
+    "kcal": 152.78,
+    "protein": 9.68,
+    "carbs": 25.9,
+    "fat": 2.55,
+    "fibre": 3.95,
+    "recipe": {
+      "ingredients": [
+        {
+          "id": "moong-dry",
+          "name": "Moong dal / Pesarapappu (dry)",
+          "grams": 100,
+          "source": {
+            "label": "ICMR–NIN IFCT 2017",
+            "record": "B010",
+            "description": "Green gram, dal",
+            "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf#page=42",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "onion",
+          "name": "Onion",
+          "grams": 30,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "170000",
+            "description": "Onions, raw",
+            "url": "https://fdc.nal.usda.gov/food-details/170000/nutrients",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "groundnut-oil",
+          "name": "Groundnut oil",
+          "grams": 5,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "171410",
+            "description": "Oil, peanut, salad or cooking",
+            "url": "https://fdc.nal.usda.gov/food-details/171410/nutrients",
+            "checked": "2026-11-01"
+          }
+        }
+      ],
+      "finishedWeight": 250
+    },
+    "source": {
+      "label": "Calculated from listed source ingredients",
+      "record": "Recipe estimate",
+      "description": "Pesarattu",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf",
+      "checked": "2026-11-01"
+    },
+    "note": "Estimate only: assumes all listed ingredients/oil are retained and the stated final cooked weight. Water supplies the remaining weight. Cooking, fermentation and draining losses are not modelled; not lab-tested or a universal dish value.",
+    "portionNote": "Recipe piece sizes are assumptions, not standard sizes. Weigh the cooked portion; changing oil or finished weight changes these values.",
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre"
+    ]
+  },
+  {
+    "id": "chilla",
+    "name": "Besan chilla",
+    "detail": "Calculated recipe • cooked weight; fixed ingredient/oil amounts below",
+    "groups": [
+      "Indian meals",
+      "Beans & pulses",
+      "Veg protein"
+    ],
+    "diet": "vegan",
+    "portion": 150,
+    "emoji": "🥣",
+    "units": {
+      "g": 1,
+      "piece": 125
+    },
+    "status": "recipe",
+    "micros": {
+      "calcium": 21.96,
+      "iron": 2.0,
+      "b12": 0.0,
+      "vitaminC": 2.53
+    },
+    "kcal": 179.44,
+    "protein": 9.2,
+    "carbs": 24.71,
+    "fat": 4.71,
+    "fibre": 4.67,
+    "recipe": {
+      "ingredients": [
+        {
+          "id": "besan",
+          "name": "Besan / Chickpea flour",
+          "grams": 100,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "174288",
+            "description": "Chickpea flour (besan)",
+            "url": "https://fdc.nal.usda.gov/food-details/174288/nutrients",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "onion",
+          "name": "Onion",
+          "grams": 30,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "170000",
+            "description": "Onions, raw",
+            "url": "https://fdc.nal.usda.gov/food-details/170000/nutrients",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "tomato",
+          "name": "Tomato",
+          "grams": 30,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "170457",
+            "description": "Tomatoes, red, ripe, raw, year round average",
+            "url": "https://fdc.nal.usda.gov/food-details/170457/nutrients",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "groundnut-oil",
+          "name": "Groundnut oil",
+          "grams": 5,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "171410",
+            "description": "Oil, peanut, salad or cooking",
+            "url": "https://fdc.nal.usda.gov/food-details/171410/nutrients",
+            "checked": "2026-11-01"
+          }
+        }
+      ],
+      "finishedWeight": 250
+    },
+    "source": {
+      "label": "Calculated from listed source ingredients",
+      "record": "Recipe estimate",
+      "description": "Besan chilla",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf",
+      "checked": "2026-11-01"
+    },
+    "note": "Estimate only: assumes all listed ingredients/oil are retained and the stated final cooked weight. Water supplies the remaining weight. Cooking, fermentation and draining losses are not modelled; not lab-tested or a universal dish value.",
+    "portionNote": "Recipe piece sizes are assumptions, not standard sizes. Weigh the cooked portion; changing oil or finished weight changes these values.",
+    "tags": [
+      "Protein",
+      "Carbs",
+      "Fibre",
+      "Iron"
+    ]
+  },
+  {
+    "id": "coconut-chutney",
+    "name": "Coconut chutney (simple)",
+    "detail": "Calculated recipe • cooked weight; fixed ingredient/oil amounts below",
+    "groups": [
+      "Indian meals"
+    ],
+    "diet": "veg",
+    "portion": 150,
+    "emoji": "🥣",
+    "units": {
+      "g": 1
+    },
+    "status": "recipe",
+    "micros": {
+      "calcium": 37.25,
+      "iron": 1.23,
+      "b12": 0.09,
+      "vitaminC": 1.77
+    },
+    "kcal": 192.25,
+    "protein": 2.53,
+    "carbs": 8.77,
+    "fat": 17.56,
+    "fibre": 4.5,
+    "recipe": {
+      "ingredients": [
+        {
+          "id": "coconut",
+          "name": "Fresh coconut",
+          "grams": 100,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "170169",
+            "description": "Nuts, coconut meat, raw",
+            "url": "https://fdc.nal.usda.gov/food-details/170169/nutrients",
+            "checked": "2026-11-01"
+          }
+        },
+        {
+          "id": "curd",
+          "name": "Plain curd",
+          "grams": 50,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "171284",
+            "description": "Yogurt, plain, whole milk",
+            "url": "https://fdc.nal.usda.gov/food-details/171284/nutrients",
+            "checked": "2026-11-01"
+          }
+        }
+      ],
+      "finishedWeight": 200
+    },
+    "source": {
+      "label": "Calculated from listed source ingredients",
+      "record": "Recipe estimate",
+      "description": "Coconut chutney (simple)",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf",
+      "checked": "2026-11-01"
+    },
+    "note": "Estimate only: assumes all listed ingredients/oil are retained and the stated final cooked weight. Water supplies the remaining weight. Cooking, fermentation and draining losses are not modelled; not lab-tested or a universal dish value.",
+    "portionNote": "Recipe piece sizes are assumptions, not standard sizes. Weigh the cooked portion; changing oil or finished weight changes these values.",
+    "tags": [
+      "Fibre"
+    ]
+  },
+  {
+    "id": "buttermilk",
+    "name": "Majjiga / Diluted curd",
+    "detail": "Calculated recipe • cooked weight; fixed ingredient/oil amounts below",
+    "groups": [
+      "Indian meals"
+    ],
+    "diet": "veg",
+    "portion": 150,
+    "emoji": "🥣",
+    "units": {
+      "g": 1
+    },
+    "status": "recipe",
+    "micros": {
+      "calcium": 40.33,
+      "iron": 0.02,
+      "b12": 0.12,
+      "vitaminC": 0.17
+    },
+    "kcal": 20.33,
+    "protein": 1.16,
+    "carbs": 1.55,
+    "fat": 1.08,
+    "fibre": 0.0,
+    "recipe": {
+      "ingredients": [
+        {
+          "id": "curd",
+          "name": "Plain curd",
+          "grams": 100,
+          "source": {
+            "label": "USDA SR Legacy (2018)",
+            "record": "171284",
+            "description": "Yogurt, plain, whole milk",
+            "url": "https://fdc.nal.usda.gov/food-details/171284/nutrients",
+            "checked": "2026-11-01"
+          }
+        }
+      ],
+      "finishedWeight": 300
+    },
+    "source": {
+      "label": "Calculated from listed source ingredients",
+      "record": "Recipe estimate",
+      "description": "Majjiga / Diluted curd",
+      "url": "https://www.nin.res.in/ebooks/IFCT2017.pdf",
+      "checked": "2026-11-01"
+    },
+    "note": "Estimate only: assumes all listed ingredients/oil are retained and the stated final cooked weight. Water supplies the remaining weight. Cooking, fermentation and draining losses are not modelled; not lab-tested or a universal dish value.",
+    "portionNote": "Recipe piece sizes are assumptions, not standard sizes. Weigh the cooked portion; changing oil or finished weight changes these values.",
+    "tags": []
+  }
+]

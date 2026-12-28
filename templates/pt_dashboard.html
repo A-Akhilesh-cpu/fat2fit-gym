@@ -1,0 +1,12 @@
+{% load gym_tags %}
+<section class="panel">
+  <div class="section-heading"><h2>PT &amp; General outstanding dues</h2><a href="{% url 'pt_roster' %}">View all →</a></div>
+  {% for row in training.rows %}
+  <div class="list-row">
+    <div><a href="{% url 'pt_clients' row.key %}?status=pending">{{ row.name }}</a>
+      <small>{{ row.pending }} pending client{{ row.pending|pluralize }}</small></div>
+    <strong>{{ row.due|money }}</strong>
+  </div>
+  {% endfor %}
+  <div class="list-row"><strong>Total · {{ training.pending }} pending client{{ training.pending|pluralize }}</strong><strong>{{ training.due|money }}</strong></div>
+</section>

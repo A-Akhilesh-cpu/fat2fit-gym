@@ -1,0 +1,92 @@
+@media screen {
+  [data-palette=original], [data-swatch=original] {--tone:#f5aa00;--tint:#fff6e0}
+  [data-palette=blue], [data-swatch=blue] {--tone:light-dark(#529eff,#80baff)}
+  [data-palette=orange], [data-swatch=orange] {--tone:light-dark(#ff8c42,#ffa66b)}
+  [data-palette=yellow], [data-swatch=yellow] {--tone:light-dark(#ffce32,#ffdc70)}
+  [data-palette=green], [data-swatch=green] {--tone:light-dark(#44cb99,#65dbb2)}
+  [data-palette=purple], [data-swatch=purple] {--tone:light-dark(#b19aff,#c4b1ff)}
+  html[data-surface][data-palette]:not([data-palette=original]) {
+    --amber:var(--tone);
+    --ink:light-dark(#171d29,#f4f6fa);
+    --muted:light-dark(#535f71,#bdc6d4);
+    --accent:light-dark(color-mix(in srgb,var(--tone) 47%,#091120),var(--tone));
+    --bg:color-mix(in srgb,var(--tone) 5%,light-dark(white,#0d1119));
+    --paper:light-dark(white,#1b202a);
+    --well:color-mix(in srgb,var(--tone) 8%,var(--paper));
+    --line:color-mix(in srgb,var(--tone) 14%,light-dark(#e2e6ed,#353a44));
+    --edge:color-mix(in srgb,var(--tone) 24%,light-dark(#a4aebb,#687180));
+    --rim:0 2px 0 var(--line);
+  }
+  html[data-palette]:not([data-palette=original]) body {
+    background:radial-gradient(ellipse at bottom right,color-mix(in srgb,var(--tone) 13%,transparent),transparent 50%),var(--bg);
+    background-attachment:fixed;
+  }
+  html[data-surface=desk][data-palette]:not([data-palette=original]) #workspace-menu {background:var(--paper)}
+  html[data-palette]:not([data-palette=original]) #workspace-menu nav a.current {
+    background:var(--amber);color:#131721;border-color:var(--accent);box-shadow:0 2px 0 var(--accent)
+  }
+  html[data-palette]:not([data-palette=original]) .account-avatar {background:var(--well);color:var(--accent)}
+  @supports (background-clip:text) {
+    html[data-palette]:not([data-palette=original]) main > header h1 {
+      background-image:linear-gradient(105deg,var(--ink) 30%,var(--accent) 41%,var(--tone) 50%,var(--accent) 59%,var(--ink) 70%);
+      background-clip:text;
+    }
+  }
+  #palette-open, #palette-panel button {
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;
+    box-shadow:var(--rim);font:600 14px var(--gym-font);padding:10px 14px;cursor:pointer
+  }
+  #palette-open {margin-inline-start:auto;flex-shrink:0}
+  #palette-open svg {color:var(--accent)}
+  #palette-open:hover,#palette-panel button:hover {background:var(--well)}
+  #palette-panel {
+    position:fixed;inset:0 0 0 auto;margin:0;width:min(370px,94vw);max-width:100%;
+    height:100dvh;max-height:100dvh;box-sizing:border-box;padding:26px 22px;
+    background:var(--paper);color:var(--ink);border:0;box-shadow:-12px 0 48px #0002;
+    overscroll-behavior:contain;text-align:left
+  }
+  #palette-panel::backdrop {background:#11182766}
+  html:has(#palette-panel[open]) {overflow:hidden}
+  @media(prefers-reduced-motion:no-preference) {
+    #palette-panel[open] {animation:palette-slide .23s ease-out}
+    @keyframes palette-slide {from {transform:translateX(100%)} to {transform:none}}
+  }
+  #palette-panel form > div {display:flex;align-items:center;justify-content:space-between}
+  #palette-panel h2 {font-size:1.35rem;margin:0}
+  #palette-panel div button {font-size:23px;width:38px;height:38px;padding:0}
+  #palette-panel p {font-size:.9rem;line-height:1.5;color:var(--muted);margin:10px 0 24px}
+  #palette-panel fieldset {display:grid;gap:10px;margin:0;padding:0;border:0;min-width:0}
+  #palette-panel legend {font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+  #palette-panel label {display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;border:1px solid var(--line);cursor:pointer;font-size:.95rem}
+  #palette-panel label:has(:checked) {background:var(--well);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  #palette-panel label span {width:40px;height:28px;border:1px solid var(--line);border-radius:7px;background:linear-gradient(120deg,var(--tint, var(--paper)) 50%,var(--tone) 51%)}
+  #palette-panel input {appearance:auto;accent-color:var(--accent);width:18px;height:18px;margin:0 0 0 auto;padding:0;box-shadow:none}
+  #palette-panel form > button {margin-top:24px;width:100%;background:var(--amber);color:#141821;border-color:#222;padding:13px}
+  @media(max-width:760px) {
+    #palette-open {width:40px;height:40px;padding:0}
+    #palette-open span {display:none}
+    html[data-surface] main > .workspace-header:has(#palette-open) {flex-wrap:nowrap}
+    .workspace-header .page-heading {min-width:0;overflow-wrap:anywhere}
+  }
+}
+@media print {#palette-open,#palette-panel {display:none!important}}
+@media screen {
+  html[data-surface=login] body {grid-template-columns:minmax(0,1fr)}
+  .login-tools {display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-bottom:16px}
+  .login-tools #palette-open {margin:0;height:38px;padding:8px 12px;font-size:13px}
+  .login-tools #palette-open svg {fill:none}
+  html[data-surface=login] .login-tools .theme-switch {height:38px}
+  html[data-surface=login] main label:focus-within {outline-color:var(--accent)}
+  html[data-surface=login] main input::placeholder {color:var(--muted)}
+  html[data-surface=login] main form a {color:var(--accent)}
+  html[data-surface=login] #palette-panel label {cursor:pointer}
+  html[data-surface=login] #palette-panel button {margin-top:0}
+  html[data-surface=login] #palette-panel form > button {margin-top:20px}
+  @media(max-height:760px), (max-width:480px) {
+    html[data-surface=login] main form {padding-block:28px}
+    html[data-surface=login] main form h1 {margin-bottom:14px}
+    html[data-surface=login] main form > button[type=submit] {margin-top:16px}
+  }
+}
+@media print {.login-tools {display:none}}

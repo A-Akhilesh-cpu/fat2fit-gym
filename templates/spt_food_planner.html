@@ -1,0 +1,33 @@
+{% extends 'base.html' %}{% load static %}{% block content %}
+<link rel="stylesheet" href="{% static 'spt-food.css' %}?v=5">
+<div class="food-page"><a href="{% url 'spt_food' %}">← Deliveries</a>
+<section class="panel">
+{% if not member %}<h2>Choose an SPT member</h2>{% endif %}
+<form class="food-picker" method="get">
+{% if member %}<div><strong>{{ member.name }} · #{{ member.member_number }}</strong><br><a href="?week={{ start|date:'Y-m-d' }}">Change member</a><input type="hidden" name="member" value="{{ member.pk }}"></div>
+{% else %}<label>Search members<input type="search" name="q" value="{{ query }}" placeholder="Name, phone or member number"></label>{% endif %}
+<label>Week containing<input name="week" type="date" value="{{ start|date:'Y-m-d' }}" required></label>
+<button>{% if member %}Open week{% else %}Show members{% endif %}</button></form>
+{% if not member %}
+<p>{{ results.paginator.count }} matching member{{ results.paginator.count|pluralize }} · Week of {{ start|date:"d M Y" }}</p>
+{% for m in results %}<div class="food-result"><div><strong>{{ m.name }}</strong><small>#{{ m.member_number }}{% if m.phone %} · {{ m.phone }}{% endif %}</small></div>
+<a class="button secondary" aria-label="Open plan for {{ m.name }}" href="?member={{ m.pk }}&amp;week={{ start|date:'Y-m-d' }}">Open plan</a></div>
+{% empty %}<p>No matching SPT members. Try another name or member number.</p>{% endfor %}
+{% if results.has_other_pages %}<nav aria-label="Member results" class="food-toolbar">
+{% if results.has_previous %}<a href="?q={{ query|urlencode }}&amp;week={{ start|date:'Y-m-d' }}&amp;page={{ results.previous_page_number }}">Previous</a>{% endif %}
+<span>Page {{ results.number }} of {{ results.paginator.num_pages }}</span>
+{% if results.has_next %}<a href="?q={{ query|urlencode }}&amp;week={{ start|date:'Y-m-d' }}&amp;page={{ results.next_page_number }}">Next</a>{% endif %}</nav>{% endif %}
+{% endif %}</section>
+{% if member %}<form id="food-editor" class="food-page" data-revision="{{ week.revision|default:0 }}" data-start="{{ start|date:'Y-m-d' }}" data-catalog="{% static 'diet-preview/foods.json' %}" data-confirmed="{{ week.confirmed|yesno:'yes,no,no' }}">{% csrf_token %}
+<p id="unsaved-note" class="notice" role="status" hidden>Unsaved edits. Save them before leaving if you want to keep them.</p>
+<section class="panel"><div class="food-heading"><div><h2>{{ member.name }}</h2><p>{{ start|date:"d M" }} – {{ end|date:"d M Y" }} · {{ member.phone }}</p></div>{% if previous %}<button type="button" class="secondary" id="copy-week">Copy last week</button>{% endif %}</div>
+<div class="food-fields"><label>Food preference<select id="food-pref">{% for pref in preferences %}<option {% if preference == pref %}selected{% endif %}>{{ pref }}</option>{% endfor %}</select></label><label>Allergies / foods to avoid<input id="food-allergies" maxlength="300" value="{{ allergies }}"></label><label>Delivery address<input id="food-address" maxlength="400" value="{{ address }}"></label><label>Gym owner’s phone<input id="food-contact" type="tel" maxlength="40" value="{{ contact }}" aria-describedby="food-contact-help"><small id="food-contact-help">Shown in the weekly plan so the member can request meal or delivery changes.</small></label></div></section>
+<section class="panel"><div class="food-heading"><h2>Meals for the week</h2><strong id="day-kcal" aria-live="polite"></strong></div>
+<div class="food-tabs" id="food-days" aria-label="Choose day"></div><div class="food-toolbar"><label>Preference for this day<input id="day-pref" maxlength="100" placeholder="e.g. Vegetarian on Tuesday"></label><label>Copy this day to<select id="copy-target"></select></label><button type="button" id="copy-day" class="secondary">Copy day</button></div>
+<p class="notice warning" id="meal-warning" role="status" hidden></p><div id="food-meals"></div><datalist id="food-options"></datalist></section>
+<section class="panel"><div class="food-toolbar"><button type="button" class="secondary" id="draft" {% if week.confirmed %}hidden{% endif %}>Save draft</button><button type="submit" id="confirm">{% if week.confirmed %}Confirm changes{% else %}Confirm weekly plan{% endif %}</button></div><p role="status" id="food-status"></p><div id="preview-box" {% if not preview %}hidden{% endif %}><h3>Share weekly plan</h3>
+{% include "meal_actions.html" %}
+<p class="muted">Review the draft and press Send in WhatsApp or your email app.</p>
+<a href="{% url 'spt_food' %}">View deliveries</a><pre id="weekly-preview">{{ preview }}</pre></div></section></form>
+{{ initial|json_script:"week-data" }}{{ previous|json_script:"previous-data" }}{{ recipes|json_script:"recipes-data" }}
+<script defer src="{% static 'diet-preview/nutrition.js' %}"></script><script defer src="{% static 'spt-food.js' %}?v=5"></script>{% endif %}</div>{% endblock %}

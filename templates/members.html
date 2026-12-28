@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load static gym_tags %}{% block content %}{% if convert %}<p>Search by name, phone or #number. Conversion moves the member to SPT and keeps their existing packages, payments and photos.</p>{% else %}<div class="toolbar"><p>Find members using one or more filters.</p>{% if perms.gym.add_member and not old_clients %}<a class="button" href="/members/new/">+ Add member</a>{% endif %}</div>{% endif %}
+<section class="panel"><form method="get" class="member-filters" id="member-filters">
+<label>Search<input name="q" value="{{ query }}" placeholder="Name, phone or ID"></label>
+{% if not convert %}<label>Section<select name="section"><option value="all" {% if section == "all" %}selected{% endif %}>All</option><option value="normal" {% if section == "normal" %}selected{% endif %}>Normal gym</option><option value="spt" {% if section == "spt" %}selected{% endif %}>SPT</option></select></label>
+{% endif %}<label>Status<select name="status">
+<option value="">All current members</option>{% if not convert %}<option value="all" {% if status == "all" %}selected{% endif %}>All, including archived</option>{% endif %}
+<option value="active" {% if status == 'active' %}selected{% endif %}>Active</option>
+<option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Inactive</option>
+<option value="none" {% if status == 'none' %}selected{% endif %}>Awaiting package</option>
+{% if old_clients %}<option value="hold" {% if status == 'hold' %}selected{% endif %}>Hold</option><option value="cancelled" {% if status == 'cancelled' %}selected{% endif %}>Cancelled</option>{% endif %}
+{% if not convert %}<option value="archived" {% if status == 'archived' %}selected{% endif %}>Archived</option>{% endif %}
+</select></label>
+<label>Batch<select name="batch"><option value="">All batches</option>{% for value,label in batches %}<option value="{{ value }}" {% if batch == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+<label>Gender<select name="gender"><option value="">All genders</option>{% for value,label in genders %}<option value="{{ value }}" {% if gender == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+<label>Joining month<input name="month" type="month" value="{{ month }}"></label>
+{% if client_fingerprints %}<label>Fingerprint<select name="fingerprint"><option value="">All fingerprints</option><option value="missing" {% if request.GET.fingerprint == 'missing' %}selected{% endif %}>No fingerprint linked</option><option value="linked" {% if request.GET.fingerprint == 'linked' %}selected{% endif %}>Linked</option></select></label>{% endif %}
+<label>Photo<select name="photo"><option value="">All photos</option><option value="missing" {% if photo_filter == 'missing' %}selected{% endif %}>Photo missing</option><option value="present" {% if photo_filter == 'present' %}selected{% endif %}>Photo available</option></select></label>
+<div class="actions"><button>{% if convert %}Search{% else %}Apply filters{% endif %}</button><a href="{% if convert %}/spt/convert/{% elif old_clients %}/old-clients/{% else %}/members/{% endif %}">Clear filters</a></div>
+</form></section><p aria-live="polite"{% if old_clients %} style="display:flex;justify-content:space-between;align-items:baseline;gap:1rem"{% endif %}>
+<span>{{ rows.paginator.count }} matching member{{ rows.paginator.count|pluralize }}</span>
+{% if old_clients %}<span data-selection-count>0 selected</span>{% endif %}</p>
+<section class="panel table-wrap"><table class="member-directory"><thead><tr><th scope="col">{% if old_clients %}<label class="person" title="Select all members on this page"><input type="checkbox" id="select-page" aria-label="Select all members on this page"{% if not rows %} disabled{% endif %}> Member</label>{% else %}Member{% endif %}</th><th>Phone</th><th>Batch</th><th>Status</th><th></th></tr></thead><tbody>{% for item in rows %}<tr><td><div class="person">{% if old_clients %}<input type="checkbox" data-select-member value="{{ item.pk }}" aria-label="Select {{ item.name }} ({{ item.member_number }})">{% endif %}{% if item.photo %}<img loading="lazy" class="avatar" src="{% url 'photo' 'member' item.pk %}" alt="">{% endif %}<div><a href="{% url 'member' item.pk %}">{{ item.name }}</a><small>{% if old_clients %}Old ID {% endif %}#{{ item.member_number }}</small>{% if not item.photo %}<small>Photo missing</small>{% endif %}</div></div></td><td>{{ item.phone }}</td><td>{{ item.get_batch_display }}</td><td><span class="badge">{{ item.status }}</span></td><td>{% if convert %}<form method="post">{% csrf_token %}<button name="member" value="{{ item.pk }}" aria-label="Convert {{ item.name }} #{{ item.member_number }} to SPT">Convert to SPT</button></form>{% else %}<a href="{% url 'member' item.pk %}">View →</a>{% if not old_clients and not item.archived %}{% lead_contact item %}{% endif %}{% if old_clients and perms.gym.convert_old_client and item.can_convert %}<br><a href="{% url 'convert_old_client' item.pk %}">Convert to member</a>{% endif %}{% if not item.photo and not item.archived %}<br><a href="{% url 'member_photo' item.pk %}">Add photo</a>{% endif %}{% endif %}</td></tr>{% empty %}<tr><td colspan="5" class="empty">No matching members.</td></tr>{% endfor %}</tbody></table>{% if old_clients %}<link rel="stylesheet" href="{% static 'old-client-pagination.css' %}">
+<div class="old-client-pagination">
+  <span>Page {{ rows.number }} of {{ rows.paginator.num_pages }}</span>
+  <div class="old-client-controls">
+    <label>Per page <select name="per_page" form="member-filters" id="old-client-page-size">{% for size in page_sizes %}<option value="{{ size }}"{% if size == per_page %} selected{% endif %}>{{ size }}</option>{% endfor %}</select></label>
+    <span data-selection-count>0 selected</span>
+  </div>
+  <div class="old-client-links">
+    {% if rows.has_previous %}<a href="?{{ filter_query }}&amp;page={{ rows.previous_page_number }}">&larr; Previous</a>{% endif %}
+    {% if rows.has_next %}<a href="?{{ filter_query }}&amp;page={{ rows.next_page_number }}">Next &rarr;</a>{% endif %}
+  </div>
+</div>
+<script defer src="{% static 'old-client-list.js' %}?v=2"></script>
+{% else %}{% include "pagination.html" %}{% endif %}</section>{% if not convert %}{% include 'directory_watch.html' with scope='members' %}{% endif %}{% endblock %}

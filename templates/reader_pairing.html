@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% load static %}{% block content %}
+<link rel="stylesheet" href="{% static 'connections.css' %}">
+<div class="connections">
+<section class="panel"><h2>Pair a gym laptop</h2><p>{% if client_fingerprints %}Use the same device name as the member fingerprint links. Pairing starts automatic attendance for gym and SPT members from this point onward.{% else %}Only staff and trainer fingerprints sync. Member fingerprint attendance is paused.{% endif %}</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Create reader key</button></form>
+{% if key %}<p>Enter this key in the laptop connector. It is shown once.</p><code>{{ key }}</code>{% endif %}</section>
+<section class="panel">
+  <h2>Paired devices</h2>
+  {% for reader in readers %}
+  <div class="connection-row">
+    <div style="min-width:0;overflow-wrap:anywhere">
+      <strong>{{ reader.device }}</strong> <span class="connection-state{% if reader.status_label == 'Machine online' %} connected{% endif %}">{{ reader.status_label }}</span>
+      <div>Serial number: <strong>{{ reader.serial }}</strong></div>
+      <small>Last machine check: {% if reader.machine_checked %}{{ reader.machine_checked|date:"d M Y, g:i:s A" }} IST{% else %}Waiting for first check{% endif %}</small>
+    </div>
+    <form method="post">{% csrf_token %}
+      <input type="hidden" name="reader" value="{{ reader.pk }}">
+      <button name="action" value="disable" class="secondary" aria-label="Disconnect reader {{ reader.device }}">Disconnect reader</button>
+    </form>
+  </div>
+  {% empty %}<p>No devices paired.</p>{% endfor %}
+</section>
+<section class="panel">
+<h2>Staff fingerprint attendance</h2>
+<p>Enroll the employee on the machine first. Link their unique machine ID here. The first scan starts a shift. The next scan at least 5 minutes later ends it. Morning and evening are separate. Scan twice per shift, four times per working day (IST). Choose only one person below.</p>
+<p>Use a separate ID for each employee. Disconnecting a reader removes its staff links.</p>
+<form method="post">{% csrf_token %}{{ staff_form.as_p }}<button name="action" value="link_staff">Link staff</button></form>
+{% for link in staff_links %}
+<form method="post">{% csrf_token %}<p>{% if link.trainer_id %}{{ link.trainer.name }} (Trainer){% else %}{{ link.user.username }}{% endif %} · {{ link.reader.device }} · ID {{ link.code }}</p>
+<input type="hidden" name="link" value="{{ link.pk }}"><button class="secondary" name="action" value="unlink_staff">Unlink staff</button></form>
+{% endfor %}
+</section></div>{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'about.css' %}">
+<form class="panel gym-editor" method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <p>Gym name, logo, address and phone come from <a href="{% url 'workspace_settings' %}">Settings</a>.</p>
+  {{ form.non_field_errors }}
+  {% for field in form %}
+    <div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}</div>
+  {% endfor %}
+  <small>Upload up to 4 MB per save. The brochure is shared with leads through a 30-day link. Replacing or removing it disables previous links. Photos stay in the gallery.</small>
+  {% if brochure %}<p><a href="{% url 'about_asset' brochure.pk %}" target="_blank" rel="noopener">View current brochure</a></p>
+    <label><input type="checkbox" name="remove" value="{{ brochure.pk }}"> Remove brochure</label>{% endif %}
+  {% if photos %}<h2>Gallery</h2><div class="gym-thumbs">
+    {% for photo in photos %}<label><img src="{% url 'about_asset' photo.pk %}" alt="Gym photo {{ forloop.counter }}">
+      <input type="checkbox" name="remove" value="{{ photo.pk }}"> Remove photo {{ forloop.counter }}</label>{% endfor %}
+  </div>{% endif %}
+  <div class="actions"><button type="submit">Save changes</button><a href="{% url 'about' %}">Cancel</a></div>
+</form>
+{% if progress_photos %}
+<section class="panel gym-editor">
+  <h2>Training photos shown in About</h2>
+  <p>Removing a photo here keeps the original in the member’s progress history.</p>
+  <div class="gym-thumbs">
+    {% for image in progress_photos %}
+      <form method="post" action="{% url 'progress_visibility' image.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="source" value="about">
+        <img src="{% url 'progress_image' image.pk %}" alt="Training progress photo {{ forloop.counter }}" loading="lazy">
+        <button class="secondary" type="submit">Remove from About</button>
+      </form>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

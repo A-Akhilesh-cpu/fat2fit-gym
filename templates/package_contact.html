@@ -1,0 +1,9 @@
+{% load gym_tags %}
+{% if not item.member.archived and perms.gym.view_membership %}
+  {% confirmation_link item as draft %}
+  {% if item.previous_id %}
+    {% include "whatsapp_action.html" with url=draft label="Confirm renewal on WhatsApp" email_label="Email renewal" only %}
+  {% else %}
+    {% include "whatsapp_action.html" with url=draft label="Confirm package on WhatsApp" email_label="Email package" only %}
+  {% endif %}
+{% endif %}

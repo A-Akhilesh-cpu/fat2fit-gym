@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% load gym_tags %}{% block content %}{% load static l10n %}<link rel="stylesheet" href="{% static 'dashboard-preview.css' %}?v=6">
+<div class="desk-overview">
+<section class="desk-intro"><div><p>Members, visits and collections. All in one place.</p></div><div class="actions">{% if perms.gym.record_attendance %}<a class="button" href="/attendance/">Record attendance</a>{% endif %}{% if perms.gym.add_member %}<a class="button secondary" href="/members/new/">+ Add member</a>{% endif %}</div></section><section class="desk-panel"><h2>Needs your attention</h2><div class="attention-grid">
+{% if perms.gym.view_membership and pending_today_count %}<article class="payment-alert"><strong>{{ pending_today_count }} payment{{ pending_today_count|pluralize }} due today</strong><p>Unpaid packages with a promise date of today.</p><a class="button secondary" href="/payments/?dues=today#pending-balances">Review payments</a></article>{% endif %}
+{% if perms.gym.view_member and no_plan_count %}<article><strong>{{ no_plan_count }} member{{ no_plan_count|pluralize }} awaiting a package</strong><p>Registered without a package.</p><a class="button secondary" href="/members/?status=none">View members</a></article>{% endif %}
+{% if perms.gym.view_lead and lead_count %}<article><strong>{{ lead_count }} open lead{{ lead_count|pluralize }}</strong><p>People yet to join.</p><a class="button secondary" href="/leads/?status=open">Open leads</a></article>{% endif %}
+</div>{% if not pending_today_count and not no_plan_count and not lead_count %}<p>No outstanding items today.</p>{% endif %}</section>
+<div class="metrics continuous-stats"><article>{% if perms.gym.view_member %}<a class="metric-link" href="/members/?status=active" aria-label="View active members"></a>{% endif %}<span>Active members</span><strong class="{% if active_count == 0 %}metric-zero{% else %}metric-positive{% endif %}">{{ active_count }}</strong></article><article>{% if perms.gym.record_attendance %}<a class="metric-link" href="/attendance/?scope=today" aria-label="View today's visits"></a>{% endif %}<span>Members present today</span><strong class="{% if visits == 0 %}metric-zero{% else %}metric-positive{% endif %}">{{ visits }}</strong></article><article>{% if perms.gym.view_member %}<a class="metric-link" href="/members/?status=inactive" aria-label="View inactive members"></a>{% endif %}<span>Inactive members</span><strong class="{% if inactive_count == 0 %}metric-zero{% else %}metric-positive{% endif %}">{{ inactive_count }}</strong></article>{% if lead_count != None %}<article>{% if perms.gym.view_lead %}<a class="metric-link" href="/leads/?status=open" aria-label="View open leads"></a>{% endif %}<span>Open leads</span><strong class="{% if lead_count == 0 %}metric-zero{% else %}metric-positive{% endif %}">{{ lead_count }}</strong></article>{% endif %}{% include "dashboard_collections.html" %}{% include "dashboard_more.html" %}</div>
+{% if perms.gym.view_payment and perms.gym.view_membership %}{% if month_collection or balance %}<div class="collection-summary"><div class="collection-bar" aria-hidden="true"><i style="flex:{{ month_collection|unlocalize }}"></i><i style="flex:{{ balance|unlocalize }}"></i></div><small class="legend">● Collected this month <b>● Pending balance</b></small></div>{% endif %}{% endif %}
+<div class="columns dashboard-member-panels"><section class="panel"><h2>Expiring in the next 5 days</h2>{% for item in expiry %}<div class="list-row"><div>{% if perms.gym.view_member %}<a href="{% url 'member' item.member_id %}">{{ item.member.name }}</a>{% else %}Member #{{ item.member.member_number }}{% endif %}<small>{{ item.plan_name }}</small></div><div class="expiry-actions">
+  <span class="badge warning">{{ item.valid_until|date:"d M" }}</span>
+  {% if perms.gym.view_member %}
+    {% expiry_whatsapp_url item today gym_config.name as reminder_url %}
+    {% include "whatsapp_draft_link.html" with draft_url=reminder_url purpose="expiry reminder" recipient=item.member only %}
+  {% endif %}
+</div></div>{% empty %}<div class="empty">No plans approaching expiry.</div>{% endfor %}</section><section class="panel"><h2>Recently added members</h2>{% for item in recent %}<div class="list-row"><div>{% if perms.gym.view_member %}<a href="{% url 'member' item.pk %}">{{ item.name }}</a>{% else %}Member #{{ item.member_number }}{% endif %}<small>#{{ item.member_number }}</small></div><span class="badge">{{ item.status }}</span></div>{% empty %}<div class="empty">Your first member starts here.<br>Add approved plans, then register a member.</div>{% endfor %}</section></div>
+{% if perms.gym.view_member %}
+<section class="panel">
+  <h2>Today's birthdays</h2>
+  {% for member in birthdays %}
+    <div class="list-row">
+      <div><a href="{% url 'member' member.pk %}">{{ member.name }}</a><small>#{{ member.member_number }}</small></div>
+      {% birthday_whatsapp_url member gym_config.name as wish_url %}
+      {% include "whatsapp_draft_link.html" with draft_url=wish_url purpose="birthday wish" recipient=member only %}
+    </div>
+  {% empty %}<div class="empty">No member birthdays today.</div>{% endfor %}
+</section>
+{% endif %}
+{% if training %}{% include "pt_dashboard.html" %}{% endif %}
+{% include "dashboard_charts.html" %}{% include "record_alert_panel.html" %}</div>{% endblock %}

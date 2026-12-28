@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load static %}{% load gym_tags %}{% block content %}
+<link rel="stylesheet" href="{% static 'spt-food.css' %}?v=5">
+<div class="food-page">
+<div class="food-toolbar"><a class="button" href="{% url 'food_week' %}">Assign weekly plan</a></div>
+<section class="panel"><div class="food-heading"><h2>{% if day == today %}Today’s deliveries{% else %}Deliveries{% endif %}</h2><form method="get" class="food-toolbar"><label>Delivery date<input type="date" name="day" value="{{ day|date:'Y-m-d' }}" required></label><button class="secondary">Show</button></form></div>
+<div class="food-counts">{% for label,count in totals %}<div><strong>{{ count }}</strong>{{ label }}</div>{% endfor %}</div>
+{% for d in drops %}<article class="food-drop" id="drop-{{ d.pk }}"><div><strong>{{ d.week.member.name }} · #{{ d.week.member.member_number }}</strong><span class="badge">{{ d.label }}</span></div><p>{{ d.address }} · {{ d.week.member.phone }}</p><p>{{ d.items|linebreaksbr }}</p>{% if d.reason %}<p>Skip reason: {{ d.reason }}</p>{% endif %}
+{% if d.agent_name %}<p>Delivery agent · {{ d.agent_name }} · +{{ d.agent_phone }}</p>{% endif %}
+{% if d.share %}
+<div class="meal-update">
+<strong>{% if d.status == 'pending' %}Delivery confirmation{% elif d.status == 'started' %}Delivery started + weekly plan{% elif d.status == 'ongoing' %}On the way{% else %}Thank you{% endif %}</strong>
+{% include "meal_actions.html" with share=d.share only %}
+<details><summary>Message preview</summary><p>{{ d.share.message|linebreaksbr }}</p></details>
+</div>
+{% endif %}
+{% if d.status == 'pending' %}
+<form class="food-toolbar" method="post" action="{% url 'food_drop' d.pk %}">{% csrf_token %}
+<label>Delivery agent<input name="agent_name" required maxlength="80" placeholder="Name" pattern=".*\S.*"></label>
+<label>Phone / WhatsApp<input type="tel" name="agent_phone" required placeholder="10-digit mobile" pattern="(\+?91 ?)?[6-9][0-9]{9}"></label>
+<button value="started" name="status">Start delivery</button></form>
+<details><summary>Skip delivery</summary><form class="food-toolbar" method="post" action="{% url 'food_drop' d.pk %}">{% csrf_token %}<label>Reason<input name="reason" maxlength="200" required></label><button class="secondary" name="status" value="skipped">Confirm skip</button></form></details>
+{% elif d.status == 'started' or d.status == 'ongoing' %}
+<form method="post" action="{% url 'food_drop' d.pk %}">{% csrf_token %}
+{% if d.status == 'started' %}<button name="status" value="ongoing">Mark on the way</button>{% else %}<button name="status" value="delivered">Mark delivered</button>{% endif %}
+</form>{% endif %}</article>{% empty %}<p class="muted">No deliveries scheduled for this date. Confirm a weekly plan with at least one “Gym delivers” meal to schedule a trip.</p>{% endfor %}</section>
+<section class="panel"><h2>Weekly meal plans</h2>{% for w in weeks %}<div class="list-row"><div><strong>{{ w.member.name }} · #{{ w.member.member_number }}</strong><small>Week of {{ w.start|date:"d M Y" }} · {% if w.confirmed %}Confirmed{% else %}Draft{% endif %}</small></div>{% if not w.member.archived and w.member.section == 'spt' %}<a href="{% url 'food_week' %}?member={{ w.member_id }}&amp;week={{ w.start|date:'Y-m-d' }}">Open plan</a>{% endif %}</div>{% empty %}<p class="muted">No weekly meal plans yet.</p>{% endfor %}</section></div>
+{% endblock %}

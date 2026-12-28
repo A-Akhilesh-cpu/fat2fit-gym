@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load gym_tags static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'staff-layout.css' %}?v=3">
+<section class="panel">
+<div class="shift-heading"><a data-back-parent href="{% url 'staff_shifts' %}?month={{ month }}">← Staff</a>
+<span>{{ person.role }}{% if person.shift_label %} · {{ person.shift_label }}{% endif %} · {{ person.phone|default:"No phone" }}</span>
+<a href="{% url 'staff_edit' person.kind person.pk %}?month={{ month }}">Edit details &amp; salary</a></div>
+<div class="shift-heading"><h2>{{ period|date:"F Y" }} · {{ elapsed }} / {{ days }} days</h2>
+<form class="shift-month"><input aria-label="Month" type="month" name="month" value="{{ month }}"><button>View month</button></form></div>
+{% if salary %}
+<div class="pay-grid">
+<div>Monthly salary<strong>{{ salary|money }}</strong></div>
+<div>Gross to date<strong>{{ gross|money }}</strong></div>
+<div>Deductions<strong>{{ deduction|money }}</strong></div>
+<div>Current salary<strong>{{ current|money }}</strong></div>
+</div>
+<p>Late arrival deductions included above · {{ late_cost|money }}. Pending pay · {{ held|money }}.</p>
+{% else %}<p class="notice">No salary set for this month. Use Edit to set the current monthly salary.</p>{% endif %}
+<div class="pay-grid">
+<div>Days present<strong>{{ attended }}</strong></div><div>Late<strong>{{ late|duration_hm }}</strong></div>
+<div>Early departure<strong>{{ early|duration_hm }}</strong></div>
+<div>Absent shifts<strong>{{ absent }}</strong></div><div>Pending shifts<strong>{{ pending }}</strong></div>
+</div>
+<p>Estimate based on calendar days from joining. Sundays and closed holidays are paid unless marked working. Missing assigned shifts count as absent after closing. Open and upcoming shifts are held for review.</p>
+</section>
+<section class="panel table-wrap">
+<div class="shift-heading"><h2>Attendance</h2>{% if person.kind == 'trainer' %}<a href="{% url 'trainer_calendar' person.pk %}">Trainer calendar</a>{% endif %}</div>
+<table><thead><tr><th>Date</th><th>Morning</th><th>Evening</th><th>Short</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.day|date:"D, d M" }}</td>
+{% for s in row.sessions %}<td><strong>{{ s.label }}</strong>
+{% if s.shift %}<br>{{ s.shift.started|time:"g:i A" }} – {{ s.shift.ended|time:"g:i A"|default:"—" }}
+<a href="{% url 'staff_correct' s.shift.pk %}">Correct</a>{% endif %}
+{% if s.late %}<br>Late {{ s.late }} min{% endif %}{% if s.early %}<br>Early {{ s.early }} min{% endif %}
+</td>{% endfor %}<td>{{ row.short|duration_hm }}</td></tr>
+{% empty %}<tr><td colspan="4">No days to show for this month.</td></tr>{% endfor %}</tbody></table></section>
+{% include 'staff_schedule.html' %}
+{% endblock %}

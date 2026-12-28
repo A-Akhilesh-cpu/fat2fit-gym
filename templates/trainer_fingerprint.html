@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% block content %}
+<section class="panel">
+  <p class="muted">Step 2 of 2 · Trainer fingerprint</p>
+  <div class="actions">
+    {% if trainer.photo %}<img class="portrait" alt="" src="{% url 'photo' 'trainer' trainer.pk %}">{% endif %}
+    <div><strong>{{ trainer.name }}</strong><br>{{ trainer.phone }} · {{ trainer.get_shift_display }}</div>
+  </div>
+  {% if paired %}
+  <p>Enrol the trainer’s finger on the machine first. Enter the user ID shown on that machine.</p>
+  <form method="post">{% csrf_token %}
+    <input type="hidden" name="action" value="link_staff">
+    {% include 'fields.html' %}
+    <div class="actions"><button>Link fingerprint</button><a href="{% url 'trainers' %}">Skip for now</a></div>
+  </form>
+  {% else %}
+  <p>No reader paired. Pair a machine first, then return to Trainers to link the fingerprint.</p>
+  <div class="actions"><a class="button" href="{% url 'reader_pairing' %}">Pair reader</a><a href="{% url 'trainers' %}">Skip for now</a></div>
+  {% endif %}
+</section>
+{% endblock %}

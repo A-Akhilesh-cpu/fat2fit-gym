@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel table-wrap">
+  <p class="muted">Latest 150 recorded actions. Expand an action to review saved changes and reasons. Older actions may have fewer details. Amounts labelled paise are in paise (100 paise = ₹1).</p>
+  <table>
+    <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Record</th><th>Changes</th></tr></thead>
+    <tbody>
+    {% for item in rows %}
+      <tr>
+        <td>{{ item.at|date:"d M Y H:i:s" }}</td><td>{{ item.actor.username }}</td>
+        <td>{{ item.action }}</td><td>{% if item.record_label %}{{ item.record_label }}{% else %}{{ item.object_type }} #{{ item.object_id }}{% endif %}</td>
+        <td>{% if item.visible_details %}<details><summary>View changes</summary><dl>{% for label,value in item.visible_details %}<dt><strong>{{ label }}</strong></dt><dd>{{ value }}</dd>{% endfor %}</dl></details>{% else %}—{% endif %}</td>
+      </tr>
+    {% empty %}<tr><td colspan="5" class="empty">No actions recorded.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+{% include 'directory_watch.html' with scope='history' %}{% endblock %}

@@ -1,0 +1,1 @@
+<div class="pagination">{% if rows.has_previous %}<a href="?{{ filter_query }}&page={{ rows.previous_page_number }}">← Previous</a>{% endif %}<span>Page {{ rows.number }} of {{ rows.paginator.num_pages }}</span>{% if rows.has_next %}<a href="?{{ filter_query }}&page={{ rows.next_page_number }}">Next →</a>{% endif %}</div>
