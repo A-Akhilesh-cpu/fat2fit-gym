@@ -29,8 +29,8 @@ LIFETIME = timedelta(days=365)
 
 
 def due_day(now):
-    # The most recent 11 PM in the gym's timezone, including across month ends.
-    return (now - timedelta(hours=23)).date().isoformat()
+    # The most recent 10 PM in the gym's timezone, including across month ends.
+    return (now - timedelta(hours=22)).date().isoformat()
 
 
 @transaction.atomic
