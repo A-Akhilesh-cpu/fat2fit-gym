@@ -1,0 +1,59 @@
+#nitgen {
+  --usb-green:light-dark(#116545,#83eabb);
+  --usb-red:light-dark(#a03519,#ffb29d);
+  --usb-tint:color-mix(in srgb,var(--amber,#ffb300) 14%,var(--paper));
+  scroll-margin:20px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:16px;
+  margin-block:18px;
+}
+#repeat-alerts #nitgen {margin:0}
+#nitgen .usb-line, #nitgen .usb-links, #nitgen .usb-foot, #nitgen .usb-controls, #nitgen .usb-result {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+#nitgen .usb-line {gap:18px}
+#nitgen .usb-mark, #nitgen .usb-avatar {
+  width:54px;
+  height:54px;
+  border-radius:16px;
+  background:var(--usb-tint);
+  display:grid;
+  place-items:center;
+  color:var(--ink);
+  flex:none;
+  object-fit:cover;
+  font-size:1.25rem;
+  font-weight:700;
+}
+#nitgen .usb-mark svg {width:32px;height:32px}
+#nitgen .usb-avatar {border-radius:50%;background:var(--paper)}
+#nitgen .usb-intro {flex:1 1 240px;min-width:0;overflow-wrap:anywhere}
+#nitgen .usb-kicker {display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:.09em;text-transform:uppercase}
+#nitgen .usb-kicker span {background:var(--well);border:1px solid var(--line);padding:2px 7px;border-radius:6px;letter-spacing:0;text-transform:none}
+#nitgen h2 {margin:5px 0 0;font-size:1.28rem;line-height:1.25}
+#nitgen form {margin:0;padding:0}
+#nitgen p {font-size:.9rem;margin:5px 0 0;color:var(--muted);line-height:1.45}
+#nitgen .usb-success {color:var(--usb-green);font-weight:600}
+#nitgen .usb-links {border-top:1px solid var(--line);padding-top:16px;gap:10px;font-size:.86rem}
+#nitgen .usb-links span {color:var(--muted)}
+#nitgen .usb-links a {border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:8px 11px;color:var(--ink);text-decoration:none;font-weight:600}
+#nitgen .usb-links a:hover {background:var(--usb-tint);border-color:var(--accent)}
+#nitgen .usb-foot {color:var(--muted);font-size:.78rem;justify-content:space-between}
+#nitgen .usb-foot button {font-size:.78rem;min-height:34px;padding:6px 12px}
+#nitgen .usb-result,#nitgen #usb-wait {border-radius:12px;padding:14px;background:var(--usb-tint)}
+#nitgen .usb-result {--status:var(--usb-green);background:color-mix(in srgb,var(--status) 8%,var(--paper));border:1px solid color-mix(in srgb,var(--status) 35%,transparent)}
+#nitgen .usb-result.usb-warning {--status:var(--usb-red)}
+#nitgen .usb-result strong {color:var(--status)}
+#nitgen .usb-result p {color:var(--ink)}
+#nitgen[aria-busy] .usb-mark {outline:3px solid var(--amber);outline-offset:3px}
+@media(max-width:620px){
+  #nitgen .usb-line {gap:12px}
+  #nitgen .usb-intro {flex-basis:150px}
+  #nitgen .usb-controls, #nitgen .usb-controls form, #nitgen .usb-controls .button, #nitgen .usb-controls button {width:100%;justify-content:center}
+  #nitgen .usb-links>span {width:100%}
+  #nitgen .usb-mark {width:42px;height:42px;border-radius:12px}
+}

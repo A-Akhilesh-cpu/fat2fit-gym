@@ -1,0 +1,32 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'nitgen.css' %}">
+<section id="nitgen" class="panel" aria-labelledby="usb-heading"
+  data-member="{% if profile %}{{ member.pk }}{% endif %}" data-owner="{{ user.is_superuser|yesno:'1,0' }}"
+  data-edit="{{ perms.gym.change_member|yesno:'1,0' }}">
+  <div class="usb-line">
+    <div class="usb-mark">{% include 'nitgen/icon.html' %}</div>
+    <div class="usb-intro">
+      <div class="usb-kicker">Nitgen HFDU06 <span id="usb-state">This PC</span></div>
+      <h2 id="usb-heading">{% if profile %}Member fingerprint{% else %}Fingerprint check-in{% endif %}</h2>
+      <p id="usb-info" role="status">Open Fat2Fit Nitgen on the gym PC to use the reader.</p>
+    </div>
+    <div class="usb-controls">
+      <button type="button" data-usb="connect">Connect this PC</button>
+    </div>
+  </div>
+  <div class="usb-foot">
+    {% if profile %}<a href="{% url 'attendance' %}#nitgen">Open attendance →</a>
+    {% else %}<a href="{% url 'members' %}">Find a member to enroll →</a>{% endif %}
+    <span>One finger per member · Stored on this Windows account</span>
+  </div>
+  {% if not profile and user.is_superuser %}
+  <details><summary>Reader setup</summary>
+    <p>Run Fat2Fit Nitgen on the gym PC. Pair once, then check the scanner. Allow local network access if prompted.</p>
+    <p>Pairing a different PC disconnects the old one. Fingerprints stay on the original PC.</p>
+    <div class="actions">
+      <button type="button" class="secondary" data-usb="pair">Pair this PC</button>
+      <button type="button" class="secondary" data-usb="revoke">Disconnect paired PC</button>
+    </div>
+  </details>
+  {% endif %}
+</section>

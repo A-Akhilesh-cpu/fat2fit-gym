@@ -1,0 +1,98 @@
+{% if usb_hosted %}{% include 'nitgen/hosted.html' %}{% else %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'nitgen.css' %}">
+<section id="nitgen" class="panel" aria-labelledby="usb-heading">
+  <div class="usb-line">
+    <div class="usb-mark">{% include 'nitgen/icon.html' %}</div>
+    <div class="usb-intro">
+      <div class="usb-kicker">Nitgen HFDU06 <span>Local preview</span></div>
+      <h2 id="usb-heading">{% if profile %}Member fingerprint{% else %}Fingerprint check-in{% endif %}</h2>
+      {% if profile %}
+        {% if usb_pending == member.pk and member.pk in usb_links %}
+          <p>Scan the new finger again to replace the current one. Cancel to keep the original.</p>
+        {% elif member.pk in usb_links %}
+          <p class="usb-success">✓ Enrolled for this session</p>
+          {% if perms.gym.change_member and not usb_pending %}<p>To change fingers, scan a new one and confirm it. No need to scan the old finger.</p>{% endif %}
+        {% elif usb_pending == member.pk %}
+          <p>Lift your finger, then scan the same finger to confirm.</p>
+        {% elif usb_pending %}
+          <p>Finish the pending enrollment before starting another.</p>
+        {% else %}
+          <p>Use one finger for each Nitgen prompt. Lift it between scans.</p>
+        {% endif %}
+      {% elif usb_pending %}
+        <p>One enrollment needs confirmation before check-in.</p>
+      {% elif usb_count %}
+        <p data-auto-caption>{{ usb_count }} enrolled · Choose automatic or manual scanning.</p>
+      {% else %}
+        <p>Enroll a member’s fingerprint to enable automatic attendance across the workspace.</p>
+      {% endif %}
+    </div>
+    <div class="usb-controls">
+    {% if profile and usb_pending == member.pk and perms.gym.change_member %}
+      <form method="post" action="{% url 'usb_confirm' member.pk %}" data-sense>{% csrf_token %}<button>{% if member.pk in usb_links %}Confirm replacement{% else %}Confirm fingerprint{% endif %}</button></form>
+      <form method="post" action="{% url 'usb_cancel' member.pk %}">{% csrf_token %}<button class="secondary">Cancel</button></form>
+    {% elif usb_pending %}
+      <a class="button" href="{% url 'member' usb_pending %}#nitgen">Continue enrollment →</a>
+    {% elif profile %}
+      {% if member.pk in usb_links %}
+        {% if perms.gym.change_member %}<form method="post" action="{% url 'usb_replace' member.pk %}" data-sense>{% csrf_token %}<button class="secondary">Change fingerprint</button></form>{% endif %}
+        <a class="button" href="{% url 'attendance' %}#nitgen">Open attendance →</a>
+      {% elif perms.gym.change_member %}
+        <form method="post" action="{% url 'usb_enroll' member.pk %}" data-sense>{% csrf_token %}<button>Add fingerprint</button></form>
+      {% endif %}
+    {% elif usb_count %}
+      <button type="button" data-auto-toggle aria-pressed="{{ usb_auto|yesno:'true,false' }}">{% if usb_auto %}Pause auto attendance{% else %}Start auto attendance{% endif %}</button>
+      <form method="post" action="{% url 'usb_scan' %}" data-sense data-manual-scan {% if usb_auto %}hidden{% endif %}>{% csrf_token %}<button class="secondary">Scan fingerprint</button></form>
+    {% else %}
+      <button type="button" disabled title="Enroll a member first">Start auto attendance</button>
+      <a href="{% url 'members' %}" class="button">Find member →</a>
+    {% endif %}
+    </div>
+  </div>
+  <div id="usb-wait" role="status" hidden>Follow the Nitgen prompt on this PC. Lift your finger between scans.</div>
+  {% if usb_result %}
+    <div class="usb-result {% if usb_result.warning %}usb-warning{% endif %}" role="status">
+    {% if usb_visit %}
+      {% if usb_visit.member.photo %}<img class="usb-avatar" src="{% url 'photo' 'member' usb_visit.member.pk %}" alt="">
+      {% else %}<span class="usb-avatar">{{ usb_visit.member.name|first }}</span>{% endif %}
+    {% endif %}
+      <div class="usb-intro">
+        <strong>{{ usb_result.title }}</strong>
+        {% if usb_visit %}<p><a href="{% url 'member' usb_visit.member.pk %}">{{ usb_visit.member.name }} · #{{ usb_visit.member.member_number }}</a> · {{ usb_visit.member.status }} · {{ usb_visit.check_in|time:"h:i:s A" }} IST</p>{% endif %}
+        {% if usb_result.detail %}<p>{{ usb_result.detail }}</p>{% endif %}
+        {% if usb_visit.warnings %}<p>{{ usb_visit.warnings }}</p>{% endif %}
+      </div>
+    </div>
+  {% endif %}
+  {% if not profile and not usb_pending and usb_choices and perms.gym.change_member %}
+  <div class="usb-links">
+    <span>Add fingerprint</span>
+    {% for person in usb_choices %}
+      <a href="{% url 'member' person.pk %}#nitgen">{{ person.name }} <span>#{{ person.member_number }}</span> ↗</a>
+    {% endfor %}
+    {% if usb_count %}<a href="{% url 'members' %}">All members →</a>{% endif %}
+  </div>
+  {% endif %}
+  <div class="usb-foot">
+    <span>Fingerprints stay in memory on this PC. After auto attendance stops, they clear after 10 minutes of inactivity.</span>
+    {% if not profile and usb_links or not profile and usb_pending %}
+      <form method="post" action="{% url 'usb_end' %}">{% csrf_token %}<button class="secondary">End session</button></form>
+    {% endif %}
+  </div>
+</section>
+<script>
+(() => {
+  const panel = document.getElementById('nitgen');
+  panel.addEventListener('submit', event => {
+    panel.querySelectorAll('button').forEach(control => control.disabled = true);
+    if (event.target.hasAttribute('data-sense')) {
+      panel.setAttribute('aria-busy','true');
+      panel.querySelector('#usb-wait').hidden = false;
+      event.target.querySelector('button').textContent = 'Scanning…';
+    }
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
+})();
+</script>
+{% endif %}

@@ -1,5 +1,13 @@
-<div class="workspace-tools" role="region" aria-label="Workspace toolbar">
+{% if nitgen %}{% load static %}
+<link rel="stylesheet" href="{% static 'nitgen-auto.css' %}">
+{% if usb_hosted %}
+<script defer src="{% static 'nitgen-desk.js' %}" data-command="{% url 'nitgen_command' %}" data-result="{% url 'nitgen_result' %}"></script>
+{% else %}
+<script defer src="{% static 'nitgen-auto.js' %}" data-nitgen-auto data-url="{% url 'usb_auto' 'status' %}" data-on="{{ usb_auto|yesno:'1,0' }}"></script>
+{% endif %}
+{% endif %}<div class="workspace-tools" role="region" aria-label="Workspace toolbar">
   <div class="quick-tools">
+    {% if nitgen %}<a class="quick-icon" href="{% url 'attendance' %}#nitgen" aria-label="Fingerprint attendance" title="Fingerprint attendance">{% include 'nitgen/icon.html' %}</a>{% endif %}
     {% if perms.gym.add_member %}<a class="quick-icon" href="{% url 'member_new' %}" aria-label="Add member" title="Add member"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>{% endif %}
     {% if perms.gym.add_lead %}<a class="quick-icon" href="{% url 'lead_new' %}" aria-label="Add lead" title="Add lead"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="7" r="3.5"/><path d="M8 20v-1a7 7 0 0 1 14 0v1M5 8v7M1.5 11.5h7"/></svg></a>{% endif %}
   </div>

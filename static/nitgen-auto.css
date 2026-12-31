@@ -1,0 +1,20 @@
+html[data-surface] .workspace-tools .quick-icon.usb-enabled {
+  color:light-dark(#096b43,#86ecb1);background:light-dark(#ddf8e9,#16472f);position:relative
+}
+.workspace-tools .usb-enabled::after {
+  content:"";position:absolute;width:8px;height:8px;border-radius:50%;right:2px;bottom:1px;
+  background:#14a669;box-shadow:0 0 0 2px var(--paper)
+}
+.workspace-tools .usb-enabled.usb-pending::after {background:#f5aa00}
+#nitgen [data-manual-scan][hidden],#nitgen-notice[hidden]{display:none!important}
+#nitgen [data-auto-toggle][aria-pressed=true]{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+body #nitgen-notice[role=status] {
+  position:fixed;inset:auto 18px 20px auto;z-index:10000;pointer-events:none;
+  box-sizing:border-box;width:min(385px,calc(100vw - 36px));height:auto;max-height:none;
+  display:grid;gap:6px;padding:16px 20px;overflow-wrap:anywhere;
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 7px 28px #0002;font-size:.93rem;line-height:1.4;color:var(--ink);
+  --usb-status:light-dark(#136d44,#83eabb);border-inline-start:5px solid var(--usb-status)
+}
+body #nitgen-notice.warn[role=status]{--usb-status:light-dark(#a03519,#ffb29d)}
+#nitgen-notice strong{color:var(--usb-status);font-size:1rem}

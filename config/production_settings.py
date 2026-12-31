@@ -27,6 +27,8 @@ SECURE_HSTS_INCLUDE_SUBDOMAINS = False
 SECURE_HSTS_PRELOAD = False
 CLOUD_BACKUPS = True
 GYM_SYNC_HOURS = True
+NITGEN_HOSTED = True
+TEMPLATES[0]['OPTIONS']['context_processors'].append('gym.nitgen_hosted.context')
 # Large exports run on the trusted gym computer, outside function body/time limits.
 CLOUD_BACKUP_DESKTOP_ONLY = True
 
