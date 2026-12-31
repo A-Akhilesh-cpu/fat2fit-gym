@@ -44,7 +44,6 @@ def whatsapp_draft(number, message):
     return f"https://wa.me/{recipient}?{urlencode({'text': message})}"
 
 
-@register.simple_tag
 def social_invite_link(member):
     if member.no_whatsapp or member.archived or (member.legacy_status and not member.converted_at):
         return ''
@@ -151,8 +150,12 @@ def lead_contact(context, lead, show_button=False):
     from gym.message_templates import enquiry_message
     gym = context['gym_config']['name']
     text, brochure = enquiry_message(context['request'], lead, gym, context['gym_config'])
-    if getattr(lead,'list_has_package',False):
-        return {'url':welcome_link(context,lead),'brochure_url':brochure,'name':lead.name,'registered':True}
+    if getattr(lead, 'list_has_package', False):
+        url = social_invite_link(lead)
+        if not url and lead.email and (lead.no_whatsapp or not phone(lead.phone)):
+            url = welcome_link(context, lead)
+        return {'url': url, 'brochure_url': brochure, 'name': lead.name,
+                'registered': True}
     return {'url': notification_link(lead, text, 'Welcome to ' + gym), 'show_button':show_button,
             'brochure_url': brochure, 'name': lead.name}
 

@@ -1,6 +1,8 @@
 {% if show_button and url|slice:":14" == "https://wa.me/" %}
   {% include "whatsapp_action.html" with url=url label="Open welcome message for "|add:name|add:" on WhatsApp" only %}
-{% elif registered %}{% include "whatsapp_action.html" with url=url label="Send welcome on WhatsApp" only %}{% else %}{% include "whatsapp_action.html" with url=url label="Thank the visitor on WhatsApp" only %}{% endif %}
+{% elif registered %}
+  {% if url %}{% include "whatsapp_action.html" with url=url label="Share WhatsApp channel and Instagram links with "|add:name|add:" on WhatsApp" only %}{% endif %}
+{% else %}{% include "whatsapp_action.html" with url=url label="Thank the visitor on WhatsApp" only %}{% endif %}
 {% if brochure_url %}
   <span class="brochure-tools">
     <a href="{{ brochure_url }}?pdf=1" download="gym-brochure.pdf" title="Download brochure to attach manually">Brochure PDF</a>
