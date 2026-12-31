@@ -121,6 +121,13 @@ class PlanRateTests(TestCase):
         plan.refresh_from_db()
         self.assertEqual((plan.catalogue_group, plan.includes_pt), ('gt', False))
 
+    def test_legacy_placeholders_stay_hidden_after_grouping(self):
+        for category in ('fitness', 'pt'):
+            Plan.objects.create(name='Previous software · ' + category, category=category,
+                                days=1, price_paise=0, available=False)
+        self.assertNotContains(self.client.get('/plans/'), 'Previous software')
+        self.assertEqual(Plan.objects.filter(name__startswith='Previous software').count(), 2)
+
     def test_section_add_uses_only_duration_and_rate(self):
         self.assertContains(self.client.get('/plans/'), '+ Add plan', count=6)
         for group, days, label, category, coached in [

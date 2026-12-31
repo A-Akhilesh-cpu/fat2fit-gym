@@ -786,7 +786,7 @@ def plans(request):
     rows = {key: [] for key in groups}
     for plan in Plan.objects.order_by('days', 'session_limit', 'name'):
         key = plan.catalogue_group
-        if not plan.available and plan.name == 'Previous software · ' + key:
+        if not plan.available and plan.name == 'Previous software · ' + plan.category:
             continue
         if key == 'locker' and not plan.available:
             key = 'stopped'
