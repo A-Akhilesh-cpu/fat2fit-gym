@@ -1,4 +1,6 @@
 {% extends "base.html" %}{% load gym_tags %}{% block page_styles %}<style>
+html[data-surface] .profile a.wa-action.social-invite{width:44px;height:44px;margin:8px auto 0;background:rgba(24,173,97,.11);border:1px solid rgba(24,173,97,.28)}
+html[data-surface] .profile a.social-invite:is(:hover,:focus-visible){background:rgba(24,173,97,.22)}
 .membership .subscription-status{display:inline-flex;align-items:center;gap:.55rem;flex:none;margin-left:auto;white-space:nowrap}
 .membership .subscription-status .badge{margin:0}
 .membership .subscription-status .bin-toggle{display:inline-grid;place-items:center;width:38px;min-width:38px;height:38px;min-height:38px;padding:0;background:transparent;color:#bf3737;box-shadow:none;border:1px solid transparent;border-radius:50%}
@@ -13,7 +15,16 @@
 .profile:has(.member-delete[open]) p:has(a.button.secondary),
 .member-delete[open] > summary { display:none!important }
 .member-delete[open] { max-width:34rem; min-width:0 }
-</style>{% endblock %}{% block content %}{% if member.legacy_status and not member.converted_at %}<a href="/old-clients/?{{ return_query }}">← Old clients</a>{% elif member.section == "spt" %}<a data-back-parent href="/spt/">← Back to SPT members</a>{% else %}<a href="/members/?{{ return_query }}">← Back to members</a>{% endif %}<section class="panel profile"><div style="text-align:center;flex-shrink:0">{% if member.photo %}<img class="portrait" src="{% url 'photo' 'member' member.pk %}" alt="{{ member.name }}">{% else %}<span class="member-initial" aria-hidden="true">{{ member.name|first|upper }}</span>{% endif %}<small style="display:block;margin-top:8px">Created on<br><strong>{{ member.converted_at|default:member.created_at|date:"d M Y" }}</strong></small></div><div><span class="badge">{{ member.status }}</span><div class="contact-title"><h2>{{ member.name }}</h2>{% if not member.archived and not member.legacy_status or member.converted_at and not member.archived %}
+</style>{% endblock %}{% block content %}{% if member.legacy_status and not member.converted_at %}<a href="/old-clients/?{{ return_query }}">← Old clients</a>{% elif member.section == "spt" %}<a data-back-parent href="/spt/">← Back to SPT members</a>{% else %}<a href="/members/?{{ return_query }}">← Back to members</a>{% endif %}<section class="panel profile"><div style="text-align:center;flex-shrink:0">{% if member.photo %}<img class="portrait" src="{% url 'photo' 'member' member.pk %}" alt="{{ member.name }}">{% else %}<span class="member-initial" aria-hidden="true">{{ member.name|first|upper }}</span>{% endif %}<small style="display:block;margin-top:8px">Created on<br><strong>{{ member.converted_at|default:member.created_at|date:"d M Y" }}</strong></small>
+{% social_invite_link member as invite %}
+{% if invite %}
+<a class="wa-action social-invite" href="{{ invite }}" target="_blank" rel="noopener noreferrer"
+   title="Share WhatsApp channel and Instagram links"
+   aria-label="Share WhatsApp channel and Instagram links with {{ member.name }} on WhatsApp">
+  {% include "wa_symbol.html" %}
+</a>
+{% endif %}
+</div><div><span class="badge">{{ member.status }}</span><div class="contact-title"><h2>{{ member.name }}</h2>{% if not member.archived and not member.legacy_status or member.converted_at and not member.archived %}
   {% if not member.list_has_package %}{% lead_contact member %}{% else %}
   {% welcome_link member as welcome %}
   {% include "whatsapp_action.html" with url=welcome label="Send welcome on WhatsApp" email_label="Email welcome" only %}{% endif %}

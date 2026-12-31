@@ -45,6 +45,20 @@ def whatsapp_draft(number, message):
 
 
 @register.simple_tag
+def social_invite_link(member):
+    if member.no_whatsapp or member.archived or (member.legacy_status and not member.converted_at):
+        return ''
+    message = (
+        f"Hi {member.name}! 👋\n\n"
+        "Please join our Fat2Fit WhatsApp channel for the latest gym updates and announcements.\n"
+        "https://whatsapp.com/channel/0029VbEng9p3AzNNVVkbKk0S\n\n"
+        "Please follow us on Instagram for workout tips and highlights from the gym.\n"
+        "https://www.instagram.com/fat2fit_gymstudio?cnvx=ZGFqOTI2OHdzYmFm"
+    )
+    return whatsapp_draft(member.phone, message)
+
+
+@register.simple_tag
 def whatsapp_enabled(template=None):
     return False
 
