@@ -286,12 +286,21 @@ class MeasurementStatusForm(forms.Form):
 
 
 class PlanForm(forms.Form):
-    field_order = ['name', 'category', 'days', 'session_limit', 'price', 'includes_pt']
+    field_order = ['name', 'category', 'days', 'session_limit', 'price']
     session_limit=forms.IntegerField(min_value=0,initial=0,required=False,label='SPT sessions')
-    includes_pt=forms.BooleanField(required=False,label='Includes personal training')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.initial.get('category') == 'fitness' and self.initial.get('includes_pt'):
+            self.initial = {**self.initial, 'category': 'combo'}
 
     def clean(self):
         data=super().clean()
+        # A combo grants gym access and coaching for the same membership period.
+        category = data.get('category')
+        data['includes_pt'] = category in ('combo', 'spt')
+        if category == 'combo':
+            data['category'] = 'fitness'
         data['session_limit']=(data.get('session_limit') or 0) if data.get('category')=='spt' else 0
         if data.get('category') == 'pt' and data.get('price') == 0 and data.get('available', True):
             self.add_error('price', 'Set a positive PT price before enabling sales.')
@@ -304,9 +313,68 @@ class PlanForm(forms.Form):
         return data
 
     name=forms.CharField(max_length=100)
-    category=forms.ChoiceField(choices=Plan._meta.get_field('category').choices)
+    category=forms.ChoiceField(choices=[
+        ('fitness', 'Fitness'), ('pt', 'Personal training'), ('combo', 'PT + GT'),
+        ('spt', 'Super Personal Training'), ('locker', 'Locker'),
+    ])
     days=forms.IntegerField(min_value=1,max_value=3660,required=False,help_text='One month = 30 days. Enter the approved duration for other plans.')
     price=forms.DecimalField(min_value=0,max_value=10000000,decimal_places=2,label='Catalogue price (₹)')
+
+
+class QuickPlanForm(forms.Form):
+    # Only duration and price come from the desk. The section determines the rest.
+    modes = {
+        'gt': ('GT', 'fitness', False),
+        'pt': ('PT', 'pt', False),
+        'combo': ('GT + PT', 'fitness', True),
+        'strength': ('Strength', 'fitness', False),
+        'spt': ('SPT', 'spt', True),
+        'locker': ('Locker', 'locker', False),
+    }
+    days = forms.IntegerField(min_value=1, max_value=3660, label='Days')
+    price = forms.DecimalField(min_value=0, max_value=10000000, decimal_places=2, label='Rate (₹)')
+
+    def __init__(self, group, data=None):
+        super().__init__(data, prefix=group)
+        self.group = group
+        self.existing = None
+        if group == 'spt':
+            del self.fields['days']
+            self.fields['session_limit'] = forms.IntegerField(min_value=1, max_value=2147483647, label='Sessions')
+            self.order_fields(['session_limit', 'price'])
+        elif group == 'pt':
+            self.fields['days'] = forms.TypedChoiceField(
+                label='Days', coerce=int,
+                choices=[('', 'Choose duration')] + [
+                    (days, f"{days} days · {days // 30} month{'s' if days > 30 else ''}")
+                    for days in Plan.PT_DAYS
+                ],
+            )
+
+    def clean(self):
+        data = super().clean()
+        label, category, coached = self.modes[self.group]
+        if category == 'pt' and data.get('price') == 0:
+            self.add_error('price', 'Set a positive PT price before enabling sales.')
+        field = 'session_limit' if category == 'spt' else 'days'
+        duration = data.get(field)
+        if not duration:
+            return data
+        matches = Plan.objects.filter(category=category, **{field: duration}).exclude(
+            name='Previous software · ' + category, available=False)
+        self.existing = next((p for p in matches if p.catalogue_group == self.group), None)
+        if self.existing:
+            self.add_error(field, 'This duration already exists. Edit the existing plan to change its rate.')
+            return data
+        if category == 'spt':
+            term = f'{duration} sessions'
+        elif duration % 30 == 0:
+            term = f"{duration // 30} Month{'s' if duration > 30 else ''}"
+        else:
+            term = f"{duration} Day{'s' if duration > 1 else ''}"
+        data.update(name=f'{label} · {term}', category=category, includes_pt=coached,
+                    days=data.get('days', 1), session_limit=data.get('session_limit', 0))
+        return data
 
 
 class PlanEditForm(PlanForm):

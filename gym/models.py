@@ -189,6 +189,14 @@ class Plan(TrainingPackage, models.Model):
     class Meta:
         constraints = [models.CheckConstraint(condition=Q(days__gte=1, days__lte=3660), name='plan_days_valid')]
 
+    @property
+    def catalogue_group(self):
+        if self.category != 'fitness':
+            return self.category
+        if self.includes_pt:
+            return 'combo'
+        return 'strength' if self.name.lower().startswith('strength') else 'gt'
+
     @classmethod
     def for_sale(cls):
         return cls.objects.filter(

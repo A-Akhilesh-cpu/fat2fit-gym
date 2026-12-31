@@ -22,12 +22,14 @@ from django.db.models import Q, Sum, F, Value, BigIntegerField
 from django.db.models.functions import Coalesce
 from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import render, redirect, get_object_or_404
+from django.urls import reverse
 from django.utils import timezone
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_POST, require_http_methods
 from .models import Member, Lead, Plan, Membership, Payment, Attendance, Audit, LoginAttempt, active_member_ids, SPTVisit
 from .pt_validity import expiring as expiry_rows, expiry_dates, windows_for, active_pt_by_member
 from .forms import MemberForm, LeadForm, PlanForm, MembershipForm, PaymentForm, AttendanceForm, AccountForm, PlanEditForm, PaymentCorrectionForm, ReportForm
 from .domain import to_paise
+from .forms import QuickPlanForm
 from .services import paused_gt, purchase, receive_payment, audit, renewal_evidence, attendance_warnings, edit_snapshot, edit_plan, correct_payment
 from .reports import REPORTS, report_query, report_row, csv_cell
 from .models import WhatsAppWording
@@ -738,8 +740,40 @@ def lead_confirmation(request):
     return page(request, 'lead_confirmation.html', 'Lead saved', lead=lead)
 
 
+def _create_plan(actor, data):
+    with transaction.atomic():
+        plan = Plan.objects.create(
+            name=data['name'], category=data['category'], includes_pt=data['includes_pt'],
+            session_limit=data['session_limit'], days=data['days'], price_paise=to_paise(data['price']),
+        )
+        audit(actor, 'plan.created', plan)
+        return plan
+
+
 @allowed('view_plan')
+@require_http_methods(['GET', 'HEAD', 'POST'])
 def plans(request):
+    quick_forms = {}
+    if request.method == 'POST':
+        if not request.user.is_superuser:
+            raise PermissionDenied
+        group = request.GET.get('add')
+        if group not in QuickPlanForm.modes:
+            raise Http404
+        form = QuickPlanForm(group, request.POST)
+        quick_forms[group] = form
+        if form.is_valid():
+            try:
+                plan = _create_plan(request.user, form.cleaned_data)
+            except IntegrityError:
+                form.add_error(None, 'A plan with this name already exists. Refresh and check the catalogue.')
+            else:
+                messages.success(request, f'{plan.display_name} added.')
+                return redirect(reverse('plans') + f'#plan-{plan.pk}')
+    if request.user.is_superuser:
+        for key in QuickPlanForm.modes:
+            if key not in quick_forms:
+                quick_forms[key] = QuickPlanForm(key)
     groups = {
         'gt': ('GT · General Training', 'Gym equipment for self-guided workouts. Add PT any time during GT.'),
         'pt': ('PT · Personal Training', 'Choose 1, 2, 3, 6 or 12 months. PT pauses when GT expires and resumes when you renew GT.'),
@@ -751,16 +785,14 @@ def plans(request):
     }
     rows = {key: [] for key in groups}
     for plan in Plan.objects.order_by('days', 'session_limit', 'name'):
-        key = plan.category
+        key = plan.catalogue_group
         if not plan.available and plan.name == 'Previous software · ' + key:
             continue
-        if key == 'fitness':
-            key = 'combo' if plan.includes_pt else ('strength' if plan.name.lower().startswith('strength') else 'gt')
         if key == 'locker' and not plan.available:
             key = 'stopped'
         rows[key].append(plan)
-    sections = [dict(key=k, title=title, description=description, plans=rows[k])
-                for k, (title, description) in groups.items() if rows[k] or k == 'pt']
+    sections = [dict(key=k, title=title, description=description, plans=rows[k], form=quick_forms.get(k))
+                for k, (title, description) in groups.items() if rows[k] or k == 'pt' or k in quick_forms]
     return page(request,'plans.html','Plans',sections=sections)
 
 
@@ -774,9 +806,7 @@ def plan_form(request):
         form.fields['price'].label = 'PT monthly price (₹)'
     if request.method=='POST' and form.is_valid():
         try:
-            with transaction.atomic():
-                obj=Plan.objects.create(session_limit=form.cleaned_data['session_limit'],includes_pt=form.cleaned_data['includes_pt'],name=form.cleaned_data['name'],category=form.cleaned_data['category'],days=form.cleaned_data['days'],price_paise=to_paise(form.cleaned_data['price']))
-                audit(request.user,'plan.created',obj)
+            _create_plan(request.user, form.cleaned_data)
             return redirect('plans')
         except IntegrityError:form.add_error('name','A plan with this name already exists.')
     return form_page(request,form,'Create plan',submit='Save plan',intro='Use approved prices. Changes to future catalogue entries do not alter existing purchases.')

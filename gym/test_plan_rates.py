@@ -86,3 +86,80 @@ class PlanRateTests(TestCase):
         start = previous.end + timedelta(days=1)
         new = purchase(self.owner, self.member, self.sale(locker, start=start, locker_number='A1'), previous)
         self.assertEqual((new.price_paise, new.end), (100000, start + timedelta(days=119)))
+
+    def test_custom_combo_create_edit_and_purchase(self):
+        page = self.client.get('/plans/new/')
+        self.assertContains(page, '<option value="combo">PT + GT</option>', html=True)
+        self.assertNotContains(page, 'Includes personal training')
+        data = dict(name='Coaching with gym access', category='combo', days=45, price=7000)
+        self.assertEqual(self.client.post('/plans/new/', data).status_code, 302)
+        plan = Plan.objects.get(name=data['name'])
+        self.assertEqual((plan.category, plan.includes_pt, plan.catalogue_group), ('fitness', True, 'combo'))
+        sale = purchase(self.owner, self.member, self.sale(plan))
+        self.assertTrue(sale.is_coached)
+        self.assertEqual(sale.end, self.today + timedelta(days=44))
+        url = f'/plans/{plan.pk}/edit/'
+        edit = self.client.get(url).context['form']
+        self.assertEqual(edit['category'].value(), 'combo')
+        self.assertTrue(edit.fields['category'].disabled)
+        result = self.client.post(url, dict(name=plan.name, days=45, price=7100, available='on',
+                                            reason='New price', original=edit['original'].value()))
+        self.assertEqual(result.status_code, 302)
+        plan.refresh_from_db()
+        sale.refresh_from_db()
+        self.assertEqual((plan.catalogue_group, plan.price_paise, sale.price_paise), ('combo', 710000, 700000))
+
+    def test_existing_combo_switch_to_fitness(self):
+        plan = Plan.objects.get(name='Gym with PT 1M')
+        url = f'/plans/{plan.pk}/edit/'
+        form = self.client.get(url).context['form']
+        self.assertEqual(form['category'].value(), 'combo')
+        response = self.client.post(url, dict(category='fitness', name='Gym access', days=30,
+                                    price=2500, reason='GT only', available='on',
+                                    original=form['original'].value()))
+        self.assertEqual(response.status_code, 302)
+        plan.refresh_from_db()
+        self.assertEqual((plan.catalogue_group, plan.includes_pt), ('gt', False))
+
+    def test_section_add_uses_only_duration_and_rate(self):
+        self.assertContains(self.client.get('/plans/'), '+ Add plan', count=6)
+        for group, days, label, category, coached in [
+            ('gt', 120, 'GT · 4 Months', 'fitness', False),
+            ('combo', 45, 'GT + PT · 45 Days', 'fitness', True),
+            ('pt', 60, 'PT · 2 Months', 'pt', False),
+            ('strength', 15, 'Strength · 15 Days', 'fitness', False),
+            ('locker', 120, 'Locker · 4 Months', 'locker', False),
+            ('spt', 1, 'SPT · 40 sessions', 'spt', True),
+        ]:
+            with self.subTest(group=group):
+                post = {group+'-price': '1500', group+'-name': 'wrong', group+'-category': 'other',
+                        group+'-days': days, group+'-session_limit': 40, group+'-includes_pt': 'on'}
+                url = '/plans/?add=' + group
+                result = self.client.post(url, post)
+                self.assertEqual(result.status_code, 302)
+                saved = Plan.objects.get(name=label)
+                self.assertEqual(result.url, '/plans/#plan-' + str(saved.pk))
+                self.assertEqual((saved.catalogue_group, saved.days, saved.price_paise), (group, days, 150000))
+                self.assertEqual((saved.category, saved.includes_pt), (category, coached))
+                self.assertEqual(saved.session_limit, 40 if group == 'spt' else 0)
+                duplicate = self.client.post(url, {**post, group+'-price': '1600'})
+                self.assertContains(duplicate, 'This duration already exists')
+                self.assertContains(duplicate, f'Edit {saved.display_name}')
+                saved.refresh_from_db()
+                self.assertEqual(saved.price_paise, 150000)
+
+    def test_quick_plan_permissions_and_duration(self):
+        from django.contrib.auth.models import Permission
+        update_rates(self.owner)
+        count = Plan.objects.count()
+        result = self.client.post('/plans/?add=pt', {'pt-days': 120, 'pt-price': 4000})
+        self.assertContains(result, 'Select a valid choice')
+        self.assertContains(self.client.post('/plans/?add=gt', {'gt-days': 30, 'gt-price': 1}),
+                            'Edit GT · 1 Month')
+        self.assertEqual(self.client.post('/plans/?add=stopped', {}).status_code, 404)
+        desk = get_user_model().objects.create_user('catalogue_staff')
+        desk.user_permissions.add(Permission.objects.get(content_type__app_label='gym',codename='view_plan'))
+        self.client.force_login(desk)
+        self.assertNotContains(self.client.get('/plans/'), '+ Add plan')
+        self.assertEqual(self.client.post('/plans/?add=gt', {'gt-days': 120, 'gt-price': 99}).status_code, 403)
+        self.assertEqual(Plan.objects.count(), count)

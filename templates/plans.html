@@ -5,6 +5,17 @@
 .plan-catalogue{display:grid;gap:1.5rem}
 .plan-catalogue .panel{margin:0;min-width:0}
 .plan-catalogue h2{margin:0}
+.plan-intro{position:relative}
+.plan-intro:has(.plan-quick) h2{padding-right:7.75rem;min-height:2.8rem;display:flex;align-items:center}
+.plan-quick>summary.button{position:absolute;top:0;right:0;width:auto;min-height:2.65rem;list-style:none;cursor:pointer;font-size:.9rem;padding:.55rem .85rem}
+.plan-quick>summary::-webkit-details-marker{display:none}
+.plan-quick:not([open]) .close-plan,.plan-quick[open] .open-plan{display:none}
+.plan-quick form{margin:0 0 1rem;padding:1rem;border:1px solid var(--line,#aaa6);border-radius:14px}
+.plan-quick .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:1rem;align-items:start}
+.plan-quick .field{min-width:0}
+.plan-quick .actions{margin-top:1rem}
+.plan-option:target{outline:2px solid currentColor;outline-offset:3px}
+.plan-option,.plan-catalogue section{scroll-margin-top:1rem}
 .plan-catalogue .muted{margin:.4rem 0 1rem}
 .plan-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.85rem}
 .plan-option{border:1px solid var(--line,#aaa6);border-radius:14px;padding:1rem;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
@@ -16,14 +27,36 @@
 {% block content %}
 <div class="toolbar">
   <div class="actions"><a href="#gt">GT</a><a href="#pt">PT</a><a href="#combo">GT + PT</a><a href="#spt">SPT</a><a href="#locker">Locker</a></div>
-  {% if user.is_superuser %}<a class="button" href="/plans/new/">+ Create plan</a>{% endif %}
+  {% if user.is_superuser %}<a href="{% url 'plan_new' %}">Create custom plan</a>{% endif %}
 </div>
 <div class="plan-catalogue">
 {% for group in sections %}
 {% if group.key == 'stopped' %}<details><summary>Stopped plans ({{ group.plans|length }})</summary>{% endif %}
 <section class="panel" id="{{ group.key }}">
-  <h2>{{ group.title }}</h2>
-  <p class="muted">{{ group.description }}</p>
+  <div class="plan-intro">
+    <h2>{{ group.title }}</h2>
+    <p class="muted">{{ group.description }}</p>
+    {% if group.form %}
+    <details class="plan-quick"{% if group.form.is_bound %} open{% endif %}>
+      <summary class="button">
+        <span class="open-plan">+ Add plan</span><span class="close-plan">Close</span>
+      </summary>
+      <form method="post" action="{% url 'plans' %}?add={{ group.key }}#{{ group.key }}" aria-label="Add plan for {{ group.title }}">
+        {% csrf_token %}
+        {{ group.form.non_field_errors }}
+        <div class="fields">
+          {% for field in group.form %}{% include "form_field.html" %}{% endfor %}
+        </div>
+        <div class="actions">
+          <button type="submit">Save plan</button>
+          {% if group.form.existing %}
+            <a href="{% url 'plan_edit' group.form.existing.pk %}">Edit {{ group.form.existing.display_name }}</a>
+          {% endif %}
+        </div>
+      </form>
+    </details>
+    {% endif %}
+  </div>
   <div class="plan-options">
   {% for item in group.plans %}
     <article class="plan-option" id="plan-{{ item.pk }}">
@@ -38,11 +71,13 @@
       {% if user.is_superuser %}<a href="{% url 'plan_edit' item.pk %}">Edit / stop plan</a>{% endif %}
     </article>
   {% empty %}
+    {% if group.key == 'pt' %}
     <article class="plan-option">
       <strong>PT · 1 Month</strong><small>30 days</small>
       <span class="badge">Unavailable</span>
       {% if user.is_superuser %}<a href="{% url 'plan_new' %}?monthly=pt">Set monthly price</a>{% endif %}
     </article>
+    {% else %}<p>No plans yet.</p>{% endif %}
   {% endfor %}
   </div>
 </section>
