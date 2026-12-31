@@ -165,9 +165,9 @@ class TrainingPackage:
         name = self.plan_name if hasattr(self, 'plan_name') else self.name
         if self.category == 'fitness':
             prefix = 'Gym with PT' if self.includes_pt else 'General'
-            for months in (1, 3, 6, 12):
+            for months in (1, 2, 3, 6, 12):
                 if name == f'{prefix} {months}M':
-                    kind = 'PT + GT' if self.includes_pt else 'GT'
+                    kind = 'GT + PT' if self.includes_pt else 'GT'
                     return f"{kind} · {months} Month{'s' if months > 1 else ''}"
         return name
 
@@ -177,6 +177,7 @@ class TrainingPackage:
 
 
 class Plan(TrainingPackage, models.Model):
+    PT_DAYS = (30, 60, 90, 180, 360)
     name = models.CharField(max_length=100, unique=True)
     category = models.CharField(max_length=10, choices=[('fitness','Fitness'), ('pt','Personal training'), ('spt','Super Personal Training'), ('locker','Locker')])
     session_limit = models.PositiveIntegerField(default=0)
@@ -188,13 +189,14 @@ class Plan(TrainingPackage, models.Model):
     class Meta:
         constraints = [models.CheckConstraint(condition=Q(days__gte=1, days__lte=3660), name='plan_days_valid')]
 
-    @property
-    def monthly_pt(self):
-        return self.category == 'pt' and self.days == 30
+    @classmethod
+    def for_sale(cls):
+        return cls.objects.filter(
+            ~Q(category='pt') | Q(days__in=cls.PT_DAYS), available=True,
+        ).order_by(
+            'category', 'includes_pt', 'days', 'session_limit', 'name')
 
     def __str__(self):
-        if self.monthly_pt:
-            return f'{self.name} · Monthly'
         if self.category == 'spt':
             sessions = f'{self.session_limit} sessions'
             label = self.name if sessions in self.name else f'{self.name} · {sessions}'

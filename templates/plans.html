@@ -15,11 +15,12 @@
 {% endblock %}
 {% block content %}
 <div class="toolbar">
-  <div class="actions"><a href="#gt">GT</a><a href="#pt">PT</a><a href="#combo">PT + GT</a></div>
+  <div class="actions"><a href="#gt">GT</a><a href="#pt">PT</a><a href="#combo">GT + PT</a><a href="#spt">SPT</a><a href="#locker">Locker</a></div>
   {% if user.is_superuser %}<a class="button" href="/plans/new/">+ Create plan</a>{% endif %}
 </div>
 <div class="plan-catalogue">
 {% for group in sections %}
+{% if group.key == 'stopped' %}<details><summary>Stopped plans ({{ group.plans|length }})</summary>{% endif %}
 <section class="panel" id="{{ group.key }}">
   <h2>{{ group.title }}</h2>
   <p class="muted">{{ group.description }}</p>
@@ -31,20 +32,21 @@
       {% if item.category == 'pt' and not item.available and not item.price_paise %}
       <strong>Price pending</strong>
       {% else %}
-      <div class="price">{{ item.price_paise|money }}{% if item.monthly_pt %}<small> / month</small>{% endif %}</div>
+      <div class="price">{{ item.price_paise|money }}</div>
       {% endif %}
       <span class="badge">{% if item.available %}Available{% else %}Unavailable{% endif %}</span>
       {% if user.is_superuser %}<a href="{% url 'plan_edit' item.pk %}">Edit / stop plan</a>{% endif %}
     </article>
   {% empty %}
     <article class="plan-option">
-      <strong>PT · Monthly</strong><small>30 days per month</small>
+      <strong>PT · 1 Month</strong><small>30 days</small>
       <span class="badge">Unavailable</span>
       {% if user.is_superuser %}<a href="{% url 'plan_new' %}?monthly=pt">Set monthly price</a>{% endif %}
     </article>
   {% endfor %}
   </div>
 </section>
+{% if group.key == 'stopped' %}</details>{% endif %}
 {% endfor %}
 </div>
 {% endblock %}

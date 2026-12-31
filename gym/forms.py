@@ -295,6 +295,8 @@ class PlanForm(forms.Form):
         data['session_limit']=(data.get('session_limit') or 0) if data.get('category')=='spt' else 0
         if data.get('category') == 'pt' and data.get('price') == 0 and data.get('available', True):
             self.add_error('price', 'Set a positive PT price before enabling sales.')
+        if data.get('category') == 'pt' and data.get('days') and data['days'] not in Plan.PT_DAYS and data.get('available', True):
+            self.add_error('days', 'Choose 30, 60, 90, 180 or 360 days for PT.')
         if data.get('category')=='spt' and not data['session_limit']:
             self.add_error('session_limit','Enter the number of SPT sessions.')
         if data.get('category')=='spt':data['days']=1
@@ -326,9 +328,7 @@ def trainer_field():
 
 class MembershipForm(forms.Form):
     locker_number=forms.CharField(max_length=30,required=False,label="Locker number (locker packages only)")
-    plan=forms.ModelChoiceField(queryset=Plan.objects.filter(available=True))
-    months=forms.IntegerField(min_value=1, max_value=122, initial=1, required=False,
-                              label='PT months', help_text='Each month adds 30 days. Active GT is required for PT workouts.')
+    plan=forms.ModelChoiceField(queryset=Plan.for_sale())
     trainer=trainer_field()
     start=forms.DateField(widget=forms.DateInput(attrs=DATE),help_text='Initial purchase: confirmed first workout date. Renewals: calculated from attendance.')
     price=forms.DecimalField(min_value=0,max_value=10000000,decimal_places=2,label='Agreed price (₹)',help_text='Enter a reason if the agreed price differs from the catalogue.')
@@ -347,12 +347,9 @@ class MembershipForm(forms.Form):
     def clean(self):
         data=super().clean()
         plan = data.get('plan')
-        if plan and plan.monthly_pt:
-            if 'months' in data and data['months'] is None:
-                self.add_error('months', 'Enter the number of PT months.')
-        else:
-            data['months'] = 1
-        if plan and data.get('price') is not None and data['price'] * 100 != plan.price_paise * (data.get('months') or 1):
+        if plan and plan.category == 'pt' and self.add_prefix('months') in self.data:
+            raise forms.ValidationError('PT plans changed. Reload and choose a fixed duration.')
+        if plan and data.get('price') is not None and data['price'] * 100 != plan.price_paise:
             self.fields['reason'].required = True
             if 'reason' in data and not data['reason']:
                 self.add_error('reason', 'Record a reason for changing the price.')

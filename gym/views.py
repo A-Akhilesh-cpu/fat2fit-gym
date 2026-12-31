@@ -562,8 +562,8 @@ def member_form(request,pk=None,lead_id=None,spt=False):
     if not member:
         if any(request.POST.get('add_'+category) for category in ('fitness','pt','spt','locker')) and not can_purchase:raise PermissionDenied
         if can_purchase:
-            categories=[('spt','Super Personal Training sessions')] if spt else [('fitness','Gym package (GT / PT + GT / Strength)'),('locker','Locker package')]
-            if not spt and (request.POST.get('add_pt') == 'on' or Plan.objects.filter(category='pt',available=True).exists()):
+            categories=[('spt','Super Personal Training sessions')] if spt else [('fitness','Gym package (GT / GT + PT / Strength)'),('locker','Locker package')]
+            if not spt and (request.POST.get('add_pt') == 'on' or Plan.for_sale().filter(category='pt').exists()):
                 categories.append(('pt', 'PT (active GT required)'))
             if lead and not spt:
                 categories.insert(1,('spt','Super Personal Training sessions'))
@@ -572,7 +572,7 @@ def member_form(request,pk=None,lead_id=None,spt=False):
                 package=MembershipForm(request.POST if selected else None,prefix=category,initial={'start':timezone.localdate(),'paid':0,'request_key':uuid.uuid4()})
                 if not request.user.has_perm('gym.assign_pt_trainer'):
                     package.fields.pop('trainer')
-                package.fields['plan'].queryset=Plan.objects.filter(available=True,category=category)
+                package.fields['plan'].queryset=Plan.for_sale().filter(category=category)
                 if category!='locker':package.fields.pop('locker_number',None)
                 if category=='spt':
                     package.fields['start'].help_text='SPT start date. This session package has no expiry date.'
@@ -622,7 +622,7 @@ def member_form(request,pk=None,lead_id=None,spt=False):
             if not member:
                 form.instance.pk=None;form.instance._state.adding=True
             form.add_error(None,str(exc) if isinstance(exc,ValueError) else 'This record changed or the member number is already used. Review and try again.')
-    return form_page(request,form,'Edit member' if pk else ('Add SPT member' if spt else ('Complete member registration' if lead else 'Add member')),intro=('Register directly in SPT. Select an SPT session pack below, or add it later.' if spt else 'Complete registration and select the required gym or locker package below.') if not member else 'Update the member details.',lead=lead,registration=not member,submit='Save member & selected packages' if packages else 'Save member',packages=packages,plan_prices=[{'id':p.pk,'price':str(Decimal(p.price_paise)/100),'coached':p.is_coached,'monthlyPT':p.monthly_pt,'days':p.days} for p in Plan.objects.filter(available=True)] if packages else [])
+    return form_page(request,form,'Edit member' if pk else ('Add SPT member' if spt else ('Complete member registration' if lead else 'Add member')),intro=('Register directly in SPT. Select an SPT session pack below, or add it later.' if spt else 'Complete registration and select the required gym or locker package below.') if not member else 'Update the member details.',lead=lead,registration=not member,submit='Save member & selected packages' if packages else 'Save member',packages=packages,plan_prices=[{'id':p.pk,'price':str(Decimal(p.price_paise)/100),'coached':p.is_coached,'pt':p.category=='pt','days':p.days} for p in Plan.for_sale()] if packages else [])
 
 
 @allowed(admin=True)
@@ -742,11 +742,12 @@ def lead_confirmation(request):
 def plans(request):
     groups = {
         'gt': ('GT · General Training', 'Gym equipment for self-guided workouts. Add PT any time during GT.'),
-        'pt': ('PT · Personal Training', 'Choose the number of months at purchase. Each PT workout requires active GT. Renew GT if it ends before PT.'),
-        'combo': ('PT + GT · Personal & General Training', 'Trainer and gym equipment for the full plan duration.'),
+        'pt': ('PT · Personal Training', 'Choose 1, 2, 3, 6 or 12 months. PT pauses when GT expires and resumes when you renew GT.'),
+        'combo': ('GT + PT · Personal & General Training', 'Trainer and gym equipment for the full plan duration.'),
         'strength': ('Strength', 'Strength equipment only, without treadmill or cycling.'),
         'spt': ('Super Personal Training', 'Session packages with no expiry.'),
         'locker': ('Locker', 'Locker rental.'),
+        'stopped': ('Stopped plans', 'Existing memberships keep their original terms.'),
     }
     rows = {key: [] for key in groups}
     for plan in Plan.objects.order_by('days', 'session_limit', 'name'):
@@ -755,6 +756,8 @@ def plans(request):
             continue
         if key == 'fitness':
             key = 'combo' if plan.includes_pt else ('strength' if plan.name.lower().startswith('strength') else 'gt')
+        if key == 'locker' and not plan.available:
+            key = 'stopped'
         rows[key].append(plan)
     sections = [dict(key=k, title=title, description=description, plans=rows[k])
                 for k, (title, description) in groups.items() if rows[k] or k == 'pt']
@@ -879,13 +882,15 @@ def membership_form(request,pk,previous_id=None):
     if previous:
         try:start=renewal_evidence(previous)
         except ValueError as exc:error=str(exc)
-    available_plans=Plan.objects.filter(available=True)
+    available_plans=Plan.for_sale()
     available_plans=available_plans.filter(category__in=['spt','locker']) if member.section=='spt' else available_plans.exclude(category='spt')
     if resume and previous:
         available_plans = available_plans.filter(category='fitness',includes_pt=False)
-    plan=previous.plan if previous else None
-    if resume and previous and (not plan.available or plan.includes_pt):
+    plan=previous.plan if previous and previous.plan.available else None
+    if resume and previous and (not plan or plan.includes_pt):
         plan = available_plans.first()
+    elif previous and not plan:
+        plan = available_plans.filter(category=previous.category,includes_pt=previous.includes_pt,days=previous.plan.days).first()
     if not previous and member.section!='spt':
         plan=available_plans.first()
     initial={'locker_number':previous.locker_number if previous else '', 'plan':plan,'start':start,'price':Decimal(plan.price_paise)/100 if plan else None,'paid':0,'request_key':uuid.uuid4()}
@@ -924,7 +929,7 @@ def membership_form(request,pk,previous_id=None):
     if resume:
         resume_info = dict(today=timezone.localdate(), expiry=resume.end,
             remaining=sum(w.remaining for w in windows_for(member.pk).values() if w.paused))
-    return form_page(request,form,'Renew GT' if previous and resume else 'Renew membership' if previous else 'Add membership',resume_info=resume_info,gt_coverage=coverage,submit='Save membership & payment',member=member,blocked=error,renewal_start=start if previous and not resume else None,plan_prices=[{'id':p.pk,'gt':p.category=='fitness','price':str(Decimal(p.price_paise)/100),'coached':p.is_coached,'monthlyPT':p.monthly_pt,'days':p.days if p.category!='spt' else None} for p in available_plans],intro='PT resumes from the GT start date. Payment is recorded today.' if resume and previous else 'Start date is calculated from attendance. Review it before saving.' if previous else 'Record the confirmed first workout date. Payment collection date is today.')
+    return form_page(request,form,'Renew GT' if previous and resume else 'Renew membership' if previous else 'Add membership',resume_info=resume_info,gt_coverage=coverage,submit='Save membership & payment',member=member,blocked=error,renewal_start=start if previous and not resume else None,plan_prices=[{'id':p.pk,'gt':p.category=='fitness','price':str(Decimal(p.price_paise)/100),'coached':p.is_coached,'pt':p.category=='pt','days':p.days if p.category!='spt' else None} for p in available_plans],intro='PT resumes from the GT start date. Payment is recorded today.' if resume and previous else 'Start date is calculated from attendance. Review it before saving.' if previous else 'Record the confirmed first workout date. Payment collection date is today.')
 
 
 @allowed('add_payment')

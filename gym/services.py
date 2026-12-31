@@ -149,10 +149,9 @@ def purchase(actor, member, data, previous=None):
     price=to_paise(data['price']); paid=to_paise(data['paid'])
     if paid > price:
         raise ValueError('Received amount cannot exceed the agreed price.')
-    months = data.get('months', 1) if plan.monthly_pt else 1
-    if type(months) is not int or not 1 <= months <= 122:
-        raise ValueError('Enter a valid number of PT months.')
-    catalogue = plan.price_paise * months
+    if plan.category == 'pt' and (plan.days not in Plan.PT_DAYS or data.get('months', 1) != 1):
+        raise ValueError('Choose a 1, 2, 3, 6 or 12 month PT plan.')
+    catalogue = plan.price_paise
     if price != catalogue:
         if not data['reason'].strip():
             raise ValueError('Record a reason for changing the price.')
@@ -188,7 +187,7 @@ def purchase(actor, member, data, previous=None):
             raise ValueError('Ask the owner to enable Allow backdated memberships in Staff access.')
     if plan.category=='spt' and (plan.session_limit<=0 or member.memberships.filter(category='spt').annotate(used=Count('spt_visits')).filter(session_limit__gt=F('used')).exists()):
         raise ValueError('Use the remaining SPT sessions before buying another session pack.')
-    end=None if plan.category=='spt' else end_date(start,plan.days * months)
+    end=None if plan.category=='spt' else end_date(start,plan.days)
     if plan.category == 'pt' and not member.memberships.filter(category='fitness',start__lte=start,end__gte=start).exists():
         raise ValueError('Add or renew GT to cover the first PT day.')
     if end and member.memberships.filter(category=plan.category,start__lte=end,end__gte=start).exists():
@@ -204,8 +203,6 @@ def purchase(actor, member, data, previous=None):
     if trainer and not type(trainer).objects.filter(pk=trainer.pk, active=True).exists():
         raise ValueError('Choose an active trainer.')
     label = plan.display_name
-    if plan.monthly_pt:
-        label = f"{label[:85]} · {months} Month{'s' if months != 1 else ''}"
     membership=Membership.objects.create(trainer=trainer,created_at=timezone.now(),locker_number=locker,session_limit=plan.session_limit,includes_pt=plan.includes_pt,member=member,plan=plan,plan_name=label,category=plan.category,start=start,end=end,price_paise=price,catalogue_paise=catalogue,due_date=data['due_date'],previous=previous,reason=data['reason'],created_by=actor,request_key=data['request_key'])
     if plan.category=='spt' and member.section!='spt':
         member.section='spt';member.save(update_fields=['section'])
@@ -267,6 +264,8 @@ def edit_plan(actor,plan,data):
         raise ValueError('A used plan cannot change category. Create a separate plan instead.')
     if data['category']=='pt' and data.get('available') and not data['price']:
         raise ValueError('Set a positive PT price before enabling sales.')
+    if data['category']=='pt' and data.get('available') and data['days'] not in Plan.PT_DAYS:
+        raise ValueError('Choose 30, 60, 90, 180 or 360 days for PT.')
     before=edit_snapshot(plan)
     for field in ('name','category','days','available','session_limit','includes_pt'):setattr(plan,field,data.get(field,getattr(plan,field)))
     plan.price_paise=to_paise(data['price']);plan.save()

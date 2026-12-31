@@ -58,16 +58,7 @@ if(prices){
   const entries=JSON.parse(prices.textContent);
   document.querySelectorAll('select[name="plan"],select[name$="-plan"]').forEach(select=>{
     const section = select.closest('[data-package]') || select.form;
-    const months = document.getElementById(select.id.replace(/plan$/, 'months'));
     const selected = () => entries.find(item => String(item.id) === select.value);
-    const units = plan => plan?.monthlyPT && months ? (months.validity.valid ? months.valueAsNumber : 0) : 1;
-    const total = plan => Math.round(Number(plan.price) * 100) * units(plan) / 100;
-    if (months) {
-      const showMonths = () => togglePlanField(months, Boolean(selected()?.monthlyPT));
-      select.addEventListener('change', showMonths);
-      window.addEventListener('pageshow', showMonths);
-      showMonths();
-    }
     const trainer = document.getElementById(select.id.replace(/plan$/, 'trainer'));
     if (trainer) {
       const field = trainer.closest('.field');
@@ -115,9 +106,9 @@ if(prices){
           end.hidden = Boolean(plan && !plan.days);
           noExpiry.hidden = !end.hidden;
         }
-        if (date && plan?.days && units(plan)) {
-          const days = plan.days * units(plan);
-          if (plan.monthlyPT && coverage) {
+        if (date && plan?.days) {
+          const days = plan.days;
+          if (plan.pt && coverage) {
             const day = 86400000;
             let next = date.getTime(), remaining = days;
             for (const [from, to] of JSON.parse(coverage.textContent)) {
@@ -142,7 +133,6 @@ if(prices){
           }
         }
       }
-      months?.addEventListener('input', updateEnd);
       start.addEventListener('input', updateEnd);
       start.addEventListener('change', updateEnd);
       window.addEventListener('pageshow', updateEnd);
@@ -158,7 +148,7 @@ if(prices){
       star.textContent = ' *';
       function syncReason() {
         const plan = entries.find(item => String(item.id) === select.value);
-        reason.required = Boolean(plan && price.value !== '' && Number(price.value) !== total(plan));
+        reason.required = Boolean(plan && price.value !== '' && Number(price.value) !== Number(plan.price));
         if (reason.required) label.append(star);
         else star.remove();
       }
@@ -170,12 +160,11 @@ if(prices){
     function updatePrice() {
       const plan = selected();
       if (price) {
-        price.value = plan && units(plan) ? total(plan) : '';
+        price.value = plan?.price ?? '';
         price.dispatchEvent(new Event('input', {bubbles:true}));
       }
     }
     select.addEventListener('change', updatePrice);
-    months?.addEventListener('input', updatePrice);
   });
 }
 document.querySelectorAll('[data-package]').forEach(section=>{
